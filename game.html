@@ -2658,9 +2658,31 @@ textarea.input {
   accent-color: var(--accent);
 }
 
-#auth-submit {
+#auth-login-btn,
+#auth-register-btn {
   width: 100%;
-  margin-top: 2px;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.auth-divider[hidden] {
+  display: none;
 }
 
 .auth-card .hint {
@@ -2764,18 +2786,18 @@ textarea.input {
         </svg>
       </span>
       <p class="eyebrow">Анима · коллекция аниме-карт</p>
-      <h1 id="auth-title">Регистрация</h1>
-      <p class="auth-sub" id="auth-sub">Создайте профиль игрока — придумайте имя и пароль. Он сохранится в этом браузере.</p>
+      <h1 id="auth-title">Добро пожаловать</h1>
+      <p class="auth-sub" id="auth-sub">Войдите в профиль игрока или создайте новый аккаунт.</p>
       <form id="auth-form" novalidate>
-        <label class="field" id="auth-name-field">
+        <label class="field" id="auth-name-field" hidden>
           <span class="field-label">Имя игрока</span>
           <input class="input" type="text" id="auth-name" maxlength="24" autocomplete="nickname" placeholder="Например, Наруто">
         </label>
         <label class="field" id="auth-pass-field">
-          <span class="field-label" id="auth-pass-label">Пароль (от 4 символов)</span>
-          <input class="input" type="password" id="auth-pass" maxlength="64" autocomplete="new-password" required>
+          <span class="field-label" id="auth-pass-label">Пароль</span>
+          <input class="input" type="password" id="auth-pass" maxlength="64" autocomplete="current-password" required>
         </label>
-        <label class="field" id="auth-confirm-field">
+        <label class="field" id="auth-confirm-field" hidden>
           <span class="field-label">Повторите пароль</span>
           <input class="input" type="password" id="auth-confirm" maxlength="64" autocomplete="new-password">
         </label>
@@ -2785,8 +2807,9 @@ textarea.input {
         </label>
         <p class="form-error" id="auth-error" role="alert" hidden></p>
         <button class="btn btn-primary" id="auth-login-btn" type="submit">Войти</button>
-        <button class="btn btn-primary" id="auth-register-btn" type="submit">Зарегистрироваться</button>
-        <button class="btn btn-ghost auth-switch-btn" id="auth-switch-btn" type="button">Зарегистрироваться</button>
+        <div class="auth-divider" id="auth-divider" aria-hidden="true"><span>или</span></div>
+        <button class="btn btn-ghost" id="auth-register-btn" type="button">Регистрация</button>
+        <button class="btn btn-ghost auth-switch-btn" id="auth-switch-btn" type="button" hidden>У меня уже есть аккаунт — войти</button>
       </form>
       <p class="hint" id="auth-note">Профиль хранится только в этом браузере; пароль сохраняется в виде хэша с солью.</p>
     </div>
@@ -5571,7 +5594,7 @@ textarea.input {
 
   /* ------------------------------ Профиль игрока: регистрация и вход ------------------------------ */
 
-  let authMode = 'register';
+  let authMode = 'welcome';
 
   async function hashText(text, forceFallback) {
     if (!forceFallback && window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function') {
@@ -5657,9 +5680,13 @@ textarea.input {
   function showAuth(mode) {
     const profile = getProfile();
     const blocked = !!(profile && profile.blocked);
-    const wanted = blocked ? 'blocked' : mode;
-    authMode = wanted === 'login' && profile ? 'login' : (wanted === 'blocked' && profile ? 'blocked' : 'register');
-    const isLogin = authMode === 'login';
+    let wanted = String(mode || 'welcome');
+    if (wanted === 'login') wanted = 'welcome';
+    if (blocked) wanted = 'blocked';
+    if (wanted === 'register' && profile) wanted = 'welcome';
+    if (wanted !== 'welcome' && wanted !== 'register' && wanted !== 'blocked') wanted = 'welcome';
+    authMode = wanted;
+    const isWelcome = authMode === 'welcome';
     const isRegister = authMode === 'register';
     const isBlocked = authMode === 'blocked';
     const screen = $('#auth-screen');
@@ -5668,14 +5695,18 @@ textarea.input {
     if (screen) screen.hidden = false;
     if (shell) shell.hidden = true;
     if (chip) chip.hidden = true;
-    $('#auth-title').textContent = isBlocked ? 'Аккаунт заблокирован' : (isLogin ? 'Вход в аккаунт' : 'Регистрация');
+    $('#auth-title').textContent = isBlocked
+      ? 'Аккаунт заблокирован'
+      : (isRegister ? 'Регистрация' : (profile ? 'Вход в аккаунт' : 'Добро пожаловать'));
     $('#auth-sub').textContent = isBlocked
       ? `Доступ для игрока «${profile.name}» ограничен администратором. Обратитесь к администратору, чтобы разблокировать аккаунт.`
-      : (isLogin
-        ? `С возвращением, ${profile.name}! Введите пароль, чтобы продолжить.`
-        : 'Создайте профиль игрока — придумайте имя и пароль. Он сохранится в этом браузере.');
-    $('#auth-name-field').hidden = isLogin || isBlocked;
-    $('#auth-confirm-field').hidden = isLogin || isBlocked;
+      : (isRegister
+        ? 'Создайте профиль игрока — придумайте имя и пароль. Он сохранится в этом браузере.'
+        : (profile
+          ? `С возвращением, ${profile.name}! Введите пароль, чтобы продолжить.`
+          : 'Войдите в профиль игрока или создайте новый аккаунт.'));
+    $('#auth-name-field').hidden = !isRegister;
+    $('#auth-confirm-field').hidden = !isRegister;
     const passField = $('#auth-pass-field');
     if (passField) passField.hidden = isBlocked;
     const showField = $('#auth-show-field');
@@ -5683,25 +5714,33 @@ textarea.input {
     const loginBtn = $('#auth-login-btn');
     const registerBtn = $('#auth-register-btn');
     const switchBtn = $('#auth-switch-btn');
-    if (loginBtn) loginBtn.hidden = !isLogin;
-    if (registerBtn) registerBtn.hidden = !isRegister;
-    if (switchBtn) {
-      switchBtn.hidden = isBlocked || !profile;
-      switchBtn.textContent = isLogin ? 'Зарегистрироваться' : 'Войти в аккаунт';
+    const divider = $('#auth-divider');
+    if (loginBtn) loginBtn.hidden = !isWelcome;
+    if (registerBtn) {
+      registerBtn.hidden = isBlocked;
+      registerBtn.textContent = isRegister ? 'Создать аккаунт' : 'Регистрация';
+      registerBtn.type = isRegister ? 'submit' : 'button';
+      registerBtn.classList.toggle('btn-primary', isRegister);
+      registerBtn.classList.toggle('btn-ghost', !isRegister);
     }
-    $('#auth-pass-label').textContent = isLogin ? 'Пароль' : `Пароль (от ${MIN_PROFILE_PASS} символов)`;
+    if (divider) divider.hidden = !isWelcome;
+    if (switchBtn) {
+      switchBtn.hidden = !isRegister;
+      switchBtn.textContent = 'У меня уже есть аккаунт — войти';
+    }
+    $('#auth-pass-label').textContent = isRegister ? `Пароль (от ${MIN_PROFILE_PASS} символов)` : 'Пароль';
     $('#auth-name').value = '';
     $('#auth-pass').value = '';
     $('#auth-confirm').value = '';
     $('#auth-show-pass').checked = false;
     $('#auth-pass').type = 'password';
     $('#auth-confirm').type = 'password';
-    $('#auth-pass').setAttribute('autocomplete', isLogin ? 'current-password' : 'new-password');
+    $('#auth-pass').setAttribute('autocomplete', isRegister ? 'new-password' : 'current-password');
     authError('');
     window.setTimeout(() => {
       try {
         if (isBlocked) return;
-        const target = isLogin ? $('#auth-pass') : $('#auth-name');
+        const target = isRegister ? $('#auth-name') : (profile ? $('#auth-pass') : $('#auth-register-btn'));
         if (target) target.focus();
       } catch (err) { /* ignore */ }
     }, 30);
@@ -5733,9 +5772,12 @@ textarea.input {
     if (authMode === 'blocked') return;
     const pass = $('#auth-pass').value;
 
-    if (authMode === 'login') {
+    if (authMode === 'welcome') {
       const profile = getProfile();
-      if (!profile) { showAuth('register'); return; }
+      if (!profile) {
+        authError('Аккаунт ещё не создан. Нажмите «Регистрация», чтобы создать профиль.');
+        return;
+      }
       if (profile.blocked) { profileSessionClear(); showAuth('blocked'); return; }
       if (!pass) {
         authError('Введите пароль.');
@@ -5756,7 +5798,7 @@ textarea.input {
 
     const existing = getProfile();
     if (existing) {
-      showAuth(existing.blocked ? 'blocked' : 'login');
+      showAuth(existing.blocked ? 'blocked' : 'welcome');
       if (!existing.blocked) authError('Аккаунт уже существует — войдите с паролем.');
       return;
     }
@@ -5802,7 +5844,7 @@ textarea.input {
   function logoutProfile() {
     profileSessionClear();
     $$('dialog[open]').forEach(d => { try { d.close(); } catch (err) { /* ignore */ } });
-    showAuth('login');
+    showAuth('welcome');
     toast('Вы вышли из профиля');
   }
 
@@ -5813,12 +5855,22 @@ textarea.input {
       showAuth('blocked');
       return;
     }
-    if (profile) {
-      profileSessionClear();
-      showAuth('login');
-    } else {
-      showAuth('register');
+    let siteLogin = false;
+    try {
+      siteLogin = sessionStorage.getItem('anima-cards-site-login') === '1';
+      if (siteLogin) sessionStorage.removeItem('anima-cards-site-login');
+    } catch (err) { /* хранилище сессии недоступно */ }
+    if (profile && siteLogin) {
+      enterApp(profile);
+      return;
     }
+    profileSessionClear();
+    let mode = 'welcome';
+    try {
+      const params = new URLSearchParams(location.search || '');
+      if (params.get('mode') === 'register' && !profile) mode = 'register';
+    } catch (err) { /* некорректный адрес */ }
+    showAuth(mode);
   }
 
   function closeOpenDialogs() {
@@ -5864,17 +5916,17 @@ textarea.input {
     if (inApp) {
       closeOpenDialogs();
       if (pack) closePackOverlay();
-      showAuth(profile ? 'login' : 'register');
+      showAuth('welcome');
       toast(profile ? 'Сессия профиля завершена — войдите снова' : 'Профиль удалён — зарегистрируйтесь заново');
       return;
     }
 
     if (screen && !screen.hidden) {
-      if (!profile && (authMode === 'login' || authMode === 'blocked')) {
-        showAuth('register');
+      if (!profile && authMode !== 'register') {
+        showAuth('welcome');
         toast('Профиль удалён — зарегистрируйтесь заново');
       } else if (profile && authMode === 'blocked') {
-        showAuth('login');
+        showAuth('welcome');
         toast('Аккаунт разблокирован — войдите в профиль');
       }
     }
@@ -6675,7 +6727,22 @@ textarea.input {
       const authSwitch = $('#auth-switch-btn');
       if (authSwitch) {
         authSwitch.addEventListener('click', () => {
-          showAuth(authMode === 'login' ? 'register' : 'login');
+          showAuth(authMode === 'register' ? 'welcome' : 'register');
+        });
+      }
+      const authRegisterBtn = $('#auth-register-btn');
+      if (authRegisterBtn) {
+        authRegisterBtn.addEventListener('click', () => {
+          if (authMode !== 'welcome') return;
+          const existing = getProfile();
+          if (existing && existing.blocked) { showAuth('blocked'); return; }
+          if (existing) {
+            authError(`В этом браузере уже есть аккаунт «${existing.name}». Войдите по паролю.`);
+            const passEl = $('#auth-pass');
+            if (passEl) passEl.focus();
+            return;
+          }
+          showAuth('register');
         });
       }
     }
