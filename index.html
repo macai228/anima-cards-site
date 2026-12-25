@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Анима — коллекция аниме-карт</title>
+  <meta name="description" content="Аниме-коллекция «Анима»: 100 персонажей «Наруто», наборы карт, мини-игры, онлайн-профили игроков в локальной сети.">
+  <meta name="theme-color" content="#0E1020">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Анима">
+  <style>
+    :root {
+      --bg: #0E1020;
+      --bg-2: #151936;
+      --panel: rgba(255, 255, 255, .045);
+      --line: rgba(255, 255, 255, .12);
+      --text: #EEF3FF;
+      --muted: #A6B4CC;
+      --accent: #C04BEF;
+      --accent-2: #6D3AE8;
+      --gold: #FFC65C;
+      --green: #5ED39B;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 600px at 85% -10%, rgba(192, 75, 239, .22), transparent 60%),
+        radial-gradient(900px 520px at 0% 20%, rgba(109, 58, 232, .18), transparent 55%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+    header.top {
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 10px 26px rgba(109, 58, 232, .35);
+      color: #fff; flex: 0 0 44px;
+    }
+    .brand h1 { margin: 0; font-size: 1.05rem; line-height: 1.2; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: .8rem; }
+    .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, .04);
+      text-decoration: none; font-size: .88rem; color: var(--text);
+    }
+    .pill:hover { border-color: rgba(192, 75, 239, .6); background: rgba(192, 75, 239, .12); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 26px;
+      align-items: center;
+      padding: 34px 0 26px;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero h2 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.06;
+      letter-spacing: -.02em;
+    }
+    .hero h2 span {
+      background: linear-gradient(90deg, #fff, #FFD479 45%, #E7A6FF);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { margin: 0 0 20px; color: var(--muted); font-size: 1.03rem; max-width: 60ch; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 11px 20px;
+      border-radius: 14px; border: 1px solid transparent;
+      font-size: .96rem; font-weight: 700; text-decoration: none; cursor: pointer;
+      color: #fff; background: rgba(255, 255, 255, .07);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 12px 28px rgba(109, 58, 232, .35);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { border-color: var(--line); background: rgba(255, 255, 255, .04); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, .09); }
+    .btn-sm { min-height: 38px; padding: 8px 14px; font-size: .86rem; border-radius: 11px; }
+    .hero-visual {
+      position: relative;
+      min-height: 300px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(192, 75, 239, .35), transparent 50%),
+        radial-gradient(circle at 75% 70%, rgba(255, 198, 92, .18), transparent 45%),
+        rgba(255, 255, 255, .035);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .hero-cards { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: nowrap; }
+    .fake-card {
+      width: 118px; height: 168px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      background: linear-gradient(160deg, #2D2363, #151936 65%);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+      transform: rotate(-6deg);
+    }
+    .fake-card:nth-child(2) { transform: translateY(-12px) rotate(2deg); background: linear-gradient(160deg, #4D2378, #1A1742 65%); }
+    .fake-card:nth-child(3) { transform: rotate(7deg); background: linear-gradient(160deg, #63441A, #1D1830 65%); }
+    .fake-card .rank { align-self: flex-start; padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,.35); font-size: .72rem; font-weight: 800; color: var(--gold); }
+    .fake-card .glyph { width: 48px; height: 48px; margin: 0 auto; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; }
+    .fake-card .name { font-size: .78rem; font-weight: 700; text-align: center; color: #EEF3FF; }
+    .sections { padding: 12px 0 40px; }
+    .section-title { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -.01em; }
+    .section-sub { margin: 0 0 18px; color: var(--muted); }
+    .grid { display: grid; gap: 14px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .card .ico {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(192, 75, 239, .15); color: #E7A6FF; font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .download-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .muted { color: var(--muted); font-size: .86rem; }
+    .steps { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+    .steps li { margin: 4px 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #FFD479; font-size: .88em; }
+    footer { padding: 24px 0 34px; color: #7D8CA6; font-size: .82rem; border-top: 1px solid rgba(255,255,255,.08); margin-top: 12px; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 22px; }
+      .hero-visual { min-height: 230px; }
+      .fake-card { width: 96px; height: 140px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><rect x="6" y="3" width="20" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 9l5 7-5 7-5-7z" fill="currentColor"/></svg>
+        </span>
+        <span>
+          <h1>Аниме-коллекция «Анима»</h1>
+          <p>Наруто · коллекционные карты · мини-игры</p>
+        </span>
+      </a>
+      <nav class="top-links" aria-label="Разделы сайта">
+        <a class="pill" href="game.html">Играть</a>
+        <a class="pill" href="admin.html">Админ-панель</a>
+        <a class="pill" href="#downloads">Скачать</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">100 персонажей «Наруто»</p>
+          <h2>Собери свою <span>аниме-коллекцию</span></h2>
+          <p class="lead">Открывайте наборы, находите редких персонажей рангов от E до S, играйте в мини-игры и следите за профилями игроков в локальной сети. Приложение работает офлайн после загрузки страницы.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="game.html">Играть в браузере</a>
+            <a class="btn btn-ghost" href="admin.html">Панель администратора</a>
+            <a class="btn btn-ghost" href="#downloads">Скачать APK</a>
+          </div>
+          <p class="muted">Для установки как приложение на iPhone откройте сайт в Safari и выберите «Поделиться → На экран „Домой“».</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-cards">
+            <div class="fake-card"><span class="rank">S-ранг</span><span class="glyph">Н</span><span class="name">Наруто Узумаки</span></div>
+            <div class="fake-card"><span class="rank">A-ранг</span><span class="glyph">К</span><span class="name">Какаши Хатаке</span></div>
+            <div class="fake-card"><span class="rank">S-ранг</span><span class="glyph">И</span><span class="name">Итачи Учиха</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sections" aria-labelledby="features-title">
+        <h2 class="section-title" id="features-title">Что внутри</h2>
+        <p class="section-sub">Одна коллекция на телефоне, планшете и компьютере — данные хранятся в браузере устройства.</p>
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="ico">🃏</div>
+            <h3>Коллекция карт</h3>
+            <p>100 персонажей «Наруто»: ранги E–S, страны, деревни, кланы, описания и цитаты. Можно добавлять своих персонажей с фото.</p>
+          </article>
+          <article class="card">
+            <div class="ico">✨</div>
+            <h3>Наборы и дубликаты</h3>
+            <p>Открывайте фольгированные наборы по 5 карт, обменивайте дубликаты на монеты, забирайте ежедневный подарок.</p>
+          </article>
+          <article class="card">
+            <div class="ico">🎮</div>
+            <h3>Мини-игры</h3>
+            <p>«Найди пару» и викторина о персонажах — с наградами в монетах прямо в приложении.</p>
+          </article>
+          <article class="card">
+            <div class="ico">👥</div>
+            <h3>Онлайн-профили</h3>
+            <p>Админ-приложение в локальной сети видит профили игроков, их монеты, коллекцию, наборы и прогресс по рангам.</p>
+          </article>
+          <article class="card">
+            <div class="ico">📶</div>
+            <h3>Офлайн-режим</h3>
+            <p>После первого открытия сайт и APK работают без интернета: прогресс хранится на устройстве.</p>
+          </article>
+          <article class="card">
+            <div class="ico">📱</div>
+            <h3>Android и iPhone</h3>
+            <p>Android: готовые APK. iPhone: установка PWA из Safari или сборка нативного Xcode-проекта из папки <code>ios/</code>.</p>
+          </article>
+        </div>
+
+        <div class="split">
+          <section class="card" id="downloads">
+            <h2 class="section-title" style="font-size:1.25rem">Скачать для Android</h2>
+            <p class="muted">Установите оба приложения: основное для игроков и админ-приложение с сервером связи.</p>
+            <div class="download-row">
+              <a class="btn btn-primary btn-sm" href="downloads/anime-cards.apk" download>Игровое приложение · APK</a>
+              <a class="btn btn-ghost btn-sm" href="downloads/anime-admin.apk" download>Админ-приложение · APK</a>
+            </div>
+            <p class="muted" style="margin-top:10px">Файлы подписаны; разрешите установку из неизвестных источников в настройках Android.</p>
+          </section>
+          <section class="card">
+            <h2 class="section-title" style="font-size:1.25rem">iPhone / iPad</h2>
+            <p class="muted">Веб-версия устанавливается как приложение без App Store:</p>
+            <ol class="steps">
+              <li>Откройте <code>game.html</code> в Safari на iPhone.</li>
+              <li>Нажмите «Поделиться» → «На экран „Домой“».</li>
+              <li>Запускайте «Анима» с домашнего экрана — интерфейс работает в полноэкранном режиме.</li>
+            </ol>
+            <p class="muted" style="margin-top:10px">Для нативной сборки IPA откройте Xcode-проект из папки <code>ios/AnimeCards.xcodeproj</code> на Mac (нужен Xcode и Apple ID для подписи).</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Анима · коллекция аниме-карт. Все изображения и тексты используются только в личных целях; добавляйте материалы, на использование которых у вас есть право.
+    </footer>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
