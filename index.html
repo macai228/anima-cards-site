@@ -208,6 +208,69 @@
     .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .auth-note { margin: 12px 0 0; color: #7D8CA6; font-size: .78rem; line-height: 1.45; }
 
+    /* Анимации входа и регистрации */
+    .start-card { position: relative; }
+    .start-card.reveal { animation: siteAuthCardIn .55s cubic-bezier(.2, .8, .25, 1) both; }
+    .start-card.reveal .auth-field,
+    .start-card.reveal .show-pass,
+    .start-card.reveal .start-actions,
+    .start-card.reveal .auth-note { animation: siteAuthFieldIn .45s cubic-bezier(.2, .8, .25, 1) both; }
+    .start-card.reveal .auth-field { animation-delay: .08s; }
+    .start-card.reveal .show-pass { animation-delay: .15s; }
+    .start-card.reveal .start-actions { animation-delay: .22s; }
+    .start-card.reveal .auth-note { animation-delay: .3s; }
+    .start-card.is-leaving { animation: siteAuthCardOut .22s ease forwards; pointer-events: none; }
+    .start-card.auth-shake { animation: siteAuthShake .34s ease both; }
+    .start-card .btn { transition: transform .16s ease, box-shadow .2s ease, filter .2s ease; }
+    .start-card .btn:active:not(:disabled) { transform: scale(.97); }
+    .auth-error.is-alert { animation: siteAuthErrorIn .3s cubic-bezier(.2, .8, .25, 1) both; }
+    .btn.is-loading { pointer-events: none; opacity: .82; }
+    .btn.is-loading::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .35);
+      border-top-color: #fff;
+      animation: siteAuthSpin .7s linear infinite;
+    }
+    @keyframes siteAuthCardIn {
+      from { opacity: 0; transform: translateY(18px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes siteAuthCardOut {
+      to { opacity: 0; transform: translateY(10px) scale(.98); }
+    }
+    @keyframes siteAuthShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(3px); }
+    }
+    @keyframes siteAuthFieldIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes siteAuthErrorIn {
+      from { opacity: 0; transform: translateY(-6px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes siteAuthSpin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .start-card.reveal,
+      .start-card.reveal .auth-field,
+      .start-card.reveal .show-pass,
+      .start-card.reveal .start-actions,
+      .start-card.reveal .auth-note,
+      .start-card.auth-shake,
+      .auth-error.is-alert,
+      .btn.is-loading::after { animation: none !important; }
+    }
+
     /* Анимация запуска сайта */
     .site-splash {
       position: fixed;
@@ -452,6 +515,11 @@
       const finish = function () {
         if (splash.classList.contains('is-hiding')) return;
         splash.classList.add('is-hiding');
+        const card = document.querySelector('.start-card');
+        if (card) {
+          card.classList.add('reveal');
+          window.setTimeout(function () { card.classList.remove('reveal'); }, 700);
+        }
         window.setTimeout(function () {
           if (splash.parentNode) splash.parentNode.removeChild(splash);
         }, 500);
@@ -512,11 +580,45 @@
         return hashText('anima-cards:' + salt + ':' + password, forceFallback);
       }
 
+      function shakeSiteAuthCard() {
+        const card = document.querySelector('.start-card');
+        if (!card) return;
+        card.classList.remove('reveal', 'is-leaving', 'auth-shake');
+        void card.offsetWidth;
+        card.classList.add('auth-shake');
+        window.setTimeout(function () { card.classList.remove('auth-shake'); }, 380);
+      }
+
+      function leaveTo(url) {
+        const card = document.querySelector('.start-card');
+        if (card) card.classList.add('is-leaving');
+        window.setTimeout(function () { location.href = url; }, 200);
+      }
+
+      let siteAuthBusy = false;
+      function setSiteAuthBusy(busy) {
+        siteAuthBusy = !!busy;
+        const loginBtn = q('site-auth-login-btn');
+        const regBtn = q('site-auth-register-btn');
+        if (loginBtn) {
+          loginBtn.disabled = !!busy;
+          loginBtn.classList.toggle('is-loading', !!busy);
+          if (busy) loginBtn.setAttribute('aria-busy', 'true'); else loginBtn.removeAttribute('aria-busy');
+        }
+        if (regBtn) regBtn.disabled = !!busy;
+      }
+
       function setError(text) {
         const el = q('site-auth-error');
         if (!el) return;
         el.hidden = !text;
         el.textContent = text || '';
+        el.classList.remove('is-alert');
+        if (text) {
+          void el.offsetWidth;
+          el.classList.add('is-alert');
+          shakeSiteAuthCard();
+        }
       }
 
       function refreshAuthCard() {
@@ -547,6 +649,7 @@
 
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (siteAuthBusy) return;
         const profile = getProfile();
         if (!profile) {
           setError('Аккаунт ещё не создан. Нажмите «Регистрация», чтобы создать профиль.');
@@ -562,21 +665,29 @@
           return;
         }
         setError('');
-        const hash = await hashProfilePassword(pass, profile.salt, profile.algo === 'fnv');
+        setSiteAuthBusy(true);
+        let hash;
+        try {
+          hash = await hashProfilePassword(pass, profile.salt, profile.algo === 'fnv');
+        } catch (err) {
+          setSiteAuthBusy(false);
+          setError('Не удалось проверить пароль. Попробуйте ещё раз.');
+          return;
+        }
         if (hash !== profile.hash) {
+          setSiteAuthBusy(false);
           setError('Неверный пароль. Попробуйте ещё раз.');
           if (passInput) { passInput.value = ''; passInput.focus(); }
           return;
         }
         try { sessionStorage.setItem(SITE_LOGIN_KEY, '1'); } catch (err) { /* ignore */ }
-        const loginBtn = q('site-auth-login-btn');
-        if (loginBtn) loginBtn.disabled = true;
-        location.href = 'game.html';
+        leaveTo('game.html');
       });
 
       const regBtn = q('site-auth-register-btn');
       if (regBtn) {
         regBtn.addEventListener('click', function () {
+          if (siteAuthBusy) return;
           const profile = getProfile();
           if (profile && profile.blocked) { refreshAuthCard(); return; }
           if (profile) {
@@ -584,7 +695,8 @@
             if (passInput) passInput.focus();
             return;
           }
-          location.href = 'game.html?mode=register';
+          setSiteAuthBusy(true);
+          leaveTo('game.html?mode=register');
         });
       }
 
@@ -592,8 +704,9 @@
         if (!e.key || e.key === PROFILE_KEY) refreshAuthCard();
       });
       window.addEventListener('pageshow', function () {
-        const loginBtn = q('site-auth-login-btn');
-        if (loginBtn) loginBtn.disabled = false;
+        const card = document.querySelector('.start-card');
+        if (card) card.classList.remove('is-leaving', 'auth-shake');
+        setSiteAuthBusy(false);
         refreshAuthCard();
       });
       refreshAuthCard();
