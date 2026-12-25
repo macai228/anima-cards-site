@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Анима — коллекция аниме-карт</title>
-  <meta name="description" content="Аниме-коллекция «Анима»: 100 персонажей «Наруто», наборы карт, мини-игры, онлайн-профили игроков в локальной сети.">
+  <meta name="description" content="Аниме-коллекция «Анима»: 100 персонажей «Наруто», наборы карт и мини-игры.">
   <meta name="theme-color" content="#0E1020">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -161,8 +161,55 @@
     .steps li { margin: 4px 0; }
     code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #FFD479; font-size: .88em; }
     footer { padding: 24px 0 34px; color: #7D8CA6; font-size: .82rem; border-top: 1px solid rgba(255,255,255,.08); margin-top: 12px; }
+
+    /* Начальная страница: вход и отдельная кнопка регистрации */
+    .start-card {
+      width: 100%;
+      max-width: 420px;
+      justify-self: end;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(30, 34, 64, .94), rgba(20, 24, 48, .94));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .32);
+    }
+    .start-card .start-title { margin: 0 0 6px; font-size: 1.4rem; line-height: 1.2; }
+    .start-sub { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+    .auth-field { display: block; margin-bottom: 10px; }
+    .auth-field > span { display: block; margin-bottom: 6px; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .03em; }
+    .auth-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .055);
+      color: var(--text);
+      font: inherit;
+      font-size: .95rem;
+      outline: none;
+    }
+    .auth-input:focus { border-color: rgba(192, 75, 239, .75); box-shadow: 0 0 0 3px rgba(192, 75, 239, .18); }
+    .auth-error {
+      margin: 0 0 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 104, 104, .12);
+      border: 1px solid rgba(255, 104, 104, .35);
+      color: #FF9C9C;
+      font-size: .84rem;
+    }
+    .auth-error[hidden] { display: none; }
+    .show-pass { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--muted); font-size: .82rem; cursor: pointer; }
+    .show-pass input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .start-actions { display: flex; flex-direction: column; gap: 10px; }
+    .start-card .btn { width: 100%; }
+    .auth-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .8rem; line-height: 1; }
+    .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .auth-note { margin: 12px 0 0; color: #7D8CA6; font-size: .78rem; line-height: 1.45; }
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 22px; }
+      .start-card { max-width: none; justify-self: stretch; }
       .hero-visual { min-height: 230px; }
       .fake-card { width: 96px; height: 140px; }
       .grid-3 { grid-template-columns: 1fr; }
@@ -183,6 +230,7 @@
         </span>
       </a>
       <nav class="top-links" aria-label="Разделы сайта">
+        <a class="pill" href="#start">Вход</a>
         <a class="pill" href="game.html">Играть</a>
         <a class="pill" href="#downloads">Скачать</a>
       </nav>
@@ -200,13 +248,28 @@
           </div>
           <p class="muted">Для установки как приложение на iPhone откройте сайт в Safari и выберите «Поделиться → На экран „Домой“».</p>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-cards">
-            <div class="fake-card"><span class="rank">S-ранг</span><span class="glyph">Н</span><span class="name">Наруто Узумаки</span></div>
-            <div class="fake-card"><span class="rank">A-ранг</span><span class="glyph">К</span><span class="name">Какаши Хатаке</span></div>
-            <div class="fake-card"><span class="rank">S-ранг</span><span class="glyph">И</span><span class="name">Итачи Учиха</span></div>
-          </div>
-        </div>
+        <section class="start-card" id="start" aria-labelledby="start-title">
+          <p class="eyebrow">Начало игры</p>
+          <h3 class="start-title" id="start-title">Вход в аккаунт</h3>
+          <p class="start-sub" id="site-auth-sub">Войдите в профиль игрока или создайте новый аккаунт.</p>
+          <form id="site-auth-form" novalidate>
+            <label class="auth-field">
+              <span>Пароль</span>
+              <input class="auth-input" type="password" id="site-auth-pass" maxlength="64" autocomplete="current-password" placeholder="Введите пароль от профиля">
+            </label>
+            <label class="show-pass">
+              <input type="checkbox" id="site-show-pass">
+              <span>Показать пароль</span>
+            </label>
+            <p class="auth-error" id="site-auth-error" role="alert" hidden></p>
+            <div class="start-actions">
+              <button class="btn btn-primary" id="site-auth-login-btn" type="submit">Войти</button>
+              <div class="auth-divider" id="site-auth-divider" aria-hidden="true"><span>или</span></div>
+              <button class="btn btn-ghost" id="site-auth-register-btn" type="button">Регистрация</button>
+            </div>
+          </form>
+          <p class="auth-note">Профиль хранится только в этом браузере. Нажмите «Регистрация», чтобы создать новый аккаунт, или войдите по паролю.</p>
+        </section>
       </section>
 
       <section class="sections" aria-labelledby="features-title">
@@ -268,6 +331,137 @@
     </footer>
   </div>
 
+  <script>
+    (function () {
+      const PROFILE_KEY = 'anima-cards-profile-v1';
+      const SITE_LOGIN_KEY = 'anima-cards-site-login';
+      const q = id => document.getElementById(id);
+
+      function getProfile() {
+        try {
+          const raw = localStorage.getItem(PROFILE_KEY);
+          const p = raw ? JSON.parse(raw) : null;
+          if (!p || typeof p !== 'object' || !p.name || !p.salt || !p.hash) return null;
+          return {
+            name: String(p.name).slice(0, 24),
+            salt: String(p.salt),
+            hash: String(p.hash),
+            algo: p.algo === 'fnv' ? 'fnv' : 'sha256',
+            blocked: p.blocked === true
+          };
+        } catch (err) {
+          return null;
+        }
+      }
+
+      async function hashText(text, forceFallback) {
+        if (!forceFallback && window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+          try {
+            const data = new TextEncoder().encode(text);
+            const buf = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          } catch (err) { /* резервный вариант ниже */ }
+        }
+        let a = 0x811c9dc5;
+        let b = 0x01000193;
+        for (let i = 0; i < text.length; i++) {
+          a = Math.imul(a ^ text.charCodeAt(i), 16777619) >>> 0;
+          b = Math.imul(b + text.charCodeAt(i), 2654435761) >>> 0;
+        }
+        return 'fallback' + a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0');
+      }
+
+      function hashProfilePassword(password, salt, forceFallback) {
+        return hashText('anima-cards:' + salt + ':' + password, forceFallback);
+      }
+
+      function setError(text) {
+        const el = q('site-auth-error');
+        if (!el) return;
+        el.hidden = !text;
+        el.textContent = text || '';
+      }
+
+      function refreshAuthCard() {
+        const profile = getProfile();
+        const sub = q('site-auth-sub');
+        if (!profile) {
+          if (sub) sub.textContent = 'Войдите в профиль игрока или создайте новый аккаунт.';
+          return;
+        }
+        if (profile.blocked) {
+          if (sub) sub.textContent = `Доступ для игрока «${profile.name}» ограничен администратором.`;
+          setError('Аккаунт заблокирован администратором. Обратитесь к администратору, чтобы разблокировать аккаунт.');
+          return;
+        }
+        if (sub) sub.textContent = `С возвращением, ${profile.name}! Введите пароль, чтобы продолжить.`;
+        setError('');
+      }
+
+      const form = q('site-auth-form');
+      if (!form) return;
+      const passInput = q('site-auth-pass');
+      const showPass = q('site-show-pass');
+      if (showPass) {
+        showPass.addEventListener('change', function () {
+          if (passInput) passInput.type = showPass.checked ? 'text' : 'password';
+        });
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const profile = getProfile();
+        if (!profile) {
+          setError('Аккаунт ещё не создан. Нажмите «Регистрация», чтобы создать профиль.');
+          const reg = q('site-auth-register-btn');
+          if (reg) reg.focus();
+          return;
+        }
+        if (profile.blocked) { refreshAuthCard(); return; }
+        const pass = passInput ? passInput.value : '';
+        if (!pass) {
+          setError('Введите пароль.');
+          if (passInput) passInput.focus();
+          return;
+        }
+        setError('');
+        const hash = await hashProfilePassword(pass, profile.salt, profile.algo === 'fnv');
+        if (hash !== profile.hash) {
+          setError('Неверный пароль. Попробуйте ещё раз.');
+          if (passInput) { passInput.value = ''; passInput.focus(); }
+          return;
+        }
+        try { sessionStorage.setItem(SITE_LOGIN_KEY, '1'); } catch (err) { /* ignore */ }
+        const loginBtn = q('site-auth-login-btn');
+        if (loginBtn) loginBtn.disabled = true;
+        location.href = 'game.html';
+      });
+
+      const regBtn = q('site-auth-register-btn');
+      if (regBtn) {
+        regBtn.addEventListener('click', function () {
+          const profile = getProfile();
+          if (profile && profile.blocked) { refreshAuthCard(); return; }
+          if (profile) {
+            setError(`В этом браузере уже есть аккаунт «${profile.name}». Войдите по паролю.`);
+            if (passInput) passInput.focus();
+            return;
+          }
+          location.href = 'game.html?mode=register';
+        });
+      }
+
+      window.addEventListener('storage', function (e) {
+        if (!e.key || e.key === PROFILE_KEY) refreshAuthCard();
+      });
+      window.addEventListener('pageshow', function () {
+        const loginBtn = q('site-auth-login-btn');
+        if (loginBtn) loginBtn.disabled = false;
+        refreshAuthCard();
+      });
+      refreshAuthCard();
+    })();
+  </script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', function () {
