@@ -6664,11 +6664,11 @@ textarea.input {
       siteLogin = sessionStorage.getItem('anima-cards-site-login') === '1';
       if (siteLogin) sessionStorage.removeItem('anima-cards-site-login');
     } catch (err) { /* хранилище сессии недоступно */ }
-    if (profile && siteLogin) {
+    if (profile && (profileSessionGet() || siteLogin)) {
       enterApp(profile);
       return;
     }
-    profileSessionClear();
+    if (!profile) profileSessionClear();
     let mode = 'welcome';
     try {
       const params = new URLSearchParams(location.search || '');
