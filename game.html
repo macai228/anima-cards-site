@@ -3294,6 +3294,34 @@ textarea.input {
   .dialog.dialog-closing::backdrop { animation: none !important; }
 }
 
+/* Анимации переключения вкладок */
+.tab[aria-selected="true"] {
+  animation: tabPillPop 0.32s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.view-tab-enter {
+  animation: tabViewIn 0.4s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+.view-tab-enter.tab-from-left { --tab-shift-x: -20px; }
+.view-tab-enter.tab-from-right { --tab-shift-x: 20px; }
+
+@keyframes tabViewIn {
+  from { opacity: 0; transform: translate3d(var(--tab-shift-x, 0px), 10px, 0) scale(0.992); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes tabPillPop {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab[aria-selected="true"],
+  .view-tab-enter { animation: none !important; }
+}
+
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -4788,13 +4816,18 @@ textarea.input {
     renderCollection();
   }
 
-  function playCollectionEntrance() {
-    const view = $('#view-collection');
+  function playTabTransition(view, direction) {
     if (!view) return;
-    view.classList.remove('collection-enter');
+    view.classList.remove('tab-view-enter', 'tab-from-left', 'tab-from-right');
     void view.offsetWidth;
-    view.classList.add('collection-enter');
-    window.setTimeout(() => view.classList.remove('collection-enter'), 700);
+    if (direction < 0) view.classList.add('tab-from-left');
+    else if (direction > 0) view.classList.add('tab-from-right');
+    view.classList.add('tab-view-enter');
+    window.setTimeout(() => view.classList.remove('tab-view-enter', 'tab-from-left', 'tab-from-right'), 560);
+  }
+
+  function playCollectionEntrance() {
+    playTabTransition($('#view-collection'), 0);
   }
 
   function onCollectionClick(e) {
@@ -6204,6 +6237,7 @@ textarea.input {
   /* ------------------------------ Вкладки и сброс ------------------------------ */
 
   function setTab(tab) {
+    const prevTab = currentTab;
     currentTab = tab === 'packs' ? 'packs' : (tab === 'game' ? 'game' : 'collection');
     const isCollection = currentTab === 'collection';
     const isPacks = currentTab === 'packs';
@@ -6227,13 +6261,20 @@ textarea.input {
 
     if (isCollection) {
       renderCollection();
-      playCollectionEntrance();
     } else if (isPacks) renderPacks();
     else {
       applyGameModeUi();
       renderOddGame();
       renderQuizGame();
       if (gameMode === 'quiz' && quiz.screen === 'play' && quiz.answered) scheduleQuizAdvance();
+    }
+
+    if (prevTab !== currentTab) {
+      const order = { collection: 0, packs: 1, game: 2 };
+      const direction = order[currentTab] - order[prevTab];
+      playTabTransition($('#view-' + currentTab), direction);
+    } else if (isCollection) {
+      playCollectionEntrance();
     }
   }
 
