@@ -26,6 +26,7 @@
       --green: #5ED39B;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     html, body { margin: 0; padding: 0; }
     body {
@@ -478,11 +479,11 @@
           <h3 class="start-title" id="start-title">Вход в аккаунт</h3>
           <p class="start-sub" id="site-auth-sub">Войдите в профиль игрока или создайте новый аккаунт.</p>
           <form id="site-auth-form" novalidate>
-            <label class="auth-field">
+            <label class="auth-field" id="site-auth-pass-field">
               <span>Пароль</span>
               <input class="auth-input" type="password" id="site-auth-pass" maxlength="64" autocomplete="current-password" placeholder="Введите пароль от профиля">
             </label>
-            <label class="show-pass">
+            <label class="show-pass" id="site-show-pass-field">
               <input type="checkbox" id="site-show-pass">
               <span>Показать пароль</span>
             </label>
@@ -493,7 +494,7 @@
               <button class="btn btn-ghost" id="site-auth-register-btn" type="button">Регистрация</button>
             </div>
           </form>
-          <p class="auth-note">Профиль хранится только в этом браузере. Нажмите «Регистрация», чтобы создать новый аккаунт, или войдите по паролю.</p>
+          <p class="auth-note" id="site-auth-note">Профиль хранится только в этом браузере. Нажмите «Регистрация», чтобы создать новый аккаунт, или войдите по паролю.</p>
         </section>
       </section>
 
@@ -588,6 +589,7 @@
   <script>
     (function () {
       const PROFILE_KEY = 'anima-cards-profile-v1';
+      const SESSION_KEY = 'anima-cards-session-v1';
       const SITE_LOGIN_KEY = 'anima-cards-site-login';
       const q = id => document.getElementById(id);
 
@@ -627,6 +629,18 @@
 
       function hashProfilePassword(password, salt, forceFallback) {
         return hashText('anima-cards:' + salt + ':' + password, forceFallback);
+      }
+
+      function isSessionActive(profile) {
+        if (!profile || profile.blocked) return false;
+        try { return localStorage.getItem(SESSION_KEY) === '1'; } catch (err) { return false; }
+      }
+
+      function setSessionActive(active) {
+        try {
+          if (active) localStorage.setItem(SESSION_KEY, '1');
+          else localStorage.removeItem(SESSION_KEY);
+        } catch (err) { /* ignore */ }
       }
 
       function shakeSiteAuthCard() {
@@ -672,17 +686,81 @@
 
       function refreshAuthCard() {
         const profile = getProfile();
+        const title = q('start-title');
         const sub = q('site-auth-sub');
+        const passField = q('site-auth-pass-field');
+        const passInputEl = q('site-auth-pass');
+        const showField = q('site-show-pass-field');
+        const showPassEl = q('site-show-pass');
+        const loginBtn = q('site-auth-login-btn');
+        const regBtn = q('site-auth-register-btn');
+        const divider = q('site-auth-divider');
+        const note = q('site-auth-note');
+        const setFields = (show) => {
+          if (passField) passField.hidden = !show;
+          if (showField) showField.hidden = !show;
+          if (showPassEl) showPassEl.checked = false;
+          if (passInputEl) {
+            passInputEl.type = 'password';
+            if (!show) passInputEl.value = '';
+          }
+        };
         if (!profile) {
+          if (title) title.textContent = 'Вход в аккаунт';
           if (sub) sub.textContent = 'Войдите в профиль игрока или создайте новый аккаунт.';
+          setFields(true);
+          if (loginBtn) { loginBtn.hidden = false; loginBtn.textContent = 'Войти'; }
+          if (divider) divider.hidden = false;
+          if (regBtn) {
+            regBtn.hidden = false;
+            regBtn.textContent = 'Регистрация';
+            regBtn.classList.add('btn-ghost');
+            regBtn.classList.remove('btn-primary');
+          }
+          if (note) note.textContent = 'Профиль хранится в этом браузере. Нажмите «Регистрация», чтобы создать новый аккаунт, или войдите по паролю.';
+          setError('');
           return;
         }
         if (profile.blocked) {
+          setSessionActive(false);
+          if (title) title.textContent = 'Аккаунт заблокирован';
           if (sub) sub.textContent = `Доступ для игрока «${profile.name}» ограничен администратором.`;
+          setFields(false);
+          if (loginBtn) loginBtn.hidden = true;
+          if (divider) divider.hidden = true;
+          if (regBtn) regBtn.hidden = true;
+          if (note) note.textContent = 'Обратитесь к администратору, чтобы разблокировать аккаунт.';
           setError('Аккаунт заблокирован администратором. Обратитесь к администратору, чтобы разблокировать аккаунт.');
           return;
         }
+        if (isSessionActive(profile)) {
+          if (title) title.textContent = 'Вы в аккаунте';
+          if (sub) sub.textContent = `Вы вошли как «${profile.name}». Сессия сохраняется на этом устройстве.`;
+          setFields(false);
+          if (loginBtn) { loginBtn.hidden = false; loginBtn.textContent = 'Продолжить игру'; }
+          if (divider) divider.hidden = false;
+          if (regBtn) {
+            regBtn.hidden = false;
+            regBtn.textContent = 'Выйти из аккаунта';
+            regBtn.classList.add('btn-ghost');
+            regBtn.classList.remove('btn-primary');
+          }
+          if (note) note.textContent = 'Вход сохранён в этом браузере. Вы останетесь в аккаунте после перезагрузки и повторного открытия сайта.';
+          setError('');
+          return;
+        }
+        if (title) title.textContent = 'Вход в аккаунт';
         if (sub) sub.textContent = `С возвращением, ${profile.name}! Введите пароль, чтобы продолжить.`;
+        setFields(true);
+        if (loginBtn) { loginBtn.hidden = false; loginBtn.textContent = 'Войти'; }
+        if (divider) divider.hidden = false;
+        if (regBtn) {
+          regBtn.hidden = false;
+          regBtn.textContent = 'Регистрация';
+          regBtn.classList.add('btn-ghost');
+          regBtn.classList.remove('btn-primary');
+        }
+        if (note) note.textContent = 'Профиль хранится в этом браузере. Нажмите «Регистрация», чтобы создать новый аккаунт, или войдите по паролю.';
         setError('');
       }
 
@@ -707,6 +785,11 @@
           return;
         }
         if (profile.blocked) { refreshAuthCard(); return; }
+        if (isSessionActive(profile)) {
+          setError('');
+          leaveTo('game.html');
+          return;
+        }
         const pass = passInput ? passInput.value : '';
         if (!pass) {
           setError('Введите пароль.');
@@ -729,6 +812,7 @@
           if (passInput) { passInput.value = ''; passInput.focus(); }
           return;
         }
+        setSessionActive(true);
         try { sessionStorage.setItem(SITE_LOGIN_KEY, '1'); } catch (err) { /* ignore */ }
         leaveTo('game.html');
       });
@@ -739,6 +823,16 @@
           if (siteAuthBusy) return;
           const profile = getProfile();
           if (profile && profile.blocked) { refreshAuthCard(); return; }
+          if (profile && isSessionActive(profile)) {
+            setSessionActive(false);
+            try { sessionStorage.removeItem(SITE_LOGIN_KEY); } catch (err) { /* ignore */ }
+            refreshAuthCard();
+            const sub = q('site-auth-sub');
+            if (sub) sub.textContent = 'Вы вышли из аккаунта. Войдите по паролю, чтобы продолжить.';
+            const passEl = q('site-auth-pass');
+            if (passEl) passEl.focus();
+            return;
+          }
           if (profile) {
             setError(`В этом браузере уже есть аккаунт «${profile.name}». Войдите по паролю.`);
             if (passInput) passInput.focus();
@@ -750,7 +844,7 @@
       }
 
       window.addEventListener('storage', function (e) {
-        if (!e.key || e.key === PROFILE_KEY) refreshAuthCard();
+        if (!e.key || e.key === PROFILE_KEY || e.key === SESSION_KEY) refreshAuthCard();
       });
       window.addEventListener('pageshow', function () {
         const card = document.querySelector('.start-card');
