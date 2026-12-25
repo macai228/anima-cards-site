@@ -2596,6 +2596,105 @@ textarea.input {
     animation: none;
   }
 }
+/* ------------------------------ Анимация запуска приложения ------------------------------ */
+.app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(620px 620px at 50% 42%, rgba(124, 92, 255, .24), transparent 65%),
+    radial-gradient(500px 420px at 82% 18%, rgba(180, 107, 255, .18), transparent 65%),
+    var(--bg);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .45s ease, visibility .45s ease;
+  animation: appSplashAutoOut .45s ease 2s forwards;
+}
+.app-splash.is-hiding { opacity: 0; visibility: hidden; pointer-events: none; animation: none; }
+.app-splash-inner { position: relative; display: grid; justify-items: center; gap: 8px; padding: 28px; text-align: center; }
+.app-splash-orbit { position: relative; width: 142px; height: 142px; display: grid; place-items: center; margin-bottom: 8px; }
+.app-splash-orbit::before,
+.app-splash-orbit::after { content: ""; position: absolute; border-radius: 50%; }
+.app-splash-orbit::before { inset: 0; border: 1px solid var(--line-strong); animation: appOrbitPulse 1.4s ease-out infinite; }
+.app-splash-orbit::after { inset: 12px; border: 2px dashed rgba(180, 107, 255, .55); animation: appOrbitSpin 4s linear infinite; }
+.app-splash-logo {
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: 78px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  box-shadow: 0 18px 50px rgba(124, 92, 255, .55);
+  animation: appLogoPop .75s cubic-bezier(.2, .85, .25, 1.15) both;
+}
+.app-splash-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 58px;
+  margin: -29px 0 0 -21px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+  opacity: 0;
+  animation: appCardFan .9s cubic-bezier(.2, .8, .25, 1) .15s both;
+}
+.app-splash-card.c1 { background: linear-gradient(160deg, #63441A, #2A1E32); --tx: -70px; --ty: -16px; --rot: -18deg; animation-delay: .15s; }
+.app-splash-card.c2 { background: linear-gradient(160deg, #2D2363, #151936); --tx: 66px; --ty: -22px; --rot: 16deg; animation-delay: .25s; }
+.app-splash-card.c3 { background: linear-gradient(160deg, #4D2378, #1A1742); --tx: 0; --ty: 26px; --rot: 3deg; animation-delay: .35s; }
+.app-splash-title {
+  margin: 4px 0 0;
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #fff, #FFD479 55%, #E7A6FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: appTitleIn .65s ease .25s both;
+}
+.app-splash-sub { margin: 0; color: var(--muted); font-size: .86rem; letter-spacing: .12em; text-transform: uppercase; animation: appTitleIn .65s ease .38s both; }
+.app-splash-bar { width: 168px; height: 4px; margin-top: 14px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; animation: appTitleIn .4s ease .3s both; }
+.app-splash-bar span { display: block; width: 45%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--gold)); animation: appSplashBar 1.5s cubic-bezier(.3, .75, .3, 1) .1s both; }
+@keyframes appLogoPop {
+  0% { opacity: 0; transform: scale(.55) rotate(-18deg); }
+  65% { opacity: 1; transform: scale(1.08) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes appOrbitSpin { to { transform: rotate(360deg); } }
+@keyframes appOrbitPulse {
+  0% { transform: scale(.85); opacity: .9; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+@keyframes appCardFan {
+  0% { opacity: 0; transform: translate(0, 16px) scale(.6) rotate(0deg); }
+  70% { opacity: 1; }
+  100% { opacity: .92; transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot)); }
+}
+@keyframes appTitleIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes appSplashBar {
+  0% { transform: translateX(-130%); }
+  100% { transform: translateX(260%); }
+}
+@keyframes appSplashAutoOut {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-splash { display: none !important; }
+  .app-splash * { animation: none !important; }
+}
+
 /* ------------------------------ Профиль игрока: регистрация и вход ------------------------------ */
 
 .auth-screen {
@@ -2777,6 +2876,21 @@ textarea.input {
   <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
+  <div class="app-splash" id="app-splash" role="status" aria-label="Запуск приложения «Анима»">
+    <div class="app-splash-inner">
+      <div class="app-splash-orbit" aria-hidden="true">
+        <span class="app-splash-card c1"></span>
+        <span class="app-splash-card c2"></span>
+        <span class="app-splash-card c3"></span>
+        <span class="app-splash-logo">
+          <svg viewBox="0 0 32 32" width="42" height="42"><rect x="6" y="3" width="20" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 9l5 7-5 7-5-7z" fill="currentColor"/></svg>
+        </span>
+      </div>
+      <p class="app-splash-title" aria-hidden="true">Анима</p>
+      <p class="app-splash-sub" aria-hidden="true">коллекция аниме-карт</p>
+      <div class="app-splash-bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
   <section class="auth-screen" id="auth-screen" hidden>
     <div class="auth-card">
       <span class="brand-mark auth-mark" aria-hidden="true">
@@ -5848,6 +5962,28 @@ textarea.input {
     toast('Вы вышли из профиля');
   }
 
+  function initSplash() {
+    const splash = $('#app-splash');
+    if (!splash) return;
+    const finish = () => {
+      if (!splash || splash.classList.contains('is-hiding')) return;
+      splash.classList.add('is-hiding');
+      window.setTimeout(() => {
+        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 500);
+    };
+    let reduced = false;
+    try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { /* ignore */ }
+    if (reduced) { finish(); return; }
+    const timer = window.setTimeout(finish, 1700);
+    const skip = () => {
+      window.clearTimeout(timer);
+      finish();
+    };
+    splash.addEventListener('pointerdown', skip, { once: true });
+    window.addEventListener('keydown', skip, { once: true });
+  }
+
   function initAuth() {
     const profile = getProfile();
     if (profile && profile.blocked) {
@@ -6795,6 +6931,7 @@ textarea.input {
     renderNetworkStatus();
     startNetworkPolling();
 
+    initSplash();
     initAuth();
   }
 
