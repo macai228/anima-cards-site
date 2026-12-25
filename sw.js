@@ -1,4 +1,4 @@
-const CACHE = 'anima-site-v10';
+const CACHE = 'anima-site-v11';
 const FILES = [
   './',
   './index.html',
