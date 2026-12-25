@@ -3013,6 +3013,287 @@ textarea.input {
   .reveal-summary:not([hidden]) { animation: none !important; }
 }
 
+/* ------------------------------ Анимации открытия деталей карточки и профиля ------------------------------ */
+
+.player-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: -2px 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.player-profile:hover,
+.player-profile:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.player-profile:active {
+  transform: scale(0.96);
+}
+
+.dialog-open .sheet {
+  animation: dialogSheetIn 0.34s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+.dialog-open::backdrop {
+  animation: dialogBackdropIn 0.28s ease both;
+}
+
+.dialog-open #detail-content .detail-art {
+  animation: detailArtIn 0.44s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+
+.dialog-open #detail-content .detail-info > * {
+  animation: detailInfoIn 0.36s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+
+.dialog-open #detail-content .detail-info > :nth-child(1) { animation-delay: 0.05s; }
+.dialog-open #detail-content .detail-info > :nth-child(2) { animation-delay: 0.1s; }
+.dialog-open #detail-content .detail-info > :nth-child(3) { animation-delay: 0.15s; }
+.dialog-open #detail-content .detail-info > :nth-child(4) { animation-delay: 0.2s; }
+.dialog-open #detail-content .detail-info > :nth-child(5) { animation-delay: 0.25s; }
+.dialog-open #detail-content .detail-info > :nth-child(6) { animation-delay: 0.3s; }
+.dialog-open #detail-content .detail-info > :nth-child(7) { animation-delay: 0.35s; }
+.dialog-open #detail-content .detail-info > :nth-child(8) { animation-delay: 0.4s; }
+
+.zoom-dialog.dialog-open .zoom-card {
+  animation: zoomCardDetailIn 0.44s cubic-bezier(0.2, 0.85, 0.25, 1.04) both;
+}
+
+.zoom-dialog.dialog-open .zoom-close {
+  animation: detailInfoIn 0.32s ease 0.18s backwards;
+}
+
+.zoom-dialog.dialog-open .zoom-actions {
+  animation: detailInfoIn 0.32s ease 0.22s backwards;
+}
+
+.dialog-closing {
+  pointer-events: none;
+}
+
+.dialog.dialog-closing .sheet,
+.dialog.dialog-closing .zoom-stage {
+  animation: dialogCloseOut 0.18s ease forwards;
+}
+
+.dialog.dialog-closing::backdrop {
+  animation: dialogBackdropOut 0.18s ease forwards;
+}
+
+@keyframes dialogSheetIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dialogBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes detailArtIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.92) rotate(-1.5deg); }
+  to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes detailInfoIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomCardDetailIn {
+  0% { opacity: 0; transform: translateY(24px) scale(0.78) rotate(-2.5deg); }
+  70% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(0.6deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes dialogCloseOut {
+  to { opacity: 0; transform: translateY(10px) scale(0.97); }
+}
+
+@keyframes dialogBackdropOut {
+  to { opacity: 0; }
+}
+
+/* Профиль игрока */
+
+.profile-dialog {
+  max-width: min(560px, calc(100vw - 24px));
+}
+
+.profile-sheet {
+  padding: 26px;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-right: 34px;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(124, 92, 255, 0.45);
+}
+
+.profile-heading .eyebrow {
+  margin-bottom: 4px;
+}
+
+.profile-heading h2 {
+  margin: 0 0 4px;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.profile-since {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.profile-progress {
+  margin-bottom: 16px;
+}
+
+.profile-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.profile-progress-head strong {
+  color: var(--gold);
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.profile-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.profile-progress-fill {
+  display: block;
+  height: 100%;
+  width: var(--profile-progress, 0%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  animation: profileProgressFill 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) 0.22s backwards;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.profile-stat span {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.profile-stat strong {
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.profile-dialog.dialog-open .profile-avatar {
+  animation: profileAvatarIn 0.5s cubic-bezier(0.2, 0.85, 0.25, 1.1) both;
+}
+
+.profile-dialog.dialog-open .profile-stat {
+  animation: profileStatIn 0.36s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+}
+.profile-dialog.dialog-open .profile-stat:nth-child(1) { animation-delay: 0.08s; }
+.profile-dialog.dialog-open .profile-stat:nth-child(2) { animation-delay: 0.13s; }
+.profile-dialog.dialog-open .profile-stat:nth-child(3) { animation-delay: 0.18s; }
+.profile-dialog.dialog-open .profile-stat:nth-child(4) { animation-delay: 0.23s; }
+
+.profile-dialog.dialog-open .profile-actions {
+  animation: detailInfoIn 0.32s ease 0.28s backwards;
+}
+
+@keyframes profileAvatarIn {
+  0% { opacity: 0; transform: scale(0.55) rotate(-12deg); }
+  65% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes profileStatIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes profileProgressFill {
+  from { width: 0; }
+  to { width: var(--profile-progress, 0%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-open .sheet,
+  .dialog-open::backdrop,
+  .dialog-open #detail-content .detail-art,
+  .dialog-open #detail-content .detail-info > *,
+  .zoom-dialog.dialog-open .zoom-card,
+  .zoom-dialog.dialog-open .zoom-close,
+  .zoom-dialog.dialog-open .zoom-actions,
+  .profile-dialog.dialog-open .profile-avatar,
+  .profile-dialog.dialog-open .profile-stat,
+  .profile-dialog.dialog-open .profile-actions,
+  .profile-progress-fill,
+  .dialog.dialog-closing .sheet,
+  .dialog.dialog-closing .zoom-stage,
+  .dialog.dialog-closing::backdrop { animation: none !important; }
+}
+
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -3108,8 +3389,10 @@ textarea.input {
           <span class="coins-amount"><span id="coins-value">300</span><span class="coins-unit" id="coins-unit">монет</span></span>
         </div>
         <span class="player-chip" id="player-chip" hidden>
-          <span class="player-avatar" id="player-avatar" aria-hidden="true"></span>
-          <span class="player-name" id="player-name"></span>
+          <button class="player-profile" id="btn-profile" type="button" aria-label="Открыть профиль игрока">
+            <span class="player-avatar" id="player-avatar" aria-hidden="true"></span>
+            <span class="player-name" id="player-name"></span>
+          </button>
           <button class="player-logout" id="btn-logout" type="button">Выйти</button>
         </span>
       </div>
@@ -3345,6 +3628,17 @@ textarea.input {
         </svg>
       </button>
       <div id="zoom-content"></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
+    <div class="sheet profile-sheet">
+      <button class="icon-btn" id="profile-close" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div id="profile-content"></div>
     </div>
   </dialog>
 
@@ -4535,6 +4829,50 @@ textarea.input {
 
   /* ------------------------------ Детали карты ------------------------------ */
 
+  let dialogCloseTimers = new WeakMap();
+
+  function prefersReducedMotion() {
+    try {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function openAnimatedDialog(dialog) {
+    if (!dialog) return;
+    const pending = dialogCloseTimers.get(dialog);
+    if (pending) {
+      window.clearTimeout(pending);
+      dialogCloseTimers.delete(dialog);
+    }
+    dialog.classList.remove('dialog-closing');
+    if (!dialog.open) dialog.showModal();
+    dialog.classList.remove('dialog-open');
+    void dialog.offsetWidth;
+    dialog.classList.add('dialog-open');
+  }
+
+  function closeAnimatedDialog(dialog, afterClose) {
+    if (!dialog || !dialog.open) {
+      if (afterClose) afterClose();
+      return;
+    }
+    if (dialog.classList.contains('dialog-closing')) return;
+    const finish = () => {
+      dialog.classList.remove('dialog-closing', 'dialog-open');
+      try { dialog.close(); } catch (err) { /* ignore */ }
+      if (afterClose) afterClose();
+    };
+    if (prefersReducedMotion()) {
+      finish();
+      return;
+    }
+    dialog.classList.add('dialog-closing');
+    const timer = window.setTimeout(finish, 190);
+    dialogCloseTimers.set(dialog, timer);
+  }
+
   function openDetail(cardId) {
     const c = byId.get(cardId);
     if (!c) return;
@@ -4591,7 +4929,7 @@ textarea.input {
     }
 
     const dialog = $('#detail-dialog');
-    if (!dialog.open) dialog.showModal();
+    openAnimatedDialog(dialog);
   }
 
   /* ------------------------------ Увеличенный просмотр карточки ------------------------------ */
@@ -4632,9 +4970,63 @@ textarea.input {
         <button class="btn btn-ghost" data-action="zoom-edit" data-id="${esc(c.id)}" type="button">Редактировать</button>
       </div>`;
     dialog.setAttribute('aria-label', owned ? `${c.name} — увеличенная карточка` : 'Карта не открыта — увеличенная карточка');
-    if (!dialog.open) dialog.showModal();
+    openAnimatedDialog(dialog);
     const closeBtn = $('#zoom-close');
     if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  /* ------------------------------ Профиль игрока ------------------------------ */
+
+  function openProfile() {
+    const profile = getProfile();
+    const dialog = $('#profile-dialog');
+    const content = $('#profile-content');
+    if (!dialog || !content) return;
+    if (!profile) {
+      toast('Профиль не найден — войдите заново');
+      return;
+    }
+    const owned = uniqueCount();
+    const total = totalCards;
+    const share = total ? Math.round((owned / total) * 100) : 0;
+    const initial = profile.name.trim().charAt(0).toUpperCase() || 'И';
+    let since = '';
+    if (profile.createdAt) {
+      try {
+        since = new Date(profile.createdAt).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+      } catch (err) {
+        since = '';
+      }
+    }
+    const coins = Number(state.coins || 0).toLocaleString('ru-RU');
+    const packs = Number(state.packsOpened || 0).toLocaleString('ru-RU');
+    content.innerHTML = `
+      <div class="profile-hero">
+        <span class="profile-avatar" aria-hidden="true">${esc(initial)}</span>
+        <div class="profile-heading">
+          <p class="eyebrow">Профиль игрока</p>
+          <h2 id="profile-title">${esc(profile.name)}</h2>
+          <p class="profile-since">${since ? `В игре с ${esc(since)}` : 'Профиль игрока'}</p>
+        </div>
+      </div>
+      <div class="profile-progress">
+        <div class="profile-progress-head"><span>Прогресс коллекции</span><strong>${owned} / ${total} · ${share}%</strong></div>
+        <div class="profile-progress-track"><span class="profile-progress-fill" style="--profile-progress:${share}%"></span></div>
+      </div>
+      <div class="profile-stats">
+        <div class="profile-stat"><span>Монеты</span><strong>${esc(coins)}</strong></div>
+        <div class="profile-stat"><span>Уникальных карт</span><strong>${owned} / ${total}</strong></div>
+        <div class="profile-stat"><span>Наборов открыто</span><strong>${esc(packs)}</strong></div>
+        <div class="profile-stat"><span>Защита пароля</span><strong>${profile.algo === 'sha256' ? 'SHA-256' : 'FNV'}</strong></div>
+      </div>
+      <div class="profile-actions">
+        <button class="btn btn-ghost" data-action="profile-logout" type="button">Выйти из профиля</button>
+        <button class="btn btn-primary" data-action="profile-close" type="button" data-autofocus>Продолжить</button>
+      </div>`;
+    dialog.setAttribute('aria-label', `Профиль игрока ${profile.name}`);
+    openAnimatedDialog(dialog);
+    const focusBtn = dialog.querySelector('[data-autofocus]');
+    if (focusBtn) focusBtn.focus({ preventScroll: true });
   }
 
   /* ------------------------------ Наборы ------------------------------ */
@@ -7003,20 +7395,23 @@ textarea.input {
     }
 
     const detailDialog = $('#detail-dialog');
-    $('#detail-close').addEventListener('click', () => detailDialog.close());
+    $('#detail-close').addEventListener('click', () => closeAnimatedDialog(detailDialog));
+    detailDialog.addEventListener('cancel', e => {
+      e.preventDefault();
+      closeAnimatedDialog(detailDialog);
+    });
+    detailDialog.addEventListener('close', () => detailDialog.classList.remove('dialog-open', 'dialog-closing'));
     detailDialog.addEventListener('click', e => {
       if (e.target === detailDialog) {
-        detailDialog.close();
+        closeAnimatedDialog(detailDialog);
         return;
       }
       const actionEl = e.target.closest('[data-action]');
       if (!actionEl) return;
       if (actionEl.dataset.action === 'detail-go-packs') {
-        detailDialog.close();
-        setTab('packs');
+        closeAnimatedDialog(detailDialog, () => setTab('packs'));
       } else if (actionEl.dataset.action === 'edit-card') {
-        detailDialog.close();
-        openEditor(actionEl.dataset.id);
+        closeAnimatedDialog(detailDialog, () => openEditor(actionEl.dataset.id));
       } else if (actionEl.dataset.action === 'zoom-open') {
         openZoom(actionEl.dataset.id);
       }
@@ -7024,21 +7419,55 @@ textarea.input {
 
     const zoomDialog = $('#zoom-dialog');
     if (zoomDialog) {
-      $('#zoom-close').addEventListener('click', () => zoomDialog.close());
+      $('#zoom-close').addEventListener('click', () => closeAnimatedDialog(zoomDialog));
+      zoomDialog.addEventListener('cancel', e => {
+        e.preventDefault();
+        closeAnimatedDialog(zoomDialog);
+      });
+      zoomDialog.addEventListener('close', () => zoomDialog.classList.remove('dialog-open', 'dialog-closing'));
       zoomDialog.addEventListener('click', e => {
         if (e.target === zoomDialog) {
-          zoomDialog.close();
+          closeAnimatedDialog(zoomDialog);
           return;
         }
         const actionEl = e.target.closest('[data-action]');
         if (!actionEl) return;
         if (actionEl.dataset.action === 'zoom-detail') {
-          zoomDialog.close();
-          openDetail(actionEl.dataset.id);
+          closeAnimatedDialog(zoomDialog, () => openDetail(actionEl.dataset.id));
         } else if (actionEl.dataset.action === 'zoom-edit') {
-          zoomDialog.close();
-          if (detailDialog.open) detailDialog.close();
-          openEditor(actionEl.dataset.id);
+          closeAnimatedDialog(zoomDialog, () => {
+            if (detailDialog.open) {
+              detailDialog.close();
+              detailDialog.classList.remove('dialog-open', 'dialog-closing');
+            }
+            openEditor(actionEl.dataset.id);
+          });
+        }
+      });
+    }
+
+    const profileDialog = $('#profile-dialog');
+    const profileBtn = $('#btn-profile');
+    if (profileBtn) profileBtn.addEventListener('click', openProfile);
+    if (profileDialog) {
+      const profileClose = $('#profile-close');
+      if (profileClose) profileClose.addEventListener('click', () => closeAnimatedDialog(profileDialog));
+      profileDialog.addEventListener('cancel', e => {
+        e.preventDefault();
+        closeAnimatedDialog(profileDialog);
+      });
+      profileDialog.addEventListener('close', () => profileDialog.classList.remove('dialog-open', 'dialog-closing'));
+      profileDialog.addEventListener('click', e => {
+        if (e.target === profileDialog) {
+          closeAnimatedDialog(profileDialog);
+          return;
+        }
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+        if (actionEl.dataset.action === 'profile-close') {
+          closeAnimatedDialog(profileDialog);
+        } else if (actionEl.dataset.action === 'profile-logout') {
+          closeAnimatedDialog(profileDialog, logoutProfile);
         }
       });
     }
