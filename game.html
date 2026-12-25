@@ -2869,6 +2869,100 @@ textarea.input {
   margin-top: 10px;
 }
 
+/* Анимации входа и регистрации */
+.auth-card { position: relative; }
+.auth-card.is-entering { animation: authCardIn 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
+.auth-card.is-switching { animation: authCardSwitch 0.38s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
+.auth-card.auth-shake { animation: authShake 0.34s ease both; }
+
+.auth-card.is-entering #auth-form > *,
+.auth-card.is-switching #auth-form > * {
+  animation: authFieldIn 0.36s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+.auth-card.is-entering #auth-form > :nth-child(1),
+.auth-card.is-switching #auth-form > :nth-child(1) { animation-delay: 0.04s; }
+.auth-card.is-entering #auth-form > :nth-child(2),
+.auth-card.is-switching #auth-form > :nth-child(2) { animation-delay: 0.07s; }
+.auth-card.is-entering #auth-form > :nth-child(3),
+.auth-card.is-switching #auth-form > :nth-child(3) { animation-delay: 0.1s; }
+.auth-card.is-entering #auth-form > :nth-child(4),
+.auth-card.is-switching #auth-form > :nth-child(4) { animation-delay: 0.13s; }
+.auth-card.is-entering #auth-form > :nth-child(5),
+.auth-card.is-switching #auth-form > :nth-child(5) { animation-delay: 0.16s; }
+.auth-card.is-entering #auth-form > :nth-child(6),
+.auth-card.is-switching #auth-form > :nth-child(6) { animation-delay: 0.19s; }
+.auth-card.is-entering #auth-form > :nth-child(7),
+.auth-card.is-switching #auth-form > :nth-child(7) { animation-delay: 0.22s; }
+.auth-card.is-entering #auth-form > :nth-child(8),
+.auth-card.is-switching #auth-form > :nth-child(8) { animation-delay: 0.25s; }
+.auth-card.is-entering #auth-form > :nth-child(9),
+.auth-card.is-switching #auth-form > :nth-child(9) { animation-delay: 0.28s; }
+
+.auth-card .btn {
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.auth-card .btn:active:not(:disabled) { transform: scale(0.97); }
+
+.form-error.is-alert { animation: authErrorIn 0.3s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
+
+.btn.is-loading {
+  pointer-events: none;
+  opacity: 0.82;
+}
+.btn.is-loading::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: authSpin 0.7s linear infinite;
+}
+
+.app.app-enter { animation: appShellIn 0.42s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
+
+@keyframes authCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.965); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes authCardSwitch {
+  0% { opacity: 0.45; transform: translateY(8px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes authShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+@keyframes authFieldIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes authErrorIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes authSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes appShellIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-card.is-entering,
+  .auth-card.is-switching,
+  .auth-card.auth-shake,
+  .auth-card.is-entering #auth-form > *,
+  .auth-card.is-switching #auth-form > *,
+  .form-error.is-alert,
+  .app.app-enter,
+  .btn.is-loading::after { animation: none !important; }
+}
+
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -5709,6 +5803,7 @@ textarea.input {
   /* ------------------------------ Профиль игрока: регистрация и вход ------------------------------ */
 
   let authMode = 'welcome';
+  let authBusy = false;
 
   async function hashText(text, forceFallback) {
     if (!forceFallback && window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function') {
@@ -5789,11 +5884,57 @@ textarea.input {
     if (!el) return;
     el.hidden = !text;
     el.textContent = text || '';
+    el.classList.remove('is-alert');
+    if (text) {
+      void el.offsetWidth;
+      el.classList.add('is-alert');
+      shakeAuthCard();
+    }
+  }
+
+  function animateAuthCard(switching) {
+    const card = $('.auth-card');
+    if (!card) return;
+    card.classList.remove('is-entering', 'is-switching', 'auth-shake');
+    void card.offsetWidth;
+    card.classList.add(switching ? 'is-switching' : 'is-entering');
+    window.setTimeout(() => {
+      card.classList.remove('is-switching', 'is-entering');
+    }, 650);
+  }
+
+  function shakeAuthCard() {
+    const card = $('.auth-card');
+    if (!card) return;
+    card.classList.remove('is-entering', 'is-switching', 'auth-shake');
+    void card.offsetWidth;
+    card.classList.add('auth-shake');
+    window.setTimeout(() => card.classList.remove('auth-shake'), 380);
+  }
+
+  function setAuthBusy(busy) {
+    authBusy = !!busy;
+    const loginBtn = $('#auth-login-btn');
+    const registerBtn = $('#auth-register-btn');
+    [loginBtn, registerBtn].forEach(btn => {
+      if (!btn) return;
+      btn.disabled = !!busy;
+      btn.classList.remove('is-loading');
+      btn.removeAttribute('aria-busy');
+    });
+    if (!busy) return;
+    const active = authMode === 'register' ? registerBtn : loginBtn;
+    if (active) {
+      active.classList.add('is-loading');
+      active.setAttribute('aria-busy', 'true');
+    }
   }
 
   function showAuth(mode) {
     const profile = getProfile();
     const blocked = !!(profile && profile.blocked);
+    const prevMode = authMode;
+    const wasVisible = !!($('#auth-screen') && !$('#auth-screen').hidden);
     let wanted = String(mode || 'welcome');
     if (wanted === 'login') wanted = 'welcome';
     if (blocked) wanted = 'blocked';
@@ -5851,6 +5992,13 @@ textarea.input {
     $('#auth-confirm').type = 'password';
     $('#auth-pass').setAttribute('autocomplete', isRegister ? 'new-password' : 'current-password');
     authError('');
+    setAuthBusy(false);
+    const splash = $('#app-splash');
+    const splashActive = !!splash && !splash.classList.contains('is-hiding');
+    if (!splashActive) {
+      if (wasVisible && prevMode !== authMode) animateAuthCard(true);
+      else if (!wasVisible) animateAuthCard(false);
+    }
     window.setTimeout(() => {
       try {
         if (isBlocked) return;
@@ -5867,11 +6015,18 @@ textarea.input {
       return;
     }
     profileSessionSet();
+    setAuthBusy(false);
     const screen = $('#auth-screen');
     const shell = $('#app-shell');
     const chip = $('#player-chip');
     if (screen) screen.hidden = true;
-    if (shell) shell.hidden = false;
+    if (shell) {
+      shell.hidden = false;
+      shell.classList.remove('app-enter');
+      void shell.offsetWidth;
+      shell.classList.add('app-enter');
+      window.setTimeout(() => shell.classList.remove('app-enter'), 520);
+    }
     if (chip) chip.hidden = false;
     const nameEl = $('#player-name');
     if (nameEl) nameEl.textContent = profile.name;
@@ -5897,7 +6052,13 @@ textarea.input {
         authError('Введите пароль.');
         return;
       }
-      const hash = await hashProfilePassword(pass, profile.salt, profile.algo === 'fnv');
+      setAuthBusy(true);
+      let hash;
+      try {
+        hash = await hashProfilePassword(pass, profile.salt, profile.algo === 'fnv');
+      } finally {
+        setAuthBusy(false);
+      }
       if (hash !== profile.hash) {
         authError('Неверный пароль. Попробуйте ещё раз.');
         $('#auth-pass').value = '';
@@ -5934,7 +6095,13 @@ textarea.input {
       return;
     }
     const salt = makeSalt();
-    const hash = await hashProfilePassword(pass, salt);
+    setAuthBusy(true);
+    let hash;
+    try {
+      hash = await hashProfilePassword(pass, salt);
+    } finally {
+      setAuthBusy(false);
+    }
     const algo = String(hash).indexOf('fallback') === 0 ? 'fnv' : 'sha256';
     const profile = { name, salt, hash, algo, createdAt: Date.now(), blocked: false, blockedAt: 0 };
     if (!saveProfile(profile)) {
@@ -5948,6 +6115,7 @@ textarea.input {
 
   async function handleAuthSubmit(e) {
     e.preventDefault();
+    if (authBusy) return;
     try {
       await submitAuth();
     } catch (err) {
@@ -5964,10 +6132,11 @@ textarea.input {
 
   function initSplash() {
     const splash = $('#app-splash');
-    if (!splash) return;
+    if (!splash) { animateAuthCard(false); return; }
     const finish = () => {
       if (!splash || splash.classList.contains('is-hiding')) return;
       splash.classList.add('is-hiding');
+      animateAuthCard(false);
       window.setTimeout(() => {
         if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
       }, 500);
