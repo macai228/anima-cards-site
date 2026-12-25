@@ -1,0 +1,17 @@
+{
+  "name": "Анима — коллекция аниме-карт",
+  "short_name": "Анима",
+  "description": "Коллекция аниме-карт «Наруто»: наборы, мини-игры и онлайн-профили игроков.",
+  "lang": "ru",
+  "start_url": "./game.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E1020",
+  "theme_color": "#0E1020",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
