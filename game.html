@@ -3322,12 +3322,183 @@ textarea.input {
   .view-tab-enter { animation: none !important; }
 }
 
+/* ------------------------------ Анимации мини-игр и открытия наборов ------------------------------ */
+
+/* Открытие набора: появление пака, блик фольги, вспышка при вскрытии */
+.pack-step .pack-big {
+  animation: packOfferIn 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) 0.08s backwards;
+}
+
+.pack-step .pack-gloss {
+  animation: packGlossSweep 2.8s ease-in-out 0.5s infinite;
+}
+
+@keyframes packOfferIn {
+  0% { opacity: 0; transform: translateY(18px) scale(0.86) rotate(-3deg); }
+  65% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes packGlossSweep {
+  0% { transform: translateX(-140%) skewX(-12deg); opacity: 0; }
+  18% { opacity: 1; }
+  48% { transform: translateX(140%) skewX(-12deg); opacity: 0; }
+  100% { transform: translateX(140%) skewX(-12deg); opacity: 0; }
+}
+
+#pack-overlay.is-bursting .overlay-panel {
+  animation: packPanelFlash 0.55s ease-out;
+}
+
+@keyframes packPanelFlash {
+  0% {
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(255, 214, 120, 0);
+    filter: brightness(1);
+  }
+  25% {
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 8px rgba(255, 214, 120, 0.35), 0 0 100px 18px rgba(180, 107, 255, 0.6);
+    filter: brightness(1.35);
+  }
+  100% {
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(255, 214, 120, 0);
+    filter: brightness(1);
+  }
+}
+
+.reveal-grid .flip-card.flipped {
+  animation: flipCardReveal 0.55s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@keyframes flipCardReveal {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.07) translateY(-5px); }
+  70% { transform: scale(0.99) translateY(0); }
+  100% { transform: scale(1); }
+}
+
+/* Мини-игры: переключатель, экран результата, награда */
+.game-switch[aria-pressed="true"] {
+  animation: gameSwitchPop 0.3s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+@keyframes gameSwitchPop {
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.game-result:not([hidden]) .game-result-icon {
+  animation: resultIconIn 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+@keyframes resultIconIn {
+  0% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+  55% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+  80% { transform: scale(0.96) rotate(-1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.game-reward:not([hidden]) {
+  animation: rewardPop 0.42s cubic-bezier(0.2, 0.8, 0.25, 1) 0.2s backwards;
+}
+
+@keyframes rewardPop {
+  0% { opacity: 0; transform: scale(0.7) translateY(6px); }
+  60% { opacity: 1; transform: scale(1.08) translateY(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* «Лишняя карта»: вход раунда и реакция на выбор */
+#odd-play.is-entering .game-question {
+  animation: oddQuestionIn 0.32s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+#odd-play.is-entering .odd-card {
+  animation: oddCardIn 0.42s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+  animation-delay: calc(var(--odd-i, 0) * 55ms + 60ms);
+}
+
+@keyframes oddQuestionIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes oddCardIn {
+  0% { opacity: 0; transform: translateY(18px) scale(0.9) rotate(-1.5deg); }
+  65% { opacity: 1; transform: translateY(-3px) scale(1.02) rotate(0.5deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+.odd-card.is-just-wrong {
+  animation: cardWrongShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.odd-card.is-just-correct {
+  animation: cardCorrectPop 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+@keyframes cardWrongShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px) rotate(-1deg); }
+  30% { transform: translateX(5px) rotate(1deg); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes cardCorrectPop {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(94, 211, 155, 0.6); }
+  45% { transform: scale(1.06) translateY(-4px); box-shadow: 0 0 0 10px rgba(94, 211, 155, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(94, 211, 155, 0); }
+}
+
+/* Викторина: реакция на выбор варианта */
+.quiz-option.is-just-wrong {
+  animation: quizWrongShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.quiz-option.is-just-correct {
+  animation: quizCorrectPop 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+@keyframes quizWrongShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-5px); }
+  30% { transform: translateX(4px); }
+  45% { transform: translateX(-3px); }
+  60% { transform: translateX(2px); }
+  75% { transform: translateX(-1px); }
+}
+
+@keyframes quizCorrectPop {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(94, 211, 155, 0.55); }
+  45% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(94, 211, 155, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(94, 211, 155, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pack-step .pack-big,
+  .pack-step .pack-gloss,
+  #pack-overlay.is-bursting .overlay-panel,
+  .reveal-grid .flip-card.flipped,
+  .game-switch[aria-pressed="true"],
+  .game-result:not([hidden]) .game-result-icon,
+  .game-reward:not([hidden]),
+  #odd-play.is-entering .game-question,
+  #odd-play.is-entering .odd-card,
+  .odd-card.is-just-wrong,
+  .odd-card.is-just-correct,
+  .quiz-option.is-just-wrong,
+  .quiz-option.is-just-correct {
+    animation: none !important;
+  }
+}
+
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-</head>
+  <meta name="mobile-web-app-capable" content="yes"></head>
 <body>
   <div class="app-splash" id="app-splash" role="status" aria-label="Запуск приложения «Анима»">
     <div class="app-splash-inner">
@@ -4371,6 +4542,7 @@ textarea.input {
   let currentTab = 'collection';
   let filter = { status: 'all', rank: 'all', anime: 'all' };
   let pack = null;
+  let packBurstTimerId = 0;
   let editor = { cardId: null };
 
   // Индексы, пересобираемые после каждого изменения набора карт.
@@ -5334,6 +5506,18 @@ textarea.input {
     renderPacks();
     renderPackOverlay();
 
+    const overlay = $('#pack-overlay');
+    if (overlay) {
+      if (packBurstTimerId) window.clearTimeout(packBurstTimerId);
+      overlay.classList.remove('is-bursting');
+      void overlay.offsetWidth;
+      overlay.classList.add('is-bursting');
+      packBurstTimerId = window.setTimeout(() => {
+        packBurstTimerId = 0;
+        overlay.classList.remove('is-bursting');
+      }, 650);
+    }
+
     const auto = $('#pack-overlay [data-autofocus]');
     if (auto) auto.focus({ preventScroll: true });
   }
@@ -5374,7 +5558,12 @@ textarea.input {
 
   function closePackOverlay() {
     pack = null;
+    if (packBurstTimerId) {
+      window.clearTimeout(packBurstTimerId);
+      packBurstTimerId = 0;
+    }
     const overlay = $('#pack-overlay');
+    overlay.classList.remove('is-bursting');
     overlay.hidden = true;
     $('#pack-body').innerHTML = '';
     document.body.classList.remove('no-scroll');
@@ -5652,8 +5841,33 @@ textarea.input {
     feedback: '',
     feedbackKind: '',
     rewardGranted: false,
-    lastCardId: ''
+    lastCardId: '',
+    flashWrongId: '',
+    flashCorrectId: ''
   };
+
+  let oddEnterTimerId = 0;
+
+  function clearOddEnterAnimation() {
+    if (oddEnterTimerId) {
+      window.clearTimeout(oddEnterTimerId);
+      oddEnterTimerId = 0;
+    }
+    const playEl = $('#odd-play');
+    if (playEl) playEl.classList.remove('is-entering');
+  }
+
+  function restartOddEnterAnimation() {
+    clearOddEnterAnimation();
+    const playEl = $('#odd-play');
+    if (!playEl) return;
+    void playEl.offsetWidth;
+    playEl.classList.add('is-entering');
+    oddEnterTimerId = window.setTimeout(() => {
+      oddEnterTimerId = 0;
+      playEl.classList.remove('is-entering');
+    }, 700);
+  }
 
   function oddShuffle(list) {
     const arr = list.slice();
@@ -5728,7 +5942,7 @@ textarea.input {
     return true;
   }
 
-  function oddCardMarkup(card) {
+  function oddCardMarkup(card, index) {
     const round = odd.current;
     const wrong = odd.wrongIds.indexOf(card.id) !== -1;
     const isOdd = round && card.id === round.oddId;
@@ -5742,12 +5956,14 @@ textarea.input {
       disabled = true;
       classes.push('is-wrong');
     }
+    if (odd.flashCorrectId === card.id) classes.push('is-just-correct');
+    if (odd.flashWrongId === card.id) classes.push('is-just-wrong');
     const img = card.image
       ? `<img class="odd-card-img" src="${esc(card.image)}" alt="" loading="lazy" decoding="async">`
       : `<span class="odd-card-fallback" aria-hidden="true">${esc((card.name || '?').trim().charAt(0).toUpperCase() || '?')}</span>`;
     const owned = state.owned[card.id] || 0;
     return `
-      <button class="${classes.join(' ')}" data-action="odd-pick" data-id="${esc(card.id)}" type="button"${disabled ? ' disabled' : ''}
+      <button class="${classes.join(' ')}" style="--odd-i:${Number(index) || 0}" data-action="odd-pick" data-id="${esc(card.id)}" type="button"${disabled ? ' disabled' : ''}
               data-rank="${card.rank}" data-country="${esc(card.country)}" data-anime="${esc(card.anime)}" data-name="${esc(card.name)}"
               aria-label="${esc(card.name)} — ${card.rank}-ранг, страна ${esc(card.country)}, аниме «${esc(card.anime)}»">
         <span class="odd-card-art">${img}</span>
@@ -5789,7 +6005,10 @@ textarea.input {
     odd.roundMistakes = 0;
     odd.feedback = '';
     odd.feedbackKind = '';
+    odd.flashWrongId = '';
+    odd.flashCorrectId = '';
     renderOddGame();
+    restartOddEnterAnimation();
   }
 
   function startOddGame() {
@@ -5829,18 +6048,23 @@ textarea.input {
     if (odd.screen !== 'play' || !odd.current || odd.answered) return;
     const round = odd.current;
     if (odd.wrongIds.indexOf(cardId) !== -1) return;
+    clearOddEnterAnimation();
     if (cardId === round.oddId) {
       odd.answered = true;
       odd.solved += 1;
       odd.lastCardId = cardId;
       odd.feedback = oddCorrectFeedback(round);
       odd.feedbackKind = 'ok';
+      odd.flashCorrectId = cardId;
+      odd.flashWrongId = '';
     } else {
       odd.wrongIds.push(cardId);
       odd.roundMistakes += 1;
       odd.mistakes += 1;
       odd.feedback = 'Это не лишняя карта — попробуйте ещё раз.';
       odd.feedbackKind = 'error';
+      odd.flashWrongId = cardId;
+      odd.flashCorrectId = '';
     }
     renderOddGame();
   }
@@ -5930,6 +6154,8 @@ textarea.input {
     if (qEl) qEl.textContent = round.question;
     const cardsEl = $('#odd-cards');
     if (cardsEl) cardsEl.innerHTML = round.cards.map(oddCardMarkup).join('');
+    odd.flashWrongId = '';
+    odd.flashCorrectId = '';
     const feedbackEl = $('#odd-feedback');
     if (feedbackEl) {
       feedbackEl.textContent = odd.feedback || 'Нажмите на карту, которая выбивается из общего правила.';
@@ -5966,8 +6192,12 @@ textarea.input {
     wrongOptions: [],
     feedback: '',
     feedbackKind: '',
-    rewardGranted: false
+    rewardGranted: false,
+    flashWrongIdx: -1,
+    flashCorrectIdx: -1
   };
+
+  let quizEnterTimerId = 0;
 
   const QUIZ_QUESTIONS = [
     { q: 'Кто главный герой аниме «Наруто»?', correct: 'Наруто Узумаки', wrong: ['Саске Учиха', 'Сакура Харуно', 'Какаши Хатаке'] },
@@ -6005,9 +6235,12 @@ textarea.input {
     clearQuizAutoAdvance();
     gameMode = mode === 'quiz' ? 'quiz' : 'odd';
     applyGameModeUi();
-    if (gameMode === 'odd') renderOddGame();
-    else {
+    if (gameMode === 'odd') {
+      renderOddGame();
+      if (odd.screen === 'play') restartOddEnterAnimation();
+    } else {
       renderQuizGame();
+      if (quiz.screen === 'play') restartQuizEnterAnimation();
       if (quiz.screen === 'play' && quiz.answered) scheduleQuizAdvance();
     }
   }
@@ -6048,6 +6281,8 @@ textarea.input {
       disabled = true;
       classes.push('is-wrong');
     }
+    if (quiz.flashCorrectIdx === idx) classes.push('is-just-correct');
+    if (quiz.flashWrongIdx === idx) classes.push('is-just-wrong');
     return `<button class="${classes.join(' ')}" data-action="quiz-pick" data-idx="${idx}" type="button"${disabled ? ' disabled' : ''}>${esc(option)}</button>`;
   }
 
@@ -6066,18 +6301,32 @@ textarea.input {
     }, QUIZ_AUTO_ADVANCE_MS);
   }
 
+  function clearQuizEnterAnimation() {
+    if (quizEnterTimerId) {
+      window.clearTimeout(quizEnterTimerId);
+      quizEnterTimerId = 0;
+    }
+    const playEl = $('#quiz-play');
+    if (playEl) playEl.classList.remove('is-enter');
+  }
+
   function restartQuizEnterAnimation() {
+    clearQuizEnterAnimation();
     const playEl = $('#quiz-play');
     if (!playEl) return;
-    playEl.classList.remove('is-enter');
     void playEl.offsetWidth;
     playEl.classList.add('is-enter');
+    quizEnterTimerId = window.setTimeout(() => {
+      quizEnterTimerId = 0;
+      playEl.classList.remove('is-enter');
+    }, 700);
   }
 
   function startQuizGame() {
     clearQuizAutoAdvance();
-    const startPlayEl = $('#quiz-play');
-    if (startPlayEl) startPlayEl.classList.remove('is-enter');
+    clearQuizEnterAnimation();
+    quiz.flashWrongIdx = -1;
+    quiz.flashCorrectIdx = -1;
     quiz.rounds = quizPickRounds();
     quiz.total = quiz.rounds.length || QUIZ_ROUNDS;
     quiz.roundIndex = 0;
@@ -6091,6 +6340,7 @@ textarea.input {
     quiz.rewardGranted = false;
     quiz.screen = quiz.current ? 'play' : 'start';
     renderQuizGame();
+    if (quiz.screen === 'play') restartQuizEnterAnimation();
   }
 
   function hostGrantQuizReward(payload) {
@@ -6127,17 +6377,22 @@ textarea.input {
     const options = quiz.current.options;
     if (!Number.isInteger(idx) || idx < 0 || idx >= options.length) return;
     if (quiz.wrongOptions.indexOf(idx) !== -1) return;
+    clearQuizEnterAnimation();
     if (options[idx] === quiz.current.correct) {
       quiz.answered = true;
       if (quiz.wrongOptions.length === 0) quiz.correctFirst += 1;
       quiz.feedback = 'Верно!';
       quiz.feedbackKind = 'ok';
+      quiz.flashCorrectIdx = idx;
+      quiz.flashWrongIdx = -1;
       scheduleQuizAdvance();
     } else {
       quiz.wrongOptions.push(idx);
       quiz.mistakes += 1;
       quiz.feedback = 'Неверно — попробуйте другой вариант.';
       quiz.feedbackKind = 'error';
+      quiz.flashWrongIdx = idx;
+      quiz.flashCorrectIdx = -1;
     }
     renderQuizGame();
   }
@@ -6224,6 +6479,8 @@ textarea.input {
     if (qEl) qEl.textContent = current.q;
     const optsEl = $('#quiz-options');
     if (optsEl) optsEl.innerHTML = current.options.map(quizOptionMarkup).join('');
+    quiz.flashWrongIdx = -1;
+    quiz.flashCorrectIdx = -1;
     const feedbackEl = $('#quiz-feedback');
     if (feedbackEl) {
       feedbackEl.textContent = quiz.feedback || 'Выберите один из четырёх вариантов ответа.';
