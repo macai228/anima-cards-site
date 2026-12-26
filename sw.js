@@ -1,8 +1,9 @@
-﻿const CACHE = 'anima-site-v20';
+const CACHE = 'anima-site-v2';
 const FILES = [
   './',
   './index.html',
   './game.html',
+  './admin.html',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
@@ -56,5 +57,3 @@ self.addEventListener('fetch', event => {
     })
   );
 });
-
-
