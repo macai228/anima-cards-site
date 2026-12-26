@@ -3715,6 +3715,197 @@ textarea.input {
   }
 }
 
+/* ------------------------------ Настройки и профиль ------------------------------ */
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+.settings-dialog {
+  max-width: min(520px, calc(100vw - 24px));
+}
+
+.settings-sheet {
+  padding: 26px;
+}
+
+.settings-sheet h2 {
+  margin: 0 0 4px;
+  font-size: clamp(22px, 3.6vw, 28px);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-2);
+}
+
+.settings-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settings-row-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.settings-row-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.settings-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.settings-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.settings-switch:checked {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.settings-switch:checked::after {
+  transform: translateX(19px);
+}
+
+.settings-switch:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.settings-about {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.settings-about-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.settings-actions {
+  margin-top: 18px;
+}
+
+.profile-edit,
+.profile-password {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.profile-sub {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.profile-field {
+  margin-bottom: 8px;
+}
+
+.profile-field .field-label {
+  font-size: 13px;
+}
+
+.profile-error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 107, 107, 0.4);
+  background: rgba(255, 107, 107, 0.12);
+  color: #FFB3B3;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.btn-sm {
+  padding: 9px 14px;
+  font-size: 13px;
+  min-height: 40px;
+  border-radius: 12px;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .settings-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .settings-row .settings-switch {
+    align-self: flex-start;
+  }
+
+  .settings-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-switch::after { transition: none !important; }
+}
+
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -3830,6 +4021,10 @@ textarea.input {
           <span>Сеть</span>
         </button>
         <button class="help-btn" id="btn-help" type="button"><span class="help-mark" aria-hidden="true">?</span>Как играть</button>
+        <button class="help-btn" id="btn-settings" type="button" title="Настройки">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.7M12 18.8v2.7M21.2 12h-2.7M5.5 12H2.8M18.9 5.1l-1.9 1.9M7 17l-1.9 1.9M18.9 18.9 17 17M7 7l-1.9-1.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Настройки</span>
+        </button>
       </div>
     </div>
 
@@ -4218,6 +4413,54 @@ textarea.input {
     </div>
   </dialog>
 
+  <dialog class="dialog settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <div class="sheet settings-sheet">
+      <button class="icon-btn" id="settings-close" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <p class="eyebrow">Приложение «Анима»</p>
+      <h2 id="settings-title">Настройки</h2>
+
+      <div class="settings-list" role="group" aria-label="Настройки отображения и поведения">
+        <label class="settings-row" for="setting-motion">
+          <span class="settings-row-text">
+            <span class="settings-row-title">Уменьшить анимации</span>
+            <span class="settings-row-sub">Отключает плавные переходы и анимации</span>
+          </span>
+          <input class="settings-switch" type="checkbox" id="setting-motion" role="switch">
+        </label>
+        <label class="settings-row" for="setting-haptics">
+          <span class="settings-row-text">
+            <span class="settings-row-title">Вибрация при выборе</span>
+            <span class="settings-row-sub">Короткая отдача при выборе ответа в мини-играх</span>
+          </span>
+          <input class="settings-switch" type="checkbox" id="setting-haptics" role="switch">
+        </label>
+      </div>
+
+      <div class="settings-list" role="group" aria-label="Управление данными">
+        <div class="settings-row">
+          <span class="settings-row-text">
+            <span class="settings-row-title">Сбросить прогресс</span>
+            <span class="settings-row-sub">Вернуть монеты, наборы и прогресс коллекции</span>
+          </span>
+          <button class="btn btn-ghost btn-sm" id="setting-reset" type="button">Сбросить</button>
+        </div>
+      </div>
+
+      <p class="settings-about">
+        <span id="settings-version">Аниме-коллекция «Анима»</span><br>
+        <span class="settings-about-sub">Коллекция аниме-карт. Данные хранятся на этом устройстве.</span>
+      </p>
+
+      <div class="dialog-actions settings-actions">
+        <button class="btn btn-primary" id="settings-done" type="button" data-autofocus>Готово</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
     <form method="dialog" class="sheet sheet-narrow">
       <h2 id="confirm-title">Сбросить прогресс?</h2>
@@ -4254,6 +4497,44 @@ textarea.input {
   const PROFILE_SESSION_KEY = 'anima-cards-session-v1';
   const MIN_PROFILE_PASS = 4;
   const OLD_STORAGE_KEYS = ['anima-cards-v1', 'anima-cards-v2', 'anima-cards-v3', 'anima-cards-v4'];
+
+  // Настройки интерфейса, которые хранит сам игрок (отдельно от правил игры от админ-панели).
+  const PREFS_KEY = 'anima-cards-prefs-v1';
+  const UI_PREFS_DEFAULT = { reduceMotion: false, vibration: true };
+  const APP_VERSION = '3.3';
+
+  function loadPrefs() {
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      const p = raw ? JSON.parse(raw) : null;
+      if (!p || typeof p !== 'object') return { ...UI_PREFS_DEFAULT };
+      return {
+        reduceMotion: p.reduceMotion === true,
+        vibration: p.vibration !== false
+      };
+    } catch (err) {
+      return { ...UI_PREFS_DEFAULT };
+    }
+  }
+
+  let uiPrefs = loadPrefs();
+
+  function savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(uiPrefs)); } catch (err) { /* хранилище недоступно */ }
+  }
+
+  function applyPrefsToDocument() {
+    const html = document.documentElement;
+    if (uiPrefs.reduceMotion) html.classList.add('reduce-motion');
+    else html.classList.remove('reduce-motion');
+  }
+
+  function vibrate(pattern) {
+    if (!uiPrefs.vibration) return;
+    try {
+      if ('vibrate' in navigator) navigator.vibrate(pattern);
+    } catch (err) { /* андроид-телефоны: игнорируем неподдержку */ }
+  }
 
   // Ранги карт: от E-ранга до S-ранга.
   const RANKS = {
@@ -5445,11 +5726,134 @@ textarea.input {
         <div class="profile-stat"><span>Наборов открыто</span><strong>${esc(packs)}</strong></div>
         <div class="profile-stat"><span>Защита пароля</span><strong>${profile.algo === 'sha256' ? 'SHA-256' : 'FNV'}</strong></div>
       </div>
+      <div class="profile-edit">
+        <p class="profile-sub">Редактировать профиль</p>
+        <label class="field profile-field">
+          <span class="field-label">Имя игрока</span>
+          <input class="input" type="text" id="profile-name-input" maxlength="24" autocomplete="nickname" value="${esc(profile.name)}" aria-label="Имя игрока">
+        </label>
+        <button class="btn btn-ghost btn-sm" id="profile-save-name" data-action="profile-save-name" type="button">Сохранить имя</button>
+      </div>
+      <div class="profile-password">
+        <p class="profile-sub">Сменить пароль</p>
+        <label class="field profile-field">
+          <span class="field-label">Текущий пароль</span>
+          <input class="input" type="password" id="profile-current-pass" maxlength="64" autocomplete="current-password" aria-label="Текущий пароль">
+        </label>
+        <label class="field profile-field">
+          <span class="field-label">Новый пароль</span>
+          <input class="input" type="password" id="profile-new-pass" maxlength="64" autocomplete="new-password" aria-label="Новый пароль">
+        </label>
+        <button class="btn btn-ghost btn-sm" id="profile-save-password" data-action="profile-save-password" type="button">Сохранить пароль</button>
+        <p class="profile-error" id="profile-error" hidden></p>
+      </div>
       <div class="profile-actions">
         <button class="btn btn-ghost" data-action="profile-logout" type="button">Выйти из профиля</button>
         <button class="btn btn-primary" data-action="profile-close" type="button" data-autofocus>Продолжить</button>
       </div>`;
     dialog.setAttribute('aria-label', `Профиль игрока ${profile.name}`);
+    openAnimatedDialog(dialog);
+    const focusBtn = dialog.querySelector('[data-autofocus]');
+    if (focusBtn) focusBtn.focus({ preventScroll: true });
+  }
+
+  function profileError(msg) {
+    const errEl = $('#profile-error');
+    if (!errEl) return;
+    if (msg) {
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    } else {
+      errEl.hidden = true;
+      errEl.textContent = '';
+    }
+  }
+
+  async function saveProfileName() {
+    const prof = getProfile();
+    if (!prof) { toast('Профиль не найден — войдите заново'); return; }
+    const input = $('#profile-name-input');
+    const name = input ? input.value.trim() : '';
+    if (name.length < 2) {
+      profileError('Имя должно быть не короче 2 символов.');
+      if (input) input.focus();
+      return;
+    }
+    profileError('');
+    const updated = { ...prof, name: name.slice(0, 24) };
+    if (!saveProfile(updated)) {
+      profileError('Не удалось сохранить имя — хранилище браузера недоступно.');
+      return;
+    }
+    const nameEl = $('#player-name');
+    const avatar = $('#player-avatar');
+    if (nameEl) nameEl.textContent = updated.name;
+    if (avatar) avatar.textContent = updated.name.trim().charAt(0).toUpperCase() || 'И';
+    toast('Имя сохранено');
+    openProfile();
+  }
+
+  async function saveProfilePassword() {
+    const prof = getProfile();
+    if (!prof) { toast('Профиль не найден — войдите заново'); return; }
+    const currentEl = $('#profile-current-pass');
+    const nextEl = $('#profile-new-pass');
+    const current = currentEl ? currentEl.value : '';
+    const next = nextEl ? nextEl.value : '';
+    profileError('');
+    if (!current) {
+      profileError('Введите текущий пароль.');
+      if (currentEl) currentEl.focus();
+      return;
+    }
+    let hash;
+    try {
+      hash = await hashProfilePassword(current, prof.salt, prof.algo === 'fnv');
+    } catch (err) {
+      profileError('Не удалось проверить текущий пароль. Попробуйте ещё раз.');
+      return;
+    }
+    if (hash !== prof.hash) {
+      profileError('Неверный текущий пароль.');
+      if (currentEl) { currentEl.value = ''; currentEl.focus(); }
+      return;
+    }
+    if (next.length < MIN_PROFILE_PASS) {
+      profileError(`Новый пароль должен быть не короче ${MIN_PROFILE_PASS} символов.`);
+      if (nextEl) nextEl.focus();
+      return;
+    }
+    const newSalt = makeSalt();
+    let newHash;
+    try {
+      newHash = await hashProfilePassword(next, newSalt, prof.algo === 'fnv');
+    } catch (err) {
+      profileError('Не удалось обновить пароль. Попробуйте ещё раз.');
+      return;
+    }
+    const updated = { ...prof, salt: newSalt, hash: newHash, createdAt: prof.createdAt };
+    if (!saveProfile(updated)) {
+      profileError('Не удалось сохранить пароль — хранилище браузера недоступно.');
+      return;
+    }
+    if (currentEl) currentEl.value = '';
+    if (nextEl) nextEl.value = '';
+    profileError('');
+    toast('Пароль обновлён');
+    openProfile();
+  }
+
+  /* ------------------------------ Настройки ------------------------------ */
+
+  function openSettings() {
+    const dialog = $('#settings-dialog');
+    if (!dialog) return;
+    const motion = $('#setting-motion');
+    if (motion) motion.checked = uiPrefs.reduceMotion;
+    const haptics = $('#setting-haptics');
+    if (haptics) haptics.checked = uiPrefs.vibration;
+    const version = $('#settings-version');
+    if (version) version.textContent = `Аниме-коллекция «Анима» · версия ${APP_VERSION}`;
     openAnimatedDialog(dialog);
     const focusBtn = dialog.querySelector('[data-autofocus]');
     if (focusBtn) focusBtn.focus({ preventScroll: true });
@@ -6278,6 +6682,7 @@ textarea.input {
       odd.feedbackKind = 'ok';
       odd.flashCorrectId = cardId;
       odd.flashWrongId = '';
+      vibrate([30, 40, 30]);
     } else {
       odd.wrongIds.push(cardId);
       odd.roundMistakes += 1;
@@ -6286,6 +6691,7 @@ textarea.input {
       odd.feedbackKind = 'error';
       odd.flashWrongId = cardId;
       odd.flashCorrectId = '';
+      vibrate([60, 40, 60]);
     }
     renderOddGame();
   }
@@ -6607,6 +7013,7 @@ textarea.input {
       quiz.flashCorrectIdx = idx;
       quiz.flashWrongIdx = -1;
       scheduleQuizAdvance();
+      vibrate([30, 40, 30]);
     } else {
       quiz.wrongOptions.push(idx);
       quiz.mistakes += 1;
@@ -6614,6 +7021,7 @@ textarea.input {
       quiz.feedbackKind = 'error';
       quiz.flashWrongIdx = idx;
       quiz.flashCorrectIdx = -1;
+      vibrate([60, 40, 60]);
     }
     renderQuizGame();
   }
@@ -7987,6 +8395,10 @@ textarea.input {
           closeAnimatedDialog(profileDialog);
         } else if (actionEl.dataset.action === 'profile-logout') {
           closeAnimatedDialog(profileDialog, logoutProfile);
+        } else if (actionEl.dataset.action === 'profile-save-name') {
+          void saveProfileName();
+        } else if (actionEl.dataset.action === 'profile-save-password') {
+          void saveProfilePassword();
         }
       });
     }
@@ -8113,6 +8525,49 @@ textarea.input {
     loadNetworkCfg();
     renderNetworkStatus();
     startNetworkPolling();
+
+    applyPrefsToDocument();
+
+    const settingsBtn = $('#btn-settings');
+    const settingsDialog = $('#settings-dialog');
+    if (settingsBtn) settingsBtn.addEventListener('click', openSettings);
+    if (settingsDialog) {
+      const settingsClose = $('#settings-close');
+      if (settingsClose) settingsClose.addEventListener('click', () => closeAnimatedDialog(settingsDialog));
+      const settingsDone = $('#settings-done');
+      if (settingsDone) settingsDone.addEventListener('click', () => closeAnimatedDialog(settingsDialog));
+      settingsDialog.addEventListener('cancel', e => {
+        e.preventDefault();
+        closeAnimatedDialog(settingsDialog);
+      });
+      settingsDialog.addEventListener('close', () => settingsDialog.classList.remove('dialog-open', 'dialog-closing'));
+      settingsDialog.addEventListener('click', e => {
+        if (e.target === settingsDialog) {
+          closeAnimatedDialog(settingsDialog);
+          return;
+        }
+      });
+      const motionInput = $('#setting-motion');
+      if (motionInput) motionInput.addEventListener('change', () => {
+        uiPrefs.reduceMotion = motionInput.checked;
+        savePrefs();
+        applyPrefsToDocument();
+        toast(motionInput.checked ? 'Анимации отключены' : 'Анимации включены');
+      });
+      const hapticsInput = $('#setting-haptics');
+      if (hapticsInput) hapticsInput.addEventListener('change', () => {
+        uiPrefs.vibration = hapticsInput.checked;
+        savePrefs();
+        toast(hapticsInput.checked ? 'Вибрация включена' : 'Вибрация выключена');
+        if (hapticsInput.checked) vibrate(25);
+      });
+      const resetBtn = $('#setting-reset');
+      if (resetBtn) resetBtn.addEventListener('click', () => {
+        closeAnimatedDialog(settingsDialog);
+        const confirmDialog = $('#confirm-dialog');
+        if (confirmDialog && !confirmDialog.open) confirmDialog.showModal();
+      });
+    }
 
     initSplash();
     initAuth();
