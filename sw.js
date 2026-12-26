@@ -1,7 +1,8 @@
-const CACHE = 'anima-site-v3';
+const CACHE = 'anima-site-v4';
 const FILES = [
   './',
   './index.html',
+  './landing.css',
   './game.html',
   './admin.html',
   './manifest.webmanifest',
