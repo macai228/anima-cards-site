@@ -3726,19 +3726,79 @@ html.reduce-motion *::after {
   scroll-behavior: auto !important;
 }
 
-.settings-dialog {
-  max-width: min(520px, calc(100vw - 24px));
+/* Вкладки профиля: Профиль | Настройки */
+
+.profile-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  margin: 0 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
 }
 
-.settings-sheet {
-  padding: 26px;
+.profile-tab {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.settings-sheet h2 {
+.profile-tab:hover {
+  color: var(--ink-soft);
+}
+
+.profile-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.35);
+}
+
+.profile-tab:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.profile-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.profile-panel[hidden] {
+  display: none;
+}
+
+.profile-panel h2 {
   margin: 0 0 4px;
   font-size: clamp(22px, 3.6vw, 28px);
   letter-spacing: -0.02em;
   line-height: 1.12;
+}
+
+.settings-row-select {
+  align-items: center;
+}
+
+.settings-row-select .input {
+  flex: 0 1 auto;
+  min-width: 148px;
+  max-width: 200px;
+}
+
+.settings-list h2,
+.profile-panel > h2 + .settings-list {
+  margin-top: 12px;
 }
 
 .settings-list {
@@ -3907,10 +3967,7 @@ html.reduce-motion *::after {
 }
 
 </style>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes"></head>
+</head>
 <body>
   <div class="app-splash" id="app-splash" role="status" aria-label="Запуск приложения «Анима»">
     <div class="app-splash-inner">
@@ -4200,6 +4257,7 @@ html.reduce-motion *::after {
             <div class="quiz-options" id="quiz-options" role="group" aria-label="Варианты ответа"></div>
             <p class="game-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
             <div class="game-actions">
+              <button class="btn btn-primary btn-sm" id="quiz-next" data-action="quiz-next" type="button" hidden>Далее</button>
               <button class="btn btn-ghost" id="quiz-quit" data-action="quiz-quit" type="button">Завершить викторину</button>
             </div>
           </div>
@@ -4253,7 +4311,73 @@ html.reduce-motion *::after {
           <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </button>
-      <div id="profile-content"></div>
+      <div class="profile-tabs" role="tablist" aria-label="Разделы профиля">
+        <button class="profile-tab" id="profile-tab-profile" role="tab" aria-selected="true" aria-controls="profile-panel-profile" tabindex="0" type="button">Профиль</button>
+        <button class="profile-tab" id="profile-tab-settings" role="tab" aria-selected="false" aria-controls="profile-panel-settings" tabindex="-1" type="button">Настройки</button>
+      </div>
+      <div class="profile-panel" id="profile-panel-profile" role="tabpanel" aria-labelledby="profile-tab-profile">
+        <div id="profile-content"></div>
+      </div>
+      <div class="profile-panel" id="profile-panel-settings" role="tabpanel" aria-labelledby="profile-tab-settings" hidden>
+        <p class="eyebrow">Приложение «Анима»</p>
+        <h2 id="profile-settings-title">Настройки</h2>
+        <div class="settings-list" role="group" aria-label="Настройки отображения и поведения">
+          <label class="settings-row" for="setting-motion">
+            <span class="settings-row-text">
+              <span class="settings-row-title">Уменьшить анимации</span>
+              <span class="settings-row-sub">Отключает плавные переходы и анимации</span>
+            </span>
+            <input class="settings-switch" type="checkbox" id="setting-motion" role="switch">
+          </label>
+          <label class="settings-row" for="setting-haptics">
+            <span class="settings-row-text">
+              <span class="settings-row-title">Вибрация при выборе</span>
+              <span class="settings-row-sub">Короткая отдача при выборе ответа в мини-играх</span>
+            </span>
+            <input class="settings-switch" type="checkbox" id="setting-haptics" role="switch">
+          </label>
+          <label class="settings-row" for="setting-auto-advance">
+            <span class="settings-row-text">
+              <span class="settings-row-title">Автопереход между вопросами</span>
+              <span class="settings-row-sub">Викторина сама переключается на следующий вопрос</span>
+            </span>
+            <input class="settings-switch" type="checkbox" id="setting-auto-advance" role="switch" checked>
+          </label>
+        </div>
+
+        <div class="settings-list" role="group" aria-label="Общие настройки">
+          <label class="settings-row settings-row-select" for="setting-start-tab">
+            <span class="settings-row-text">
+              <span class="settings-row-title">Вкладка при запуске</span>
+              <span class="settings-row-sub">Какую раздел открыть при запуске приложения</span>
+            </span>
+            <select class="input" id="setting-start-tab" aria-label="Вкладка при запуске">
+              <option value="collection" selected>Коллекция</option>
+              <option value="packs">Наборы</option>
+              <option value="game">Мини-игра</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="settings-list" role="group" aria-label="Управление данными">
+          <div class="settings-row">
+            <span class="settings-row-text">
+              <span class="settings-row-title">Сбросить прогресс</span>
+              <span class="settings-row-sub">Вернуть монеты, наборы и прогресс коллекции</span>
+            </span>
+            <button class="btn btn-ghost btn-sm" id="setting-reset" type="button">Сбросить</button>
+          </div>
+        </div>
+
+        <p class="settings-about">
+          <span id="settings-version">Аниме-коллекция «Анима»</span><br>
+          <span class="settings-about-sub">Коллекция аниме-карт. Данные хранятся на этом устройстве.</span>
+        </p>
+
+        <div class="dialog-actions settings-actions">
+          <button class="btn btn-primary" id="profile-settings-done" type="button">Готово</button>
+        </div>
+      </div>
     </div>
   </dialog>
 
@@ -4413,54 +4537,6 @@ html.reduce-motion *::after {
     </div>
   </dialog>
 
-  <dialog class="dialog settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
-    <div class="sheet settings-sheet">
-      <button class="icon-btn" id="settings-close" type="button" aria-label="Закрыть">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      </button>
-      <p class="eyebrow">Приложение «Анима»</p>
-      <h2 id="settings-title">Настройки</h2>
-
-      <div class="settings-list" role="group" aria-label="Настройки отображения и поведения">
-        <label class="settings-row" for="setting-motion">
-          <span class="settings-row-text">
-            <span class="settings-row-title">Уменьшить анимации</span>
-            <span class="settings-row-sub">Отключает плавные переходы и анимации</span>
-          </span>
-          <input class="settings-switch" type="checkbox" id="setting-motion" role="switch">
-        </label>
-        <label class="settings-row" for="setting-haptics">
-          <span class="settings-row-text">
-            <span class="settings-row-title">Вибрация при выборе</span>
-            <span class="settings-row-sub">Короткая отдача при выборе ответа в мини-играх</span>
-          </span>
-          <input class="settings-switch" type="checkbox" id="setting-haptics" role="switch">
-        </label>
-      </div>
-
-      <div class="settings-list" role="group" aria-label="Управление данными">
-        <div class="settings-row">
-          <span class="settings-row-text">
-            <span class="settings-row-title">Сбросить прогресс</span>
-            <span class="settings-row-sub">Вернуть монеты, наборы и прогресс коллекции</span>
-          </span>
-          <button class="btn btn-ghost btn-sm" id="setting-reset" type="button">Сбросить</button>
-        </div>
-      </div>
-
-      <p class="settings-about">
-        <span id="settings-version">Аниме-коллекция «Анима»</span><br>
-        <span class="settings-about-sub">Коллекция аниме-карт. Данные хранятся на этом устройстве.</span>
-      </p>
-
-      <div class="dialog-actions settings-actions">
-        <button class="btn btn-primary" id="settings-done" type="button" data-autofocus>Готово</button>
-      </div>
-    </div>
-  </dialog>
-
   <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
     <form method="dialog" class="sheet sheet-narrow">
       <h2 id="confirm-title">Сбросить прогресс?</h2>
@@ -4500,17 +4576,20 @@ html.reduce-motion *::after {
 
   // Настройки интерфейса, которые хранит сам игрок (отдельно от правил игры от админ-панели).
   const PREFS_KEY = 'anima-cards-prefs-v1';
-  const UI_PREFS_DEFAULT = { reduceMotion: false, vibration: true };
-  const APP_VERSION = '3.3';
+  const UI_PREFS_DEFAULT = { reduceMotion: false, vibration: true, autoAdvance: true, startTab: 'collection' };
+  const APP_VERSION = '3.4';
 
   function loadPrefs() {
     try {
       const raw = localStorage.getItem(PREFS_KEY);
       const p = raw ? JSON.parse(raw) : null;
       if (!p || typeof p !== 'object') return { ...UI_PREFS_DEFAULT };
+      const startTab = ['collection', 'packs', 'game'].indexOf(p.startTab) !== -1 ? p.startTab : UI_PREFS_DEFAULT.startTab;
       return {
         reduceMotion: p.reduceMotion === true,
-        vibration: p.vibration !== false
+        vibration: p.vibration !== false,
+        autoAdvance: p.autoAdvance !== false,
+        startTab
       };
     } catch (err) {
       return { ...UI_PREFS_DEFAULT };
@@ -5684,7 +5763,40 @@ html.reduce-motion *::after {
 
   /* ------------------------------ Профиль игрока ------------------------------ */
 
-  function openProfile() {
+  function syncSettingsPanel() {
+    const prefs = loadPrefs();
+    const motion = $('#setting-motion');
+    const haptics = $('#setting-haptics');
+    const autoAdvance = $('#setting-auto-advance');
+    const startTab = $('#setting-start-tab');
+    const version = $('#settings-version');
+    if (motion) motion.checked = prefs.reduceMotion;
+    if (haptics) haptics.checked = prefs.vibration;
+    if (autoAdvance) autoAdvance.checked = prefs.autoAdvance;
+    if (startTab) startTab.value = prefs.startTab;
+    if (version) version.textContent = `Анима · версия ${APP_VERSION}`;
+  }
+
+  function showProfileTab(tab) {
+    const isSettings = tab === 'settings';
+    const panelProfile = $('#profile-panel-profile');
+    const panelSettings = $('#profile-panel-settings');
+    const tabProfile = $('#profile-tab-profile');
+    const tabSettings = $('#profile-tab-settings');
+    if (panelProfile) panelProfile.hidden = isSettings;
+    if (panelSettings) panelSettings.hidden = !isSettings;
+    if (tabProfile) {
+      tabProfile.setAttribute('aria-selected', String(!isSettings));
+      tabProfile.tabIndex = isSettings ? -1 : 0;
+    }
+    if (tabSettings) {
+      tabSettings.setAttribute('aria-selected', String(isSettings));
+      tabSettings.tabIndex = isSettings ? 0 : -1;
+    }
+    if (isSettings) syncSettingsPanel();
+  }
+
+  function openProfile(tab) {
     const profile = getProfile();
     const dialog = $('#profile-dialog');
     const content = $('#profile-content');
@@ -5751,9 +5863,12 @@ html.reduce-motion *::after {
         <button class="btn btn-ghost" data-action="profile-logout" type="button">Выйти из профиля</button>
         <button class="btn btn-primary" data-action="profile-close" type="button" data-autofocus>Продолжить</button>
       </div>`;
+    showProfileTab(tab || 'profile');
     dialog.setAttribute('aria-label', `Профиль игрока ${profile.name}`);
     openAnimatedDialog(dialog);
-    const focusBtn = dialog.querySelector('[data-autofocus]');
+    const focusBtn = tab === 'settings'
+      ? $('#profile-settings-done')
+      : dialog.querySelector('[data-autofocus]');
     if (focusBtn) focusBtn.focus({ preventScroll: true });
   }
 
@@ -5841,22 +5956,6 @@ html.reduce-motion *::after {
     profileError('');
     toast('Пароль обновлён');
     openProfile();
-  }
-
-  /* ------------------------------ Настройки ------------------------------ */
-
-  function openSettings() {
-    const dialog = $('#settings-dialog');
-    if (!dialog) return;
-    const motion = $('#setting-motion');
-    if (motion) motion.checked = uiPrefs.reduceMotion;
-    const haptics = $('#setting-haptics');
-    if (haptics) haptics.checked = uiPrefs.vibration;
-    const version = $('#settings-version');
-    if (version) version.textContent = `Аниме-коллекция «Анима» · версия ${APP_VERSION}`;
-    openAnimatedDialog(dialog);
-    const focusBtn = dialog.querySelector('[data-autofocus]');
-    if (focusBtn) focusBtn.focus({ preventScroll: true });
   }
 
   /* ------------------------------ Наборы ------------------------------ */
@@ -6922,6 +7021,7 @@ html.reduce-motion *::after {
 
   function scheduleQuizAdvance() {
     clearQuizAutoAdvance();
+    if (!uiPrefs.autoAdvance) return;
     quizTimerId = window.setTimeout(() => {
       quizTimerId = 0;
       if (quiz.screen === 'play' && quiz.answered) onQuizNext();
@@ -7053,6 +7153,8 @@ html.reduce-motion *::after {
       onQuizPick(parseInt(actionEl.dataset.idx, 10));
     } else if (action === 'quiz-start' || action === 'quiz-again') {
       startQuizGame();
+    } else if (action === 'quiz-next') {
+      onQuizNext();
     } else if (action === 'quiz-quit' || action === 'quiz-back') {
       clearQuizAutoAdvance();
       quiz.screen = 'start';
@@ -7118,6 +7220,8 @@ html.reduce-motion *::after {
     }
     const quitEl = $('#quiz-quit');
     if (quitEl) quitEl.hidden = quiz.answered;
+    const nextEl = $('#quiz-next');
+    if (nextEl) nextEl.hidden = !(quiz.screen === 'play' && quiz.answered && !uiPrefs.autoAdvance);
   }
 
   /* ------------------------------ Вкладки и сброс ------------------------------ */
@@ -8275,7 +8379,7 @@ html.reduce-motion *::after {
     } catch (err) { /* не критично */ }
     rebuildIndex();
     renderAll();
-    setTab('collection');
+    setTab(uiPrefs.startTab || 'collection');
     resizeConfetti();
 
     $('#tab-collection').addEventListener('click', () => setTab('collection'));
@@ -8529,45 +8633,68 @@ html.reduce-motion *::after {
     applyPrefsToDocument();
 
     const settingsBtn = $('#btn-settings');
-    const settingsDialog = $('#settings-dialog');
-    if (settingsBtn) settingsBtn.addEventListener('click', openSettings);
-    if (settingsDialog) {
-      const settingsClose = $('#settings-close');
-      if (settingsClose) settingsClose.addEventListener('click', () => closeAnimatedDialog(settingsDialog));
-      const settingsDone = $('#settings-done');
-      if (settingsDone) settingsDone.addEventListener('click', () => closeAnimatedDialog(settingsDialog));
-      settingsDialog.addEventListener('cancel', e => {
-        e.preventDefault();
-        closeAnimatedDialog(settingsDialog);
-      });
-      settingsDialog.addEventListener('close', () => settingsDialog.classList.remove('dialog-open', 'dialog-closing'));
-      settingsDialog.addEventListener('click', e => {
-        if (e.target === settingsDialog) {
-          closeAnimatedDialog(settingsDialog);
-          return;
-        }
-      });
-      const motionInput = $('#setting-motion');
-      if (motionInput) motionInput.addEventListener('change', () => {
-        uiPrefs.reduceMotion = motionInput.checked;
-        savePrefs();
-        applyPrefsToDocument();
-        toast(motionInput.checked ? 'Анимации отключены' : 'Анимации включены');
-      });
-      const hapticsInput = $('#setting-haptics');
-      if (hapticsInput) hapticsInput.addEventListener('change', () => {
-        uiPrefs.vibration = hapticsInput.checked;
-        savePrefs();
-        toast(hapticsInput.checked ? 'Вибрация включена' : 'Вибрация выключена');
-        if (hapticsInput.checked) vibrate(25);
-      });
-      const resetBtn = $('#setting-reset');
-      if (resetBtn) resetBtn.addEventListener('click', () => {
-        closeAnimatedDialog(settingsDialog);
-        const confirmDialog = $('#confirm-dialog');
-        if (confirmDialog && !confirmDialog.open) confirmDialog.showModal();
-      });
+    const profileDialogEl = $('#profile-dialog');
+    if (settingsBtn) settingsBtn.addEventListener('click', () => openProfile('settings'));
+
+    const tabProfile = $('#profile-tab-profile');
+    const tabSettings = $('#profile-tab-settings');
+    const profileTabs = document.querySelectorAll('[role="tab"][id^="profile-tab-"]');
+    function focusTab(tab) {
+      const target = tab === 'settings' ? tabSettings : tabProfile;
+      if (target) target.focus({ preventScroll: true });
     }
+    if (tabProfile) tabProfile.addEventListener('click', () => { showProfileTab('profile'); tabProfile.focus({ preventScroll: true }); });
+    if (tabSettings) tabSettings.addEventListener('click', () => { showProfileTab('settings'); tabSettings.focus({ preventScroll: true }); });
+    profileTabs.forEach(tab => {
+      tab.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        const current = tab.id === 'profile-tab-settings' ? 1 : 0;
+        let next = current;
+        if (e.key === 'ArrowRight') next = 1;
+        if (e.key === 'ArrowLeft') next = 0;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = 1;
+        const target = next === 1 ? tabSettings : tabProfile;
+        showProfileTab(next === 1 ? 'settings' : 'profile');
+        if (target) target.focus({ preventScroll: true });
+      });
+    });
+
+    const motionInput = $('#setting-motion');
+    if (motionInput) motionInput.addEventListener('change', () => {
+      uiPrefs.reduceMotion = motionInput.checked;
+      savePrefs();
+      applyPrefsToDocument();
+      toast(motionInput.checked ? 'Анимации отключены' : 'Анимации включены');
+    });
+    const hapticsInput = $('#setting-haptics');
+    if (hapticsInput) hapticsInput.addEventListener('change', () => {
+      uiPrefs.vibration = hapticsInput.checked;
+      savePrefs();
+      toast(hapticsInput.checked ? 'Вибрация включена' : 'Вибрация выключена');
+      if (hapticsInput.checked) vibrate(25);
+    });
+    const autoAdvanceInput = $('#setting-auto-advance');
+    if (autoAdvanceInput) autoAdvanceInput.addEventListener('change', () => {
+      uiPrefs.autoAdvance = autoAdvanceInput.checked;
+      savePrefs();
+      toast(autoAdvanceInput.checked ? 'Переход между вопросами автоматический' : 'Переход между вопросами вручную');
+      renderQuizGame();
+    });
+    const startTabInput = $('#setting-start-tab');
+    if (startTabInput) startTabInput.addEventListener('change', () => {
+      uiPrefs.startTab = ['collection', 'packs', 'game'].indexOf(startTabInput.value) !== -1 ? startTabInput.value : 'collection';
+      savePrefs();
+      toast('Вкладка при запуске: ' + ({ collection: 'Коллекция', packs: 'Наборы', game: 'Мини-игра' }[uiPrefs.startTab]));
+    });
+    const resetBtn = $('#setting-reset');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      const confirmDialog = $('#confirm-dialog');
+      if (confirmDialog && !confirmDialog.open) confirmDialog.showModal();
+    });
+    const settingsDone = $('#profile-settings-done');
+    if (settingsDone) settingsDone.addEventListener('click', () => closeAnimatedDialog(profileDialogEl));
 
     initSplash();
     initAuth();
