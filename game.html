@@ -2,10 +2,7 @@
 <html lang="ru" data-single-file="true">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Аниме-коллекция — Анима</title>
   <meta name="description" content="Своя коллекция аниме-карт: добавляйте персонажей, открывайте наборы и собирайте альбом.">
   <meta name="theme-color" content="#0E1020">
@@ -36,8 +33,8 @@
   --r-a: #B46BFF;
   --r-s: #FFC65C;
   --radius: 18px;
-  --font: "Georgia", "PT Serif", "Times New Roman", serif;
-  --mono: "Georgia", "PT Serif", "Times New Roman", serif;
+  --font: "Segoe UI", system-ui, -apple-system, "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "Consolas", "SF Mono", Menlo, monospace;
   color-scheme: dark;
 }
 
@@ -80,17 +77,6 @@ body.no-scroll {
 
 img {
   max-width: 100%;
-}
-
-/* Сенсорные экраны: убирает лишнее задержку и двойное тапа */
-button,
-a,
-[role="button"],
-[role="tab"],
-input,
-select {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
 }
 
 button {
@@ -966,17 +952,17 @@ button {
   align-items: center;
   justify-content: center;
   padding: 18px;
-  background: rgba(6, 7, 16, 0.84);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(6, 7, 16, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   overflow-y: auto;
 }
 
 .overlay-panel {
   width: min(960px, 100%);
   margin: auto;
-  padding: 26px;
-  border-radius: 22px;
+  padding: 28px 24px;
+  border-radius: 24px;
   border: 1px solid var(--line-strong);
   background: linear-gradient(180deg, #1B1E38, #14172B);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
@@ -1231,8 +1217,7 @@ button {
   color: var(--ink);
 }
 
-#confirm-dialog,
-#delete-dialog {
+#confirm-dialog {
   max-width: min(440px, calc(100vw - 24px));
 }
 
@@ -1253,12 +1238,10 @@ button {
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
-/* Общий стиль заголовков всех окон */
-.sheet h2 {
-  margin: 0 0 14px;
+.help-sheet h2 {
+  margin: 6px 0 8px;
   font-size: clamp(22px, 3vw, 28px);
   letter-spacing: -0.02em;
-  line-height: 1.12;
 }
 
 .help-lead {
@@ -1314,6 +1297,12 @@ button {
   text-align: left;
 }
 
+.sheet-narrow h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
 .sheet-narrow p {
   margin: 0 0 18px;
   color: var(--muted);
@@ -1324,17 +1313,6 @@ button {
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
-}
-
-.sheet .dialog-actions,
-.sheet .profile-actions {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  margin-top: 12px;
-  padding: 12px 0 2px;
-  background: linear-gradient(180deg, rgba(20, 23, 43, 0) 0%, #14172b 45%, #14172b 100%);
 }
 
 .icon-btn {
@@ -1753,13 +1731,17 @@ button {
     padding: 20px 16px;
   }
 
+  .sheet-narrow {
+    padding: 22px 18px;
+  }
+
   .overlay {
     padding: 10px;
   }
 
   .overlay-panel {
-    padding: 20px 16px;
-    border-radius: 22px;
+    padding: 22px 14px;
+    border-radius: 18px;
   }
 
   .reveal-grid {
@@ -1793,7 +1775,7 @@ button {
   }
 
   .overlay-panel {
-    padding: 20px 16px;
+    padding: 20px 10px;
   }
 }
 
@@ -1875,6 +1857,12 @@ button {
 }
 
 /* Форма редактора */
+
+.editor-sheet h2 {
+  margin: 4px 0 16px;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.02em;
+}
 
 .editor-grid {
   display: grid;
@@ -2483,12 +2471,36 @@ textarea.input {
   backdrop-filter: blur(4px);
 }
 
+.zoom-dialog {
+  width: fit-content;
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.zoom-dialog::backdrop {
+  background: rgba(4, 5, 12, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
 .zoom-stage {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14px;
+}
+
+.zoom-close {
+  top: -14px;
+  right: -14px;
+  width: 42px;
+  height: 42px;
 }
 
 .zoom-card {
@@ -2570,6 +2582,13 @@ textarea.input {
   .zoom-card {
     width: min(calc(74vh * 2 / 3), calc(100vw - 56px), 360px);
   }
+
+  .zoom-close {
+    top: -12px;
+    right: -12px;
+    width: 40px;
+    height: 40px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2577,105 +2596,6 @@ textarea.input {
     animation: none;
   }
 }
-/* ------------------------------ Анимация запуска приложения ------------------------------ */
-.app-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(620px 620px at 50% 42%, rgba(124, 92, 255, .24), transparent 65%),
-    radial-gradient(500px 420px at 82% 18%, rgba(180, 107, 255, .18), transparent 65%),
-    var(--bg);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .45s ease, visibility .45s ease;
-  animation: appSplashAutoOut .45s ease 2s forwards;
-}
-.app-splash.is-hiding { opacity: 0; visibility: hidden; pointer-events: none; animation: none; }
-.app-splash-inner { position: relative; display: grid; justify-items: center; gap: 8px; padding: 28px; text-align: center; }
-.app-splash-orbit { position: relative; width: 142px; height: 142px; display: grid; place-items: center; margin-bottom: 8px; }
-.app-splash-orbit::before,
-.app-splash-orbit::after { content: ""; position: absolute; border-radius: 50%; }
-.app-splash-orbit::before { inset: 0; border: 1px solid var(--line-strong); animation: appOrbitPulse 1.4s ease-out infinite; }
-.app-splash-orbit::after { inset: 12px; border: 2px dashed rgba(180, 107, 255, .55); animation: appOrbitSpin 4s linear infinite; }
-.app-splash-logo {
-  position: relative;
-  z-index: 2;
-  width: 78px;
-  height: 78px;
-  border-radius: 22px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent-2), var(--accent));
-  box-shadow: 0 18px 50px rgba(124, 92, 255, .55);
-  animation: appLogoPop .75s cubic-bezier(.2, .85, .25, 1.15) both;
-}
-.app-splash-card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 42px;
-  height: 58px;
-  margin: -29px 0 0 -21px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, .28);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
-  opacity: 0;
-  animation: appCardFan .9s cubic-bezier(.2, .8, .25, 1) .15s both;
-}
-.app-splash-card.c1 { background: linear-gradient(160deg, #63441A, #2A1E32); --tx: -70px; --ty: -16px; --rot: -18deg; animation-delay: .15s; }
-.app-splash-card.c2 { background: linear-gradient(160deg, #2D2363, #151936); --tx: 66px; --ty: -22px; --rot: 16deg; animation-delay: .25s; }
-.app-splash-card.c3 { background: linear-gradient(160deg, #4D2378, #1A1742); --tx: 0; --ty: 26px; --rot: 3deg; animation-delay: .35s; }
-.app-splash-title {
-  margin: 4px 0 0;
-  font-size: clamp(1.9rem, 5vw, 2.7rem);
-  font-weight: 900;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  background: linear-gradient(90deg, #fff, #FFD479 55%, #E7A6FF);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: appTitleIn .65s ease .25s both;
-}
-.app-splash-sub { margin: 0; color: var(--muted); font-size: .86rem; letter-spacing: .12em; text-transform: uppercase; animation: appTitleIn .65s ease .38s both; }
-.app-splash-bar { width: 168px; height: 4px; margin-top: 14px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; animation: appTitleIn .4s ease .3s both; }
-.app-splash-bar span { display: block; width: 45%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--gold)); animation: appSplashBar 1.5s cubic-bezier(.3, .75, .3, 1) .1s both; }
-@keyframes appLogoPop {
-  0% { opacity: 0; transform: scale(.55) rotate(-18deg); }
-  65% { opacity: 1; transform: scale(1.08) rotate(4deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-@keyframes appOrbitSpin { to { transform: rotate(360deg); } }
-@keyframes appOrbitPulse {
-  0% { transform: scale(.85); opacity: .9; }
-  100% { transform: scale(1.35); opacity: 0; }
-}
-@keyframes appCardFan {
-  0% { opacity: 0; transform: translate(0, 16px) scale(.6) rotate(0deg); }
-  70% { opacity: 1; }
-  100% { opacity: .92; transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot)); }
-}
-@keyframes appTitleIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes appSplashBar {
-  0% { transform: translateX(-130%); }
-  100% { transform: translateX(260%); }
-}
-@keyframes appSplashAutoOut {
-  to { opacity: 0; visibility: hidden; pointer-events: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .app-splash { display: none !important; }
-  .app-splash * { animation: none !important; }
-}
-
 /* ------------------------------ Профиль игрока: регистрация и вход ------------------------------ */
 
 .auth-screen {
@@ -2738,31 +2658,9 @@ textarea.input {
   accent-color: var(--accent);
 }
 
-#auth-login-btn,
-#auth-register-btn {
+#auth-submit {
   width: 100%;
-}
-
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 2px 0;
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1;
-}
-
-.auth-divider::before,
-.auth-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line-strong);
-}
-
-.auth-divider[hidden] {
-  display: none;
+  margin-top: 2px;
 }
 
 .auth-card .hint {
@@ -2850,1302 +2748,13 @@ textarea.input {
   margin-top: 10px;
 }
 
-/* Анимации входа и регистрации */
-.auth-card { position: relative; }
-.auth-card.is-entering { animation: authCardIn 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
-.auth-card.is-switching { animation: authCardSwitch 0.38s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
-.auth-card.auth-shake { animation: authShake 0.34s ease both; }
-
-.auth-card.is-entering #auth-form > *,
-.auth-card.is-switching #auth-form > * {
-  animation: authFieldIn 0.36s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-.auth-card.is-entering #auth-form > :nth-child(1),
-.auth-card.is-switching #auth-form > :nth-child(1) { animation-delay: 0.04s; }
-.auth-card.is-entering #auth-form > :nth-child(2),
-.auth-card.is-switching #auth-form > :nth-child(2) { animation-delay: 0.07s; }
-.auth-card.is-entering #auth-form > :nth-child(3),
-.auth-card.is-switching #auth-form > :nth-child(3) { animation-delay: 0.1s; }
-.auth-card.is-entering #auth-form > :nth-child(4),
-.auth-card.is-switching #auth-form > :nth-child(4) { animation-delay: 0.13s; }
-.auth-card.is-entering #auth-form > :nth-child(5),
-.auth-card.is-switching #auth-form > :nth-child(5) { animation-delay: 0.16s; }
-.auth-card.is-entering #auth-form > :nth-child(6),
-.auth-card.is-switching #auth-form > :nth-child(6) { animation-delay: 0.19s; }
-.auth-card.is-entering #auth-form > :nth-child(7),
-.auth-card.is-switching #auth-form > :nth-child(7) { animation-delay: 0.22s; }
-.auth-card.is-entering #auth-form > :nth-child(8),
-.auth-card.is-switching #auth-form > :nth-child(8) { animation-delay: 0.25s; }
-.auth-card.is-entering #auth-form > :nth-child(9),
-.auth-card.is-switching #auth-form > :nth-child(9) { animation-delay: 0.28s; }
-
-.auth-card .btn {
-  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-.auth-card .btn:active:not(:disabled) { transform: scale(0.97); }
-
-.form-error.is-alert { animation: authErrorIn 0.3s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
-
-.btn.is-loading {
-  pointer-events: none;
-  opacity: 0.82;
-}
-.btn.is-loading::after {
-  content: "";
-  width: 14px;
-  height: 14px;
-  flex: 0 0 14px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #fff;
-  animation: authSpin 0.7s linear infinite;
-}
-
-.app.app-enter { animation: appShellIn 0.42s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
-
-@keyframes authCardIn {
-  from { opacity: 0; transform: translateY(18px) scale(0.965); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes authCardSwitch {
-  0% { opacity: 0.45; transform: translateY(8px) scale(0.985); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes authShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-7px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(3px); }
-}
-@keyframes authFieldIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes authErrorIn {
-  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes authSpin {
-  to { transform: rotate(360deg); }
-}
-@keyframes appShellIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .auth-card.is-entering,
-  .auth-card.is-switching,
-  .auth-card.auth-shake,
-  .auth-card.is-entering #auth-form > *,
-  .auth-card.is-switching #auth-form > *,
-  .form-error.is-alert,
-  .app.app-enter,
-  .btn.is-loading::after { animation: none !important; }
-}
-
-/* Анимации появления коллекции и карточек */
-#view-collection.collection-enter {
-  animation: collectionViewIn 0.45s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-.card-grid .card {
-  animation: collectionCardIn 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
-  animation-delay: calc(var(--card-i, 0) * 26ms);
-}
-.pack-step,
-.reveal-step {
-  animation: overlayStepIn 0.36s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-.reveal-grid .flip-card {
-  animation: packCardIn 0.48s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
-  animation-delay: calc(var(--card-i, 0) * 75ms);
-}
-.reveal-summary:not([hidden]) {
-  animation: overlaySummaryIn 0.32s ease both;
-}
-@keyframes collectionViewIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes collectionCardIn {
-  0% { opacity: 0; transform: translateY(18px) scale(0.92) rotate(-1.5deg); }
-  60% { opacity: 1; transform: translateY(-3px) scale(1.015) rotate(0.4deg); }
-  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
-}
-@keyframes overlayStepIn {
-  from { opacity: 0; transform: translateY(12px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes packCardIn {
-  0% { opacity: 0; transform: translateY(22px) scale(0.86) rotate(-4deg); }
-  65% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(1deg); }
-  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
-}
-@keyframes overlaySummaryIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #view-collection.collection-enter,
-  .card-grid .card,
-  .pack-step,
-  .reveal-step,
-  .reveal-grid .flip-card,
-  .reveal-summary:not([hidden]) { animation: none !important; }
-}
-
-/* ------------------------------ Анимации открытия деталей карточки и профиля ------------------------------ */
-
-.player-profile {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: -2px 0;
-  padding: 2px 4px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.18s ease, transform 0.18s ease;
-}
-
-.player-profile:hover,
-.player-profile:focus-visible {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.player-profile:active {
-  transform: scale(0.96);
-}
-
-.dialog-open .sheet {
-  animation: dialogSheetIn 0.34s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-
-.dialog-open::backdrop {
-  animation: dialogBackdropIn 0.28s ease both;
-}
-
-.dialog-open #detail-content .detail-art {
-  animation: detailArtIn 0.44s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
-}
-
-.dialog-open #detail-content .detail-info > * {
-  animation: detailInfoIn 0.36s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
-}
-
-.dialog-open #detail-content .detail-info > :nth-child(1) { animation-delay: 0.05s; }
-.dialog-open #detail-content .detail-info > :nth-child(2) { animation-delay: 0.1s; }
-.dialog-open #detail-content .detail-info > :nth-child(3) { animation-delay: 0.15s; }
-.dialog-open #detail-content .detail-info > :nth-child(4) { animation-delay: 0.2s; }
-.dialog-open #detail-content .detail-info > :nth-child(5) { animation-delay: 0.25s; }
-.dialog-open #detail-content .detail-info > :nth-child(6) { animation-delay: 0.3s; }
-.dialog-open #detail-content .detail-info > :nth-child(7) { animation-delay: 0.35s; }
-.dialog-open #detail-content .detail-info > :nth-child(8) { animation-delay: 0.4s; }
-
-.zoom-dialog.dialog-open .zoom-card {
-  animation: zoomCardDetailIn 0.44s cubic-bezier(0.2, 0.85, 0.25, 1.04) both;
-}
-
-.zoom-dialog.dialog-open .zoom-close {
-  animation: detailInfoIn 0.32s ease 0.18s backwards;
-}
-
-.zoom-dialog.dialog-open .zoom-actions {
-  animation: detailInfoIn 0.32s ease 0.22s backwards;
-}
-
-.dialog-closing {
-  pointer-events: none;
-}
-
-.dialog.dialog-closing .sheet,
-.dialog.dialog-closing .zoom-stage {
-  animation: dialogCloseOut 0.18s ease forwards;
-}
-
-.dialog.dialog-closing::backdrop {
-  animation: dialogBackdropOut 0.18s ease forwards;
-}
-
-@keyframes dialogSheetIn {
-  from { opacity: 0; transform: translateY(22px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes dialogBackdropIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes detailArtIn {
-  from { opacity: 0; transform: translateY(14px) scale(0.92) rotate(-1.5deg); }
-  to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
-}
-
-@keyframes detailInfoIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes zoomCardDetailIn {
-  0% { opacity: 0; transform: translateY(24px) scale(0.78) rotate(-2.5deg); }
-  70% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(0.6deg); }
-  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
-}
-
-@keyframes dialogCloseOut {
-  to { opacity: 0; transform: translateY(10px) scale(0.97); }
-}
-
-@keyframes dialogBackdropOut {
-  to { opacity: 0; }
-}
-
-/* Профиль игрока */
-
-.profile-dialog {
-  max-width: min(560px, calc(100vw - 24px));
-}
-
-.profile-hero {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 18px;
-  padding-right: 34px;
-}
-
-.profile-avatar {
-  width: 72px;
-  height: 72px;
-  flex: 0 0 72px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
-  font-size: 30px;
-  font-weight: 900;
-  line-height: 1;
-  text-transform: uppercase;
-  box-shadow: 0 12px 28px rgba(124, 92, 255, 0.45);
-}
-
-.profile-heading .eyebrow {
-  margin-bottom: 4px;
-}
-
-.profile-heading h2 {
-  margin: 0 0 4px;
-  font-size: clamp(24px, 4vw, 32px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.profile-since {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
-.profile-progress {
-  margin-bottom: 16px;
-}
-
-.profile-progress-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 6px;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-}
-
-.profile-progress-head strong {
-  color: var(--gold);
-  font-family: var(--mono);
-  white-space: nowrap;
-}
-
-.profile-progress-track {
-  height: 8px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.profile-progress-fill {
-  display: block;
-  height: 100%;
-  width: var(--profile-progress, 0%);
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent), var(--gold));
-  animation: profileProgressFill 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) 0.22s backwards;
-}
-
-.profile-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.profile-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.profile-stat span {
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
-.profile-stat strong {
-  color: var(--ink);
-  font-size: 18px;
-  line-height: 1.2;
-}
-
-.profile-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.profile-dialog.dialog-open .profile-avatar {
-  animation: profileAvatarIn 0.5s cubic-bezier(0.2, 0.85, 0.25, 1.1) both;
-}
-
-.profile-dialog.dialog-open .profile-stat {
-  animation: profileStatIn 0.36s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
-}
-.profile-dialog.dialog-open .profile-stat:nth-child(1) { animation-delay: 0.08s; }
-.profile-dialog.dialog-open .profile-stat:nth-child(2) { animation-delay: 0.13s; }
-.profile-dialog.dialog-open .profile-stat:nth-child(3) { animation-delay: 0.18s; }
-.profile-dialog.dialog-open .profile-stat:nth-child(4) { animation-delay: 0.23s; }
-
-.profile-dialog.dialog-open .profile-actions {
-  animation: detailInfoIn 0.32s ease 0.28s backwards;
-}
-
-@keyframes profileAvatarIn {
-  0% { opacity: 0; transform: scale(0.55) rotate(-12deg); }
-  65% { opacity: 1; transform: scale(1.08) rotate(3deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-
-@keyframes profileStatIn {
-  from { opacity: 0; transform: translateY(10px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes profileProgressFill {
-  from { width: 0; }
-  to { width: var(--profile-progress, 0%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dialog-open .sheet,
-  .dialog-open::backdrop,
-  .dialog-open #detail-content .detail-art,
-  .dialog-open #detail-content .detail-info > *,
-  .zoom-dialog.dialog-open .zoom-card,
-  .zoom-dialog.dialog-open .zoom-close,
-  .zoom-dialog.dialog-open .zoom-actions,
-  .profile-dialog.dialog-open .profile-avatar,
-  .profile-dialog.dialog-open .profile-stat,
-  .profile-dialog.dialog-open .profile-actions,
-  .profile-progress-fill,
-  .dialog.dialog-closing .sheet,
-  .dialog.dialog-closing .zoom-stage,
-  .dialog.dialog-closing::backdrop { animation: none !important; }
-}
-
-/* Анимации переключения вкладок */
-.tab[aria-selected="true"] {
-  animation: tabPillPop 0.32s cubic-bezier(0.2, 0.8, 0.25, 1);
-}
-
-.view-tab-enter {
-  animation: tabViewIn 0.4s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-
-.view-tab-enter.tab-from-left { --tab-shift-x: -20px; }
-.view-tab-enter.tab-from-right { --tab-shift-x: 20px; }
-
-@keyframes tabViewIn {
-  from { opacity: 0; transform: translate3d(var(--tab-shift-x, 0px), 10px, 0) scale(0.992); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-
-@keyframes tabPillPop {
-  0% { transform: scale(0.92); }
-  60% { transform: scale(1.05); }
-  100% { transform: scale(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tab[aria-selected="true"],
-  .view-tab-enter { animation: none !important; }
-}
-
-/* ------------------------------ Анимации мини-игр и открытия наборов ------------------------------ */
-
-/* Открытие набора: появление пака, блик фольги, вспышка при вскрытии */
-.pack-step .pack-big {
-  animation: packOfferIn 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) 0.08s backwards;
-}
-
-.pack-step .pack-gloss {
-  animation: packGlossSweep 2.8s ease-in-out 0.5s infinite;
-}
-
-@keyframes packOfferIn {
-  0% { opacity: 0; transform: translateY(18px) scale(0.86) rotate(-3deg); }
-  65% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(1deg); }
-  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
-}
-
-@keyframes packGlossSweep {
-  0% { transform: translateX(-140%) skewX(-12deg); opacity: 0; }
-  18% { opacity: 1; }
-  48% { transform: translateX(140%) skewX(-12deg); opacity: 0; }
-  100% { transform: translateX(140%) skewX(-12deg); opacity: 0; }
-}
-
-#pack-overlay.is-bursting .overlay-panel {
-  animation: packPanelFlash 0.55s ease-out;
-}
-
-@keyframes packPanelFlash {
-  0% {
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(255, 214, 120, 0);
-    filter: brightness(1);
-  }
-  25% {
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 8px rgba(255, 214, 120, 0.35), 0 0 100px 18px rgba(180, 107, 255, 0.6);
-    filter: brightness(1.35);
-  }
-  100% {
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(255, 214, 120, 0);
-    filter: brightness(1);
-  }
-}
-
-.reveal-grid .flip-card.flipped {
-  animation: flipCardReveal 0.55s cubic-bezier(0.2, 0.8, 0.25, 1);
-}
-
-@keyframes flipCardReveal {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.07) translateY(-5px); }
-  70% { transform: scale(0.99) translateY(0); }
-  100% { transform: scale(1); }
-}
-
-/* Мини-игры: переключатель, экран результата, награда */
-.game-switch[aria-pressed="true"] {
-  animation: gameSwitchPop 0.3s cubic-bezier(0.2, 0.8, 0.25, 1);
-}
-
-@keyframes gameSwitchPop {
-  0% { transform: scale(0.94); }
-  60% { transform: scale(1.04); }
-  100% { transform: scale(1); }
-}
-
-.game-result:not([hidden]) .game-result-icon {
-  animation: resultIconIn 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-
-@keyframes resultIconIn {
-  0% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
-  55% { opacity: 1; transform: scale(1.18) rotate(4deg); }
-  80% { transform: scale(0.96) rotate(-1deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-
-.game-reward:not([hidden]) {
-  animation: rewardPop 0.42s cubic-bezier(0.2, 0.8, 0.25, 1) 0.2s backwards;
-}
-
-@keyframes rewardPop {
-  0% { opacity: 0; transform: scale(0.7) translateY(6px); }
-  60% { opacity: 1; transform: scale(1.08) translateY(0); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-/* «Лишняя карта»: вход раунда и реакция на выбор */
-#odd-play.is-entering .game-question {
-  animation: oddQuestionIn 0.32s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-
-#odd-play.is-entering .odd-card {
-  animation: oddCardIn 0.42s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
-  animation-delay: calc(var(--odd-i, 0) * 55ms + 60ms);
-}
-
-@keyframes oddQuestionIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes oddCardIn {
-  0% { opacity: 0; transform: translateY(18px) scale(0.9) rotate(-1.5deg); }
-  65% { opacity: 1; transform: translateY(-3px) scale(1.02) rotate(0.5deg); }
-  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
-}
-
-.odd-card.is-just-wrong {
-  animation: cardWrongShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
-.odd-card.is-just-correct {
-  animation: cardCorrectPop 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-
-@keyframes cardWrongShake {
-  0%, 100% { transform: translateX(0); }
-  15% { transform: translateX(-6px) rotate(-1deg); }
-  30% { transform: translateX(5px) rotate(1deg); }
-  45% { transform: translateX(-4px); }
-  60% { transform: translateX(3px); }
-  75% { transform: translateX(-2px); }
-}
-
-@keyframes cardCorrectPop {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(94, 211, 155, 0.6); }
-  45% { transform: scale(1.06) translateY(-4px); box-shadow: 0 0 0 10px rgba(94, 211, 155, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(94, 211, 155, 0); }
-}
-
-/* Викторина: реакция на выбор варианта */
-.quiz-option.is-just-wrong {
-  animation: quizWrongShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
-.quiz-option.is-just-correct {
-  animation: quizCorrectPop 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-}
-
-@keyframes quizWrongShake {
-  0%, 100% { transform: translateX(0); }
-  15% { transform: translateX(-5px); }
-  30% { transform: translateX(4px); }
-  45% { transform: translateX(-3px); }
-  60% { transform: translateX(2px); }
-  75% { transform: translateX(-1px); }
-}
-
-@keyframes quizCorrectPop {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(94, 211, 155, 0.55); }
-  45% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(94, 211, 155, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(94, 211, 155, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pack-step .pack-big,
-  .pack-step .pack-gloss,
-  #pack-overlay.is-bursting .overlay-panel,
-  .reveal-grid .flip-card.flipped,
-  .game-switch[aria-pressed="true"],
-  .game-result:not([hidden]) .game-result-icon,
-  .game-reward:not([hidden]),
-  #odd-play.is-entering .game-question,
-  #odd-play.is-entering .odd-card,
-  .odd-card.is-just-wrong,
-  .odd-card.is-just-correct,
-  .quiz-option.is-just-wrong,
-  .quiz-option.is-just-correct {
-    animation: none !important;
-  }
-}
-
-/* ------------------------------ Компьютер (≥ 1100px) ------------------------------ */
-@media (min-width: 1100px) {
-  .app {
-    max-width: 1320px;
-    padding: 26px 32px 44px;
-  }
-
-  .topbar {
-    gap: 18px 28px;
-  }
-
-  .brand-mark {
-    width: 50px;
-    height: 50px;
-    border-radius: 15px;
-  }
-
-  .brand-text h1 {
-    font-size: clamp(22px, 2.2vw, 30px);
-  }
-
-  .hud {
-    gap: 22px;
-  }
-
-  .progress-hud {
-    width: 230px;
-  }
-
-  .toolbar {
-    padding: 10px 12px;
-    gap: 16px;
-  }
-
-  .tabs {
-    gap: 6px;
-  }
-
-  .tab {
-    padding: 12px 22px;
-    font-size: 15px;
-  }
-
-  .card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
-    gap: 20px;
-  }
-
-  .packs-layout {
-    gap: 26px;
-  }
-
-  .detail-grid {
-    gap: 30px;
-  }
-
-  .odd-cards {
-    gap: 14px;
-  }
-
-  .odd-card {
-    border-radius: 17px;
-  }
-
-  .quiz-option {
-    padding: 15px 18px;
-    font-size: 15px;
-    min-height: 60px;
-  }
-
-  .btn {
-    padding: 13px 26px;
-    font-size: 15.5px;
-    min-height: 46px;
-  }
-
-  .game-panel {
-    padding: 26px 28px 28px;
-  }
-
-  .game-head {
-    gap: 24px;
-  }
-
-  .overlay-panel {
-    padding: 32px 30px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.14);
-    border-radius: 6px;
-    border: 2px solid var(--bg);
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-}
-
-/* ------------------------------ Мобайл и Android (< 768px) ------------------------------ */
-@media (max-width: 767px) {
-  body {
-    overscroll-behavior-y: contain;
-  }
-
-  .app {
-    padding-left: calc(12px + env(safe-area-inset-left, 0px));
-    padding-right: calc(12px + env(safe-area-inset-right, 0px));
-    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-    padding-top: calc(16px + env(safe-area-inset-top, 0px));
-  }
-
-  .topbar {
-    gap: 10px 12px;
-  }
-
-  .hud {
-    gap: 10px;
-  }
-
-  .brand-sub {
-    font-size: 9.5px;
-  }
-
-  .card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-    gap: 10px;
-  }
-
-  .tabs {
-    width: 100%;
-  }
-
-  .tab {
-    min-height: 44px;
-    flex: 1 1 0;
-    padding: 11px 8px;
-    font-size: 13.5px;
-    text-align: center;
-  }
-
-  .toolbar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    margin: 14px 0 0;
-    padding: 10px 0;
-    background: linear-gradient(180deg, rgba(14, 16, 32, 0.94), rgba(14, 16, 32, 0.82) 78%, rgba(14, 16, 32, 0));
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-
-  .btn {
-    min-height: 48px;
-    padding: 12px 20px;
-    font-size: 15px;
-  }
-
-  .game-switch {
-    min-height: 48px;
-  }
-
-  .quiz-option {
-    min-height: 50px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-  }
-}
-
-/* Очень узкие экраны (< 400px) */
-@media (max-width: 400px) {
-  .card-grid {
-    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-    gap: 8px;
-  }
-
-  .brand-mark {
-    width: 38px;
-    height: 38px;
-  }
-
-  .brand-text h1 {
-    font-size: 19px;
-  }
-
-  .topbar {
-    gap: 8px;
-  }
-
-  .hud {
-    gap: 8px;
-  }
-
-  .progress-hud {
-    width: 100%;
-    order: 3;
-  }
-}
-
-/* ------------------------------ Настройки и профиль ------------------------------ */
-
-html.reduce-motion *,
-html.reduce-motion *::before,
-html.reduce-motion *::after {
-  animation-duration: 0.001ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.001ms !important;
-  scroll-behavior: auto !important;
-}
-
-/* Вкладки профиля: Профиль | Настройки */
-
-.profile-tabs {
-  display: flex;
-  gap: 6px;
-  padding: 5px;
-  margin: 0 46px 12px 0;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.profile-tab {
-  flex: 1 1 0;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 14.5px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.profile-tab:hover {
-  color: var(--ink-soft);
-}
-
-.profile-tab[aria-selected="true"] {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.35);
-}
-
-.profile-tab:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
-}
-
-.profile-panel {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.profile-panel[hidden] {
-  display: none;
-}
-
-.profile-panel h2 {
-  margin: 0 0 10px;
-  font-size: clamp(22px, 3vw, 28px);
-  letter-spacing: -0.02em;
-  line-height: 1.12;
-}
-
-.settings-row-select {
-  align-items: center;
-}
-
-.settings-row-select .input {
-  flex: 0 1 auto;
-  min-width: 148px;
-  max-width: 200px;
-}
-
-.settings-list h2,
-.profile-panel > h2 + .settings-list {
-  margin-top: 10px;
-}
-
-.settings-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.settings-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 11px 13px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--panel-2);
-}
-
-.settings-row-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.settings-row-title {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.3;
-}
-
-.settings-row-sub {
-  font-size: 12.5px;
-  color: var(--muted);
-  line-height: 1.35;
-}
-
-.settings-switch {
-  position: relative;
-  width: 46px;
-  height: 26px;
-  flex: none;
-  appearance: none;
-  -webkit-appearance: none;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.12);
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.settings-switch::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.25, 1);
-}
-
-.settings-switch:checked {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.settings-switch:checked::after {
-  transform: translateX(19px);
-}
-
-.settings-switch:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
-}
-
-.settings-about {
-  margin: 12px 0 0;
-  padding: 10px 13px;
-  border-radius: 12px;
-  border: 1px dashed var(--line-strong);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.settings-about-sub {
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
-.settings-actions {
-  margin-top: 12px;
-}
-
-.profile-edit,
-.profile-password {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.profile-sub {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.profile-field {
-  margin-bottom: 8px;
-}
-
-.profile-field .field-label {
-  font-size: 13px;
-}
-
-.profile-error {
-  margin: 0;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 107, 107, 0.4);
-  background: rgba(255, 107, 107, 0.12);
-  color: #FFB3B3;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.btn-sm {
-  padding: 9px 14px;
-  font-size: 13px;
-  min-height: 40px;
-  border-radius: 12px;
-  justify-content: center;
-}
-
-@media (max-width: 480px) {
-  .settings-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .settings-row .settings-switch {
-    align-self: flex-start;
-  }
-
-  .settings-actions .btn {
-    width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .settings-switch::after { transition: none !important; }
-}
-
-/* ------------------------------ Светлая тема ------------------------------ */
-[data-theme="light"] {
-  --bg: #F4F3FA;
-  --panel: #FFFFFF;
-  --panel-2: #ECEBF4;
-  --line: rgba(30, 25, 60, 0.10);
-  --line-strong: rgba(30, 25, 60, 0.22);
-  --ink: #1B1E2E;
-  --ink-soft: #3A3E5C;
-  --muted: #6B6F8F;
-  --accent: #6C4BFF;
-  --accent-2: #9A4BFF;
-  --gold: #C48A1A;
-  --danger: #D23F3F;
-  color-scheme: light;
-}
-
-[data-theme="light"] body {
-  background:
-    radial-gradient(1100px 560px at 12% -10%, #E5DEFB 0%, rgba(229, 222, 251, 0) 62%),
-    radial-gradient(900px 480px at 108% 4%, #DDE6FB 0%, rgba(221, 230, 251, 0) 58%),
-    var(--bg);
-}
-
-/* ------------------------------ Поиск и сортировка ------------------------------ */
-.input-search {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 10px 14px;
-  font-size: 14px;
-}
-
-.filter-row .select-wrap {
-  flex: 1 1 160px;
-  min-width: 0;
-}
-
-.filter-row .select-wrap .select {
-  width: 100%;
-}
-
-/* ------------------------------ Избранное на карточках ------------------------------ */
-.card-fav {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: rgba(14, 16, 32, 0.55);
-  color: var(--gold);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  opacity: 0.75;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.card:hover .card-fav,
-.card-locked:hover .card-fav,
-.card-fav-active {
-  opacity: 1;
-}
-
-.card-fav-active {
-  background: rgba(255, 198, 92, 0.28);
-  border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(255, 198, 92, 0.22);
-}
-
-.card-fav:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* ------------------------------ Статистика, достижения, события ------------------------------ */
-.profile-extra-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.achievements {
-  list-style: none;
-  margin: 6px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 8px;
-}
-
-.achievement {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--panel-2);
-  opacity: 0.55;
-}
-
-.achievement.unlocked {
-  opacity: 1;
-  border-color: rgba(255, 198, 92, 0.45);
-  background: rgba(255, 198, 92, 0.08);
-}
-
-.achievement-icon {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--line-strong);
-  color: var(--muted);
-  font-weight: 700;
-  flex: 0 0 auto;
-}
-
-.achievement.unlocked .achievement-icon {
-  background: var(--gold);
-  color: #171A2E;
-}
-
-.achievement-text b {
-  display: block;
-  font-size: 13px;
-  line-height: 1.25;
-}
-
-.achievement-text small {
-  display: block;
-  margin-top: 2px;
-  font-size: 11.5px;
-  color: var(--muted);
-  line-height: 1.35;
-}
-
-.events {
-  list-style: none;
-  margin: 6px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.events li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  font-size: 12.5px;
-}
-
-.event-text {
-  color: var(--ink-soft);
-  line-height: 1.4;
-}
-
-.event-time {
-  flex: 0 0 auto;
-  color: var(--muted);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.event-empty {
-  color: var(--muted);
-  text-align: center;
-  padding: 14px 10px;
-}
-
-.settings-row-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 560px) {
-  .card-fav {
-    opacity: 0.9;
-    width: 30px;
-    height: 30px;
-  }
-
-  .settings-row-actions .btn {
-    flex: 1 1 auto;
-  }
-}
-
 </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
-  <div class="app-splash" id="app-splash" role="status" aria-label="Запуск приложения «Анима»">
-    <div class="app-splash-inner">
-      <div class="app-splash-orbit" aria-hidden="true">
-        <span class="app-splash-card c1"></span>
-        <span class="app-splash-card c2"></span>
-        <span class="app-splash-card c3"></span>
-        <span class="app-splash-logo">
-          <svg viewBox="0 0 32 32" width="42" height="42"><rect x="6" y="3" width="20" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 9l5 7-5 7-5-7z" fill="currentColor"/></svg>
-        </span>
-      </div>
-      <p class="app-splash-title" aria-hidden="true">Анима</p>
-      <p class="app-splash-sub" aria-hidden="true">коллекция аниме-карт</p>
-      <div class="app-splash-bar" aria-hidden="true"><span></span></div>
-    </div>
-  </div>
   <section class="auth-screen" id="auth-screen" hidden>
     <div class="auth-card">
       <span class="brand-mark auth-mark" aria-hidden="true">
@@ -4155,18 +2764,18 @@ html.reduce-motion *::after {
         </svg>
       </span>
       <p class="eyebrow">Анима · коллекция аниме-карт</p>
-      <h1 id="auth-title">Добро пожаловать</h1>
-      <p class="auth-sub" id="auth-sub">Войдите в профиль игрока или создайте новый аккаунт.</p>
+      <h1 id="auth-title">Регистрация</h1>
+      <p class="auth-sub" id="auth-sub">Создайте профиль игрока — придумайте имя и пароль. Он сохранится в этом браузере.</p>
       <form id="auth-form" novalidate>
-        <label class="field" id="auth-name-field" hidden>
+        <label class="field" id="auth-name-field">
           <span class="field-label">Имя игрока</span>
           <input class="input" type="text" id="auth-name" maxlength="24" autocomplete="nickname" placeholder="Например, Наруто">
         </label>
         <label class="field" id="auth-pass-field">
-          <span class="field-label" id="auth-pass-label">Пароль</span>
-          <input class="input" type="password" id="auth-pass" maxlength="64" autocomplete="current-password" required>
+          <span class="field-label" id="auth-pass-label">Пароль (от 4 символов)</span>
+          <input class="input" type="password" id="auth-pass" maxlength="64" autocomplete="new-password" required>
         </label>
-        <label class="field" id="auth-confirm-field" hidden>
+        <label class="field" id="auth-confirm-field">
           <span class="field-label">Повторите пароль</span>
           <input class="input" type="password" id="auth-confirm" maxlength="64" autocomplete="new-password">
         </label>
@@ -4176,9 +2785,8 @@ html.reduce-motion *::after {
         </label>
         <p class="form-error" id="auth-error" role="alert" hidden></p>
         <button class="btn btn-primary" id="auth-login-btn" type="submit">Войти</button>
-        <div class="auth-divider" id="auth-divider" aria-hidden="true"><span>или</span></div>
-        <button class="btn btn-ghost" id="auth-register-btn" type="button">Регистрация</button>
-        <button class="btn btn-ghost auth-switch-btn" id="auth-switch-btn" type="button" hidden>У меня уже есть аккаунт — войти</button>
+        <button class="btn btn-primary" id="auth-register-btn" type="submit">Зарегистрироваться</button>
+        <button class="btn btn-ghost auth-switch-btn" id="auth-switch-btn" type="button">Зарегистрироваться</button>
       </form>
       <p class="hint" id="auth-note">Профиль хранится только в этом браузере; пароль сохраняется в виде хэша с солью.</p>
     </div>
@@ -4219,10 +2827,8 @@ html.reduce-motion *::after {
           <span class="coins-amount"><span id="coins-value">300</span><span class="coins-unit" id="coins-unit">монет</span></span>
         </div>
         <span class="player-chip" id="player-chip" hidden>
-          <button class="player-profile" id="btn-profile" type="button" aria-label="Открыть профиль игрока">
-            <span class="player-avatar" id="player-avatar" aria-hidden="true"></span>
-            <span class="player-name" id="player-name"></span>
-          </button>
+          <span class="player-avatar" id="player-avatar" aria-hidden="true"></span>
+          <span class="player-name" id="player-name"></span>
           <button class="player-logout" id="btn-logout" type="button">Выйти</button>
         </span>
       </div>
@@ -4240,10 +2846,6 @@ html.reduce-motion *::after {
           <span>Сеть</span>
         </button>
         <button class="help-btn" id="btn-help" type="button"><span class="help-mark" aria-hidden="true">?</span>Как играть</button>
-        <button class="help-btn" id="btn-settings" type="button" title="Настройки">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.7M12 18.8v2.7M21.2 12h-2.7M5.5 12H2.8M18.9 5.1l-1.9 1.9M7 17l-1.9 1.9M18.9 18.9 17 17M7 7l-1.9-1.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <span>Настройки</span>
-        </button>
       </div>
     </div>
 
@@ -4254,33 +2856,17 @@ html.reduce-motion *::after {
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
             Добавить персонажа
           </button>
-          <button class="btn btn-ghost btn-sm" id="btn-surprise" data-action="surprise" type="button">Удиви меня</button>
           <p class="hint" id="pool-note">В наборах пока нет персонажей</p>
         </div>
 
         <div class="filters" id="collection-filters" role="group" aria-label="Фильтры коллекции" hidden>
-          <div class="filter-row">
-            <span class="filter-label" aria-hidden="true">Поиск</span>
-            <input class="input input-search" id="filter-query" type="search" placeholder="Имя, аниме, клан…" aria-label="Поиск по картам" autocomplete="off" spellcheck="false">
-          </div>
           <div class="filter-row">
             <span class="filter-label" aria-hidden="true">Показать</span>
             <div class="chip-group" role="group" aria-label="По наличию">
               <button class="chip" data-filter-status="all" aria-pressed="true" type="button">Все <span class="chip-count" id="count-all">0</span></button>
               <button class="chip" data-filter-status="owned" aria-pressed="false" type="button">В коллекции <span class="chip-count" id="count-owned">0</span></button>
               <button class="chip" data-filter-status="locked" aria-pressed="false" type="button">Не открыты <span class="chip-count" id="count-locked">0</span></button>
-              <button class="chip" id="chip-wishlist" data-filter-wishlist aria-pressed="false" type="button">Избранное <span class="chip-count" id="count-wishlist">0</span></button>
             </div>
-          </div>
-          <div class="filter-row">
-            <span class="filter-label" aria-hidden="true">Сортировка</span>
-            <span class="select-wrap">
-              <select class="select" id="sort-select" aria-label="Сортировка карт">
-                <option value="rank">По рангу</option>
-                <option value="name">По имени</option>
-                <option value="anime">По аниме</option>
-              </select>
-            </span>
           </div>
           <div class="filter-row">
             <span class="filter-label" aria-hidden="true">Ранг</span>
@@ -4435,7 +3021,6 @@ html.reduce-motion *::after {
             <div class="quiz-options" id="quiz-options" role="group" aria-label="Варианты ответа"></div>
             <p class="game-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
             <div class="game-actions">
-              <button class="btn btn-primary btn-sm" id="quiz-next" data-action="quiz-next" type="button" hidden>Далее</button>
               <button class="btn btn-ghost" id="quiz-quit" data-action="quiz-quit" type="button">Завершить викторину</button>
             </div>
           </div>
@@ -4472,108 +3057,13 @@ html.reduce-motion *::after {
   </dialog>
 
   <dialog class="dialog zoom-dialog" id="zoom-dialog" aria-label="Увеличенная карточка">
-    <div class="sheet zoom-stage">
+    <div class="zoom-stage">
       <button class="icon-btn zoom-close" id="zoom-close" type="button" aria-label="Закрыть">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </button>
       <div id="zoom-content"></div>
-    </div>
-  </dialog>
-
-  <dialog class="dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-title">
-    <div class="sheet profile-sheet">
-      <button class="icon-btn" id="profile-close" type="button" aria-label="Закрыть">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      </button>
-      <div class="profile-tabs" role="tablist" aria-label="Разделы профиля">
-        <button class="profile-tab" id="profile-tab-profile" role="tab" aria-selected="true" aria-controls="profile-panel-profile" tabindex="0" type="button">Профиль</button>
-        <button class="profile-tab" id="profile-tab-settings" role="tab" aria-selected="false" aria-controls="profile-panel-settings" tabindex="-1" type="button">Настройки</button>
-      </div>
-      <div class="profile-panel" id="profile-panel-profile" role="tabpanel" aria-labelledby="profile-tab-profile">
-        <div id="profile-content"></div>
-      </div>
-      <div class="profile-panel" id="profile-panel-settings" role="tabpanel" aria-labelledby="profile-tab-settings" hidden>
-        <p class="eyebrow">Приложение «Анима»</p>
-        <h2 id="profile-settings-title">Настройки</h2>
-        <div class="settings-list" role="group" aria-label="Настройки отображения и поведения">
-          <label class="settings-row" for="setting-motion">
-            <span class="settings-row-text">
-              <span class="settings-row-title">Уменьшить анимации</span>
-              <span class="settings-row-sub">Отключает плавные переходы и анимации</span>
-            </span>
-            <input class="settings-switch" type="checkbox" id="setting-motion" role="switch">
-          </label>
-          <label class="settings-row" for="setting-haptics">
-            <span class="settings-row-text">
-              <span class="settings-row-title">Вибрация при выборе</span>
-              <span class="settings-row-sub">Короткая отдача при выборе ответа в мини-играх</span>
-            </span>
-            <input class="settings-switch" type="checkbox" id="setting-haptics" role="switch">
-          </label>
-          <label class="settings-row" for="setting-auto-advance">
-            <span class="settings-row-text">
-              <span class="settings-row-title">Автопереход между вопросами</span>
-              <span class="settings-row-sub">Викторина сама переключается на следующий вопрос</span>
-            </span>
-            <input class="settings-switch" type="checkbox" id="setting-auto-advance" role="switch" checked>
-          </label>
-          <label class="settings-row" for="setting-theme">
-            <span class="settings-row-text">
-              <span class="settings-row-title">Светлая тема</span>
-              <span class="settings-row-sub">Светлый интерфейс вместо тёмного</span>
-            </span>
-            <input class="settings-switch" type="checkbox" id="setting-theme" role="switch">
-          </label>
-        </div>
-
-        <div class="settings-list" role="group" aria-label="Общие настройки">
-          <label class="settings-row settings-row-select" for="setting-start-tab">
-            <span class="settings-row-text">
-              <span class="settings-row-title">Вкладка при запуске</span>
-              <span class="settings-row-sub">Какую вкладку открыть при запуске</span>
-            </span>
-            <select class="input" id="setting-start-tab" aria-label="Вкладка при запуске">
-              <option value="collection" selected>Коллекция</option>
-              <option value="packs">Наборы</option>
-              <option value="game">Мини-игра</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="settings-list" role="group" aria-label="Управление данными">
-          <div class="settings-row">
-            <span class="settings-row-text">
-              <span class="settings-row-title">Резервная копия</span>
-              <span class="settings-row-sub">Сохранить или восстановить прогресс</span>
-            </span>
-            <span class="settings-row-actions">
-              <button class="btn btn-ghost btn-sm" id="setting-export" type="button">Сохранить</button>
-              <button class="btn btn-ghost btn-sm" id="setting-import" type="button">Загрузить</button>
-            </span>
-          </div>
-          <input type="file" id="setting-import-file" accept="application/json,.json" hidden>
-          <div class="settings-row">
-            <span class="settings-row-text">
-              <span class="settings-row-title">Сбросить прогресс</span>
-              <span class="settings-row-sub">Вернуть монеты, наборы и прогресс коллекции</span>
-            </span>
-            <button class="btn btn-ghost btn-sm" id="setting-reset" type="button">Сбросить</button>
-          </div>
-        </div>
-
-        <p class="settings-about">
-          <span id="settings-version">Аниме-коллекция «Анима»</span><br>
-          <span class="settings-about-sub">Коллекция аниме-карт. Данные хранятся на этом устройстве.</span>
-        </p>
-
-        <div class="dialog-actions settings-actions">
-          <button class="btn btn-primary" id="profile-settings-done" type="button">Готово</button>
-        </div>
-      </div>
     </div>
   </dialog>
 
@@ -4752,7 +3242,7 @@ html.reduce-motion *::after {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-﻿(() => {
+(() => {
   'use strict';
 
   /* ======================================================================
@@ -4769,53 +3259,6 @@ html.reduce-motion *::after {
   const PROFILE_SESSION_KEY = 'anima-cards-session-v1';
   const MIN_PROFILE_PASS = 4;
   const OLD_STORAGE_KEYS = ['anima-cards-v1', 'anima-cards-v2', 'anima-cards-v3', 'anima-cards-v4'];
-
-  // Настройки интерфейса, которые хранит сам игрок (отдельно от правил игры от админ-панели).
-  const PREFS_KEY = 'anima-cards-prefs-v1';
-  const UI_PREFS_DEFAULT = { reduceMotion: false, vibration: true, autoAdvance: true, startTab: 'collection' };
-  const APP_VERSION = '3.5';
-
-  function loadPrefs() {
-    try {
-      const raw = localStorage.getItem(PREFS_KEY);
-      const p = raw ? JSON.parse(raw) : null;
-      if (!p || typeof p !== 'object') return { ...UI_PREFS_DEFAULT };
-      const startTab = ['collection', 'packs', 'game'].indexOf(p.startTab) !== -1 ? p.startTab : UI_PREFS_DEFAULT.startTab;
-      return {
-        reduceMotion: p.reduceMotion === true,
-        vibration: p.vibration !== false,
-        autoAdvance: p.autoAdvance !== false,
-        startTab
-      };
-    } catch (err) {
-      return { ...UI_PREFS_DEFAULT };
-    }
-  }
-
-  let uiPrefs = loadPrefs();
-
-  function savePrefs() {
-    try { localStorage.setItem(PREFS_KEY, JSON.stringify(uiPrefs)); } catch (err) { /* хранилище недоступно */ }
-  }
-
-  function applyPrefsToDocument() {
-    const html = document.documentElement;
-    if (uiPrefs.reduceMotion) html.classList.add('reduce-motion');
-    else html.classList.remove('reduce-motion');
-    applyTheme();
-  }
-
-  function applyTheme() {
-    const theme = (typeof state !== 'undefined' && state && state.theme === 'light') ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', theme);
-  }
-
-  function vibrate(pattern) {
-    if (!uiPrefs.vibration) return;
-    try {
-      if ('vibrate' in navigator) navigator.vibrate(pattern);
-    } catch (err) { /* андроид-телефоны: игнорируем неподдержку */ }
-  }
 
   // Ранги карт: от E-ранга до S-ранга.
   const RANKS = {
@@ -5323,9 +3766,8 @@ html.reduce-motion *::after {
 
   let state = loadState();
   let currentTab = 'collection';
-  let filter = { status: 'all', rank: 'all', anime: 'all', query: '', sort: 'rank', wishlistOnly: false };
+  let filter = { status: 'all', rank: 'all', anime: 'all' };
   let pack = null;
-  let packBurstTimerId = 0;
   let editor = { cardId: null };
 
   // Индексы, пересобираемые после каждого изменения набора карт.
@@ -5338,18 +3780,7 @@ html.reduce-motion *::after {
   let toastTimer = null;
 
   function defaultState() {
-    return {
-      coins: settings.startCoins,
-      owned: {},
-      packsOpened: 0,
-      lastBonus: null,
-      wishlist: [],
-      stats: { games: 0, correct: 0, wrong: 0, packsOpened: 0, bonusTaken: 0, coinsEarned: 0 },
-      achievements: [],
-      events: [],
-      theme: 'dark',
-      cards: DEFAULT_CARDS.map(c => ({ ...c }))
-    };
+    return { coins: settings.startCoins, owned: {}, packsOpened: 0, lastBonus: null, cards: DEFAULT_CARDS.map(c => ({ ...c })) };
   }
 
   function makeId() {
@@ -5433,24 +3864,8 @@ html.reduce-motion *::after {
       owned,
       packsOpened: Number.isFinite(data.packsOpened) && data.packsOpened >= 0 ? Math.floor(data.packsOpened) : 0,
       lastBonus: typeof data.lastBonus === 'string' ? data.lastBonus : null,
-      wishlist: Array.isArray(data.wishlist) ? data.wishlist.filter(id => typeof id === 'string').slice(0, 200) : [],
-      stats: sanitizeStats(data.stats),
-      achievements: Array.isArray(data.achievements) ? data.achievements.filter(id => typeof id === 'string').slice(0, 50) : [],
-      events: Array.isArray(data.events) ? data.events.filter(ev => ev && typeof ev === 'object' && typeof ev.text === 'string').slice(0, 20) : [],
-      theme: data.theme === 'light' ? 'light' : 'dark',
       cards: cleanCards
     };
-  }
-
-  function sanitizeStats(raw) {
-    const def = { games: 0, correct: 0, wrong: 0, packsOpened: 0, bonusTaken: 0, coinsEarned: 0 };
-    if (!raw || typeof raw !== 'object') return def;
-    const out = { ...def };
-    Object.keys(def).forEach(k => {
-      const v = Number(raw[k]);
-      if (Number.isFinite(v) && v >= 0) out[k] = Math.floor(v);
-    });
-    return out;
   }
 
   function loadState() {
@@ -5493,128 +3908,6 @@ html.reduce-motion *::after {
   function todayKey() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  }
-
-  /* ------------------------------ Журнал событий ------------------------------ */
-
-  function logEvent(text) {
-    if (!text) return;
-    state.events = Array.isArray(state.events) ? state.events : [];
-    state.events.unshift({ ts: Date.now(), text: String(text).slice(0, 120) });
-    if (state.events.length > 20) state.events = state.events.slice(0, 20);
-    saveState();
-  }
-
-  function formatEventTime(ts) {
-    try {
-      const d = new Date(ts);
-      const now = new Date();
-      const sameDay = d.toDateString() === now.toDateString();
-      if (sameDay) return `сегодня в ${d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}`;
-      return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
-    } catch (err) { return ''; }
-  }
-
-  /* ------------------------------ Достижения ------------------------------ */
-
-  const ACHIEVEMENTS = [
-    { id: 'first-pack', title: 'Первый набор', text: 'Откройте первый набор карт', check: s => (s.packsOpened || 0) >= 1 },
-    { id: 'packs-10', title: 'Коллекционер', text: 'Откройте 10 наборов карт', check: s => (s.packsOpened || 0) >= 10 },
-    { id: 'collect-25', title: 'Четверть альбома', text: 'Соберите 25% коллекции', check: () => collectionShare() >= 25 },
-    { id: 'collect-50', title: 'Половина альбома', text: 'Соберите 50% коллекции', check: () => collectionShare() >= 50 },
-    { id: 'collect-100', title: 'Альбом собран!', text: 'Соберите 100% коллекции', check: () => collectionShare() >= 100 },
-    { id: 'games-10', title: 'Игрок', text: 'Сыграйте 10 раз мини-игры', check: s => (s.stats && s.stats.games) >= 10 },
-    { id: 'coins-1000', title: 'Меценат', text: 'Накопить 1000 монет за жизнь', check: s => (s.stats && s.stats.coinsEarned) >= 1000 }
-  ];
-
-  function collectionShare() {
-    return totalCards ? Math.round((uniqueCount() / totalCards) * 100) : 0;
-  }
-
-  function unlockedAchievements(s) {
-    return ACHIEVEMENTS.filter(a => { try { return a.check(s); } catch (err) { return false; } }).map(a => a.id);
-  }
-
-  function checkAchievements() {
-    const s = state;
-    const fresh = unlockedAchievements(s);
-    const current = Array.isArray(s.achievements) ? s.achievements : [];
-    const newOnes = fresh.filter(id => current.indexOf(id) === -1);
-    if (newOnes.length === 0) { s.achievements = fresh; return; }
-    s.achievements = fresh;
-    newOnes.forEach(id => {
-      const a = ACHIEVEMENTS.find(x => x.id === id);
-      if (a) {
-        toast(`🏆 Достижение: ${a.title}`);
-        logEvent(`Достижение «${a.title}»`);
-      }
-    });
-    saveState();
-  }
-
-  /* ------------------------------ Экспорт / импорт ------------------------------ */
-
-  function exportStateJson() {
-    try {
-      const payload = {
-        app: 'anima-cards',
-        format: 'anima-cards-state',
-        formatVersion: 1,
-        exportedAt: new Date().toISOString(),
-        state: {
-          coins: state.coins,
-          owned: state.owned,
-          packsOpened: state.packsOpened,
-          lastBonus: state.lastBonus,
-          wishlist: Array.isArray(state.wishlist) ? state.wishlist : [],
-          stats: sanitizeStats(state.stats),
-          achievements: Array.isArray(state.achievements) ? state.achievements : [],
-          events: Array.isArray(state.events) ? state.events.slice(0, 20) : [],
-          theme: state.theme === 'light' ? 'light' : 'dark',
-          cards: state.cards
-        }
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `anima-cards-backup-${todayKey()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-      logEvent('Резервная копия сохранена');
-      toast('Резервная копия сохранена');
-      return true;
-    } catch (err) {
-      toast('Не удалось сохранить резервную копию');
-      return false;
-    }
-  }
-
-  function importStateJson(raw) {
-    try {
-      const parsed = JSON.parse(raw);
-      const data = parsed && parsed.format === 'anima-cards-state' && parsed.state ? parsed.state : parsed;
-      if (!data || typeof data !== 'object') throw new Error('Некорректный формат');
-      const next = sanitizeState({
-        ...data,
-        coins: Number.isFinite(data.coins) ? data.coins : 0,
-        cards: Array.isArray(data.cards) ? data.cards : []
-      });
-      if (!next.cards || next.cards.length === 0) throw new Error('В файле нет персонажей');
-      state = next;
-      rebuildIndex();
-      renderAll();
-      renderHud();
-      renderPacks();
-      logEvent('Резервная копия загружена');
-      toast('Резервная копия загружена');
-      return true;
-    } catch (err) {
-      toast('Не удалось загрузить резервную копию');
-      return false;
-    }
   }
 
   /* ------------------------------ Розыгрыш карт ------------------------------ */
@@ -5746,59 +4039,16 @@ html.reduce-motion *::after {
   /* ------------------------------ Коллекция ------------------------------ */
 
   function visibleCards() {
-    const query = (filter.query || '').trim().toLowerCase();
-    const wishlistSet = new Set(Array.isArray(state.wishlist) ? state.wishlist : []);
-    const list = cards
+    return cards
       .filter(c => {
         const owned = (state.owned[c.id] || 0) > 0;
         if (filter.status === 'owned' && !owned) return false;
         if (filter.status === 'locked' && owned) return false;
         if (filter.rank !== 'all' && c.rank !== filter.rank) return false;
         if (filter.anime !== 'all' && c.anime !== filter.anime) return false;
-        if (filter.wishlistOnly && !wishlistSet.has(c.id)) return false;
-        if (query) {
-          const hay = `${c.name} ${c.anime} ${c.epithet} ${c.country} ${c.village} ${c.clan}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
         return true;
-      });
-    const sortMode = filter.sort || 'rank';
-    if (sortMode === 'name') {
-      list.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-    } else if (sortMode === 'anime') {
-      list.sort((a, b) => a.anime.localeCompare(b.anime, 'ru') || RANKS[a.rank].order - RANKS[b.rank].order);
-    } else {
-      list.sort((a, b) => RANKS[a.rank].order - RANKS[b.rank].order || a.name.localeCompare(b.name, 'ru'));
-    }
-    return list;
-  }
-
-  function isFavorite(cardId) {
-    return Array.isArray(state.wishlist) && state.wishlist.indexOf(cardId) !== -1;
-  }
-
-  function toggleWishlist(cardId) {
-    if (!Array.isArray(state.wishlist)) state.wishlist = [];
-    const i = state.wishlist.indexOf(cardId);
-    const card = byId.get(cardId);
-    if (i === -1) {
-      state.wishlist.push(cardId);
-      if (card) logEvent(`� ���������: ${card.name}`);
-      toast('����� � ���������');
-    } else {
-      state.wishlist.splice(i, 1);
-      toast('������ �� ���������');
-    }
-    saveState();
-    renderCollection();
-  }
-
-  function surpriseCard() {
-    const owned = cards.filter(c => (state.owned[c.id] || 0) > 0);
-    const pool = owned.length ? owned : cards;
-    if (!pool.length) return;
-    const card = pool[Math.floor(Math.random() * pool.length)];
-    openDetail(card.id);
+      })
+      .sort((a, b) => RANKS[a.rank].order - RANKS[b.rank].order || a.name.localeCompare(b.name, 'ru'));
   }
 
   function cardArtMarkup(c, cls) {
@@ -5831,35 +4081,31 @@ html.reduce-motion *::after {
       </span>`;
   }
 
-  function cardMarkup(c, index) {
+  function cardMarkup(c) {
     const count = state.owned[c.id] || 0;
     const r = RANKS[c.rank];
-    const order = Math.min(Number(index) || 0, 20);
-    const fav = isFavorite(c.id);
-    const star = `<button class="card-fav${fav ? ' card-fav-active' : ''}" data-action="wishlist" data-id="${esc(c.id)}" type="button" aria-label="${fav ? '������ �� ���������' : '�������� � ���������'}" aria-pressed="${fav}">★</button>`;
 
     if (count > 0) {
       return `
-        <button class="card" style="--card-i:${order}" data-action="detail" data-id="${esc(c.id)}" data-rank="${c.rank}" type="button"
-                aria-label="${esc(c.name)} � ${c.rank}-����, ����� �${esc(c.anime)}�, � ��������� ${count}">
-          ${star}
+        <button class="card" data-action="detail" data-id="${esc(c.id)}" data-rank="${c.rank}" type="button"
+                aria-label="${esc(c.name)} — ${c.rank}-ранг, аниме «${esc(c.anime)}», в коллекции ${count}">
           ${ownedCardInner(c)}
         </button>`;
     }
 
     return `
-      <button class="card card-locked" style="--card-i:${order}" data-action="detail" data-id="${esc(c.id)}" data-rank="${c.rank}" type="button"
-              aria-label="����� �� �������. ����� �${esc(c.anime)}�, ${c.rank}-����">
-        ${star}
+      <button class="card card-locked" data-action="detail" data-id="${esc(c.id)}" data-rank="${c.rank}" type="button"
+              aria-label="Карта не открыта. Аниме «${esc(c.anime)}», ${c.rank}-ранг">
         <span class="card-lock" aria-hidden="true">?</span>
-        <span class="card-chip">${c.rank}-����</span>
+        <span class="card-chip">${c.rank}-ранг</span>
         <span class="card-plate">
           <span class="card-name">???</span>
-          <span class="card-anime">�${esc(c.anime)}�</span>
-          <span class="card-epithet">�� �������</span>
+          <span class="card-anime">«${esc(c.anime)}»</span>
+          <span class="card-epithet">Не открыта</span>
         </span>
       </button>`;
   }
+
   function renderAnimeFilter() {
     const select = $('#filter-anime');
     if (!select) return;
@@ -5884,7 +4130,7 @@ html.reduce-motion *::after {
     if (filtersBar) filtersBar.hidden = totalCards === 0;
     if (grid) {
       grid.hidden = totalCards === 0;
-      grid.innerHTML = list.map((c, index) => cardMarkup(c, index)).join('');
+      grid.innerHTML = list.map(cardMarkup).join('');
     }
 
     if (onboarding) {
@@ -5944,14 +4190,6 @@ html.reduce-motion *::after {
     $('#count-all').textContent = String(totalCards);
     $('#count-owned').textContent = String(owned);
     $('#count-locked').textContent = String(totalCards - owned);
-    $('#count-wishlist').textContent = String(Array.isArray(state.wishlist) ? state.wishlist.length : 0);
-
-    const searchInput = $('#filter-query');
-    if (searchInput && searchInput.value !== (filter.query || '')) searchInput.value = filter.query || '';
-    const sortSelect = $('#sort-select');
-    if (sortSelect && sortSelect.value !== filter.sort) sortSelect.value = filter.sort || 'rank';
-    const wishlistChip = $('#chip-wishlist');
-    if (wishlistChip) wishlistChip.setAttribute('aria-pressed', String(filter.wishlistOnly === true));
 
     const note = $('#pool-note');
     if (note) {
@@ -5970,35 +4208,14 @@ html.reduce-motion *::after {
   }
 
   function resetFilters() {
-    filter = { status: 'all', rank: 'all', anime: 'all', query: '', sort: 'rank', wishlistOnly: false };
+    filter = { status: 'all', rank: 'all', anime: 'all' };
     renderCollection();
   }
 
-  function playTabTransition(view, direction) {
-    if (!view) return;
-    view.classList.remove('tab-view-enter', 'tab-from-left', 'tab-from-right');
-    void view.offsetWidth;
-    if (direction < 0) view.classList.add('tab-from-left');
-    else if (direction > 0) view.classList.add('tab-from-right');
-    view.classList.add('tab-view-enter');
-    window.setTimeout(() => view.classList.remove('tab-view-enter', 'tab-from-left', 'tab-from-right'), 560);
-  }
-
-  function playCollectionEntrance() {
-    playTabTransition($('#view-collection'), 0);
-  }
-
   function onCollectionClick(e) {
-    const wishlistChip = e.target.closest('[data-filter-wishlist]');
-    if (wishlistChip) {
-      filter.wishlistOnly = !filter.wishlistOnly;
-      renderCollection();
-      return;
-    }
     const statusChip = e.target.closest('[data-filter-status]');
     if (statusChip) {
       filter.status = statusChip.dataset.filterStatus;
-      filter.wishlistOnly = false;
       renderCollection();
       return;
     }
@@ -6016,10 +4233,6 @@ html.reduce-motion *::after {
 
     if (action === 'detail') {
       openZoom(target.dataset.id);
-    } else if (action === 'wishlist') {
-      toggleWishlist(target.dataset.id);
-    } else if (action === 'surprise') {
-      surpriseCard();
     } else if (action === 'add-card') {
       openEditor(null);
     } else if (action === 'go-packs') {
@@ -6030,50 +4243,6 @@ html.reduce-motion *::after {
   }
 
   /* ------------------------------ Детали карты ------------------------------ */
-
-  let dialogCloseTimers = new WeakMap();
-
-  function prefersReducedMotion() {
-    try {
-      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function openAnimatedDialog(dialog) {
-    if (!dialog) return;
-    const pending = dialogCloseTimers.get(dialog);
-    if (pending) {
-      window.clearTimeout(pending);
-      dialogCloseTimers.delete(dialog);
-    }
-    dialog.classList.remove('dialog-closing');
-    if (!dialog.open) dialog.showModal();
-    dialog.classList.remove('dialog-open');
-    void dialog.offsetWidth;
-    dialog.classList.add('dialog-open');
-  }
-
-  function closeAnimatedDialog(dialog, afterClose) {
-    if (!dialog || !dialog.open) {
-      if (afterClose) afterClose();
-      return;
-    }
-    if (dialog.classList.contains('dialog-closing')) return;
-    const finish = () => {
-      dialog.classList.remove('dialog-closing', 'dialog-open');
-      try { dialog.close(); } catch (err) { /* ignore */ }
-      if (afterClose) afterClose();
-    };
-    if (prefersReducedMotion()) {
-      finish();
-      return;
-    }
-    dialog.classList.add('dialog-closing');
-    const timer = window.setTimeout(finish, 190);
-    dialogCloseTimers.set(dialog, timer);
-  }
 
   function openDetail(cardId) {
     const c = byId.get(cardId);
@@ -6131,7 +4300,7 @@ html.reduce-motion *::after {
     }
 
     const dialog = $('#detail-dialog');
-    openAnimatedDialog(dialog);
+    if (!dialog.open) dialog.showModal();
   }
 
   /* ------------------------------ Увеличенный просмотр карточки ------------------------------ */
@@ -6172,239 +4341,9 @@ html.reduce-motion *::after {
         <button class="btn btn-ghost" data-action="zoom-edit" data-id="${esc(c.id)}" type="button">Редактировать</button>
       </div>`;
     dialog.setAttribute('aria-label', owned ? `${c.name} — увеличенная карточка` : 'Карта не открыта — увеличенная карточка');
-    openAnimatedDialog(dialog);
+    if (!dialog.open) dialog.showModal();
     const closeBtn = $('#zoom-close');
     if (closeBtn) closeBtn.focus({ preventScroll: true });
-  }
-
-  /* ------------------------------ Профиль игрока ------------------------------ */
-
-  function syncSettingsPanel() {
-    const prefs = loadPrefs();
-    const motion = $('#setting-motion');
-    const haptics = $('#setting-haptics');
-    const autoAdvance = $('#setting-auto-advance');
-    const startTab = $('#setting-start-tab');
-    const theme = $('#setting-theme');
-    const version = $('#settings-version');
-    if (motion) motion.checked = prefs.reduceMotion;
-    if (haptics) haptics.checked = prefs.vibration;
-    if (autoAdvance) autoAdvance.checked = prefs.autoAdvance;
-    if (startTab) startTab.value = prefs.startTab;
-    if (theme) theme.checked = state.theme === 'light';
-    if (version) version.textContent = `����� � ������ ${APP_VERSION}`;
-  }
-
-  function showProfileTab(tab) {
-    const isSettings = tab === 'settings';
-    const panelProfile = $('#profile-panel-profile');
-    const panelSettings = $('#profile-panel-settings');
-    const tabProfile = $('#profile-tab-profile');
-    const tabSettings = $('#profile-tab-settings');
-    if (panelProfile) panelProfile.hidden = isSettings;
-    if (panelSettings) panelSettings.hidden = !isSettings;
-    if (tabProfile) {
-      tabProfile.setAttribute('aria-selected', String(!isSettings));
-      tabProfile.tabIndex = isSettings ? -1 : 0;
-    }
-    if (tabSettings) {
-      tabSettings.setAttribute('aria-selected', String(isSettings));
-      tabSettings.tabIndex = isSettings ? 0 : -1;
-    }
-    if (isSettings) syncSettingsPanel();
-  }
-
-  function openProfile(tab) {
-    const profile = getProfile();
-    const dialog = $('#profile-dialog');
-    const content = $('#profile-content');
-    if (!dialog || !content) return;
-    if (!profile) {
-      toast('Профиль не найден — войдите заново');
-      return;
-    }
-    const owned = uniqueCount();
-    const total = totalCards;
-    const share = total ? Math.round((owned / total) * 100) : 0;
-    const initial = profile.name.trim().charAt(0).toUpperCase() || 'И';
-    let since = '';
-    if (profile.createdAt) {
-      try {
-        since = new Date(profile.createdAt).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-      } catch (err) {
-        since = '';
-      }
-    }
-    const coins = Number(state.coins || 0).toLocaleString('ru-RU');
-    const packs = Number(state.packsOpened || 0).toLocaleString('ru-RU');
-    const st = state.stats || { games: 0, correct: 0, wrong: 0, packsOpened: 0, bonusTaken: 0, coinsEarned: 0 };
-    const acc = (st.correct + st.wrong) ? Math.round((st.correct / (st.correct + st.wrong)) * 100) : 0;
-    const achievementsHtml = ACHIEVEMENTS.map(a => {
-      const unlocked = Array.isArray(state.achievements) && state.achievements.indexOf(a.id) !== -1;
-      return `<li class="achievement${unlocked ? ' unlocked' : ''}">
-        <span class="achievement-icon" aria-hidden="true">${unlocked ? '✓' : '?'}</span>
-        <span class="achievement-text"><b>${esc(a.title)}</b><small>${esc(a.text)}</small></span>
-      </li>`;
-    }).join('');
-    const recent = Array.isArray(state.events) ? state.events.slice(0, 6) : [];
-    const eventsHtml = recent.length ? recent.map(ev => `<li><span class="event-text">${esc(ev.text)}</span><span class="event-time">${esc(formatEventTime(ev.ts))}</span></li>`).join('') : '<li class="event-empty">������� ���� ���</li>';
-    content.innerHTML = `
-      <div class="profile-hero">
-        <span class="profile-avatar" aria-hidden="true">${esc(initial)}</span>
-        <div class="profile-heading">
-          <p class="eyebrow">������� ������</p>
-          <h2 id="profile-title">${esc(profile.name)}</h2>
-          <p class="profile-since">${since ? `� ���� � ${esc(since)}` : '������� ������'}</p>
-        </div>
-      </div>
-      <div class="profile-progress">
-        <div class="profile-progress-head"><span>�������� ���������</span><strong>${owned} / ${total} � ${share}%</strong></div>
-        <div class="profile-progress-track"><span class="profile-progress-fill" style="--profile-progress:${share}%"></span></div>
-      </div>
-      <div class="profile-stats">
-        <div class="profile-stat"><span>������</span><strong>${esc(coins)}</strong></div>
-        <div class="profile-stat"><span>���������� ����</span><strong>${owned} / ${total}</strong></div>
-        <div class="profile-stat"><span>������� �������</span><strong>${esc(packs)}</strong></div>
-        <div class="profile-stat"><span>������ ������</span><strong>${profile.algo === 'sha256' ? 'SHA-256' : 'FNV'}</strong></div>
-      </div>
-      <div class="profile-extra-stats">
-        <div class="profile-stat"><span>������� �������</span><strong>${st.games}</strong></div>
-        <div class="profile-stat"><span>�������� ����-���</span><strong>${acc}%</strong></div>
-        <div class="profile-stat"><span>���������� �����</span><strong>${Number(st.coinsEarned).toLocaleString('ru-RU')}</strong></div>
-      </div>
-      <p class="profile-sub" style="margin-top:16px">����������</p>
-      <ul class="achievements">${achievementsHtml}</ul>
-      <p class="profile-sub" style="margin-top:16px">��������</p>
-      <ul class="events">${eventsHtml}</ul>
-      </div>
-      <div class="profile-progress">
-        <div class="profile-progress-head"><span>Прогресс коллекции</span><strong>${owned} / ${total} · ${share}%</strong></div>
-        <div class="profile-progress-track"><span class="profile-progress-fill" style="--profile-progress:${share}%"></span></div>
-      </div>
-      <div class="profile-stats">
-        <div class="profile-stat"><span>Монеты</span><strong>${esc(coins)}</strong></div>
-        <div class="profile-stat"><span>Уникальных карт</span><strong>${owned} / ${total}</strong></div>
-        <div class="profile-stat"><span>Наборов открыто</span><strong>${esc(packs)}</strong></div>
-        <div class="profile-stat"><span>Защита пароля</span><strong>${profile.algo === 'sha256' ? 'SHA-256' : 'FNV'}</strong></div>
-      </div>
-      <div class="profile-edit">
-        <p class="profile-sub">Редактировать профиль</p>
-        <label class="field profile-field">
-          <span class="field-label">Имя игрока</span>
-          <input class="input" type="text" id="profile-name-input" maxlength="24" autocomplete="nickname" value="${esc(profile.name)}" aria-label="Имя игрока">
-        </label>
-        <button class="btn btn-ghost btn-sm" id="profile-save-name" data-action="profile-save-name" type="button">Сохранить имя</button>
-      </div>
-      <div class="profile-password">
-        <p class="profile-sub">Сменить пароль</p>
-        <label class="field profile-field">
-          <span class="field-label">Текущий пароль</span>
-          <input class="input" type="password" id="profile-current-pass" maxlength="64" autocomplete="current-password" aria-label="Текущий пароль">
-        </label>
-        <label class="field profile-field">
-          <span class="field-label">Новый пароль</span>
-          <input class="input" type="password" id="profile-new-pass" maxlength="64" autocomplete="new-password" aria-label="Новый пароль">
-        </label>
-        <button class="btn btn-ghost btn-sm" id="profile-save-password" data-action="profile-save-password" type="button">Сохранить пароль</button>
-        <p class="profile-error" id="profile-error" hidden></p>
-      </div>
-      <div class="profile-actions">
-        <button class="btn btn-ghost" data-action="profile-logout" type="button">Выйти из профиля</button>
-        <button class="btn btn-primary" data-action="profile-close" type="button" data-autofocus>Продолжить</button>
-      </div>`;
-    showProfileTab(tab || 'profile');
-    dialog.setAttribute('aria-label', `Профиль игрока ${profile.name}`);
-    openAnimatedDialog(dialog);
-    const focusBtn = tab === 'settings'
-      ? $('#profile-settings-done')
-      : dialog.querySelector('[data-autofocus]');
-    if (focusBtn) focusBtn.focus({ preventScroll: true });
-  }
-
-  function profileError(msg) {
-    const errEl = $('#profile-error');
-    if (!errEl) return;
-    if (msg) {
-      errEl.textContent = msg;
-      errEl.hidden = false;
-    } else {
-      errEl.hidden = true;
-      errEl.textContent = '';
-    }
-  }
-
-  async function saveProfileName() {
-    const prof = getProfile();
-    if (!prof) { toast('Профиль не найден — войдите заново'); return; }
-    const input = $('#profile-name-input');
-    const name = input ? input.value.trim() : '';
-    if (name.length < 2) {
-      profileError('Имя должно быть не короче 2 символов.');
-      if (input) input.focus();
-      return;
-    }
-    profileError('');
-    const updated = { ...prof, name: name.slice(0, 24) };
-    if (!saveProfile(updated)) {
-      profileError('Не удалось сохранить имя — хранилище браузера недоступно.');
-      return;
-    }
-    const nameEl = $('#player-name');
-    const avatar = $('#player-avatar');
-    if (nameEl) nameEl.textContent = updated.name;
-    if (avatar) avatar.textContent = updated.name.trim().charAt(0).toUpperCase() || 'И';
-    toast('Имя сохранено');
-    openProfile();
-  }
-
-  async function saveProfilePassword() {
-    const prof = getProfile();
-    if (!prof) { toast('Профиль не найден — войдите заново'); return; }
-    const currentEl = $('#profile-current-pass');
-    const nextEl = $('#profile-new-pass');
-    const current = currentEl ? currentEl.value : '';
-    const next = nextEl ? nextEl.value : '';
-    profileError('');
-    if (!current) {
-      profileError('Введите текущий пароль.');
-      if (currentEl) currentEl.focus();
-      return;
-    }
-    let hash;
-    try {
-      hash = await hashProfilePassword(current, prof.salt, prof.algo === 'fnv');
-    } catch (err) {
-      profileError('Не удалось проверить текущий пароль. Попробуйте ещё раз.');
-      return;
-    }
-    if (hash !== prof.hash) {
-      profileError('Неверный текущий пароль.');
-      if (currentEl) { currentEl.value = ''; currentEl.focus(); }
-      return;
-    }
-    if (next.length < MIN_PROFILE_PASS) {
-      profileError(`Новый пароль должен быть не короче ${MIN_PROFILE_PASS} символов.`);
-      if (nextEl) nextEl.focus();
-      return;
-    }
-    const newSalt = makeSalt();
-    let newHash;
-    try {
-      newHash = await hashProfilePassword(next, newSalt, prof.algo === 'fnv');
-    } catch (err) {
-      profileError('Не удалось обновить пароль. Попробуйте ещё раз.');
-      return;
-    }
-    const updated = { ...prof, salt: newSalt, hash: newHash, createdAt: prof.createdAt };
-    if (!saveProfile(updated)) {
-      profileError('Не удалось сохранить пароль — хранилище браузера недоступно.');
-      return;
-    }
-    if (currentEl) currentEl.value = '';
-    if (nextEl) nextEl.value = '';
-    profileError('');
-    toast('Пароль обновлён');
-    openProfile();
   }
 
   /* ------------------------------ Наборы ------------------------------ */
@@ -6504,12 +4443,7 @@ html.reduce-motion *::after {
     if (state.lastBonus === todayKey()) return;
     state.lastBonus = todayKey();
     state.coins += settings.dailyBonus;
-    if (!state.stats) state.stats = { games: 0, correct: 0, wrong: 0, packsOpened: 0, bonusTaken: 0, coinsEarned: 0 };
-    state.stats.bonusTaken += 1;
-    state.stats.coinsEarned += settings.dailyBonus;
-    logEvent(`���������� �������: +${settings.dailyBonus} �����`);
     saveState();
-    checkAchievements();
     renderHud();
     renderPacks();
     toast(`Ежедневный подарок получен: +${settings.dailyBonus} ${plural(settings.dailyBonus, ['монета', 'монеты', 'монет'])}`);
@@ -6544,7 +4478,7 @@ html.reduce-motion *::after {
       : `<span class="tag tag-dup">Дубликат · +${result.refund}</span>`;
     const autofocus = index === 0 && !flipped ? ' data-autofocus' : '';
     return `
-      <button class="flip-card${flipped ? ' flipped' : ''}" style="--card-i:${index}" data-action="flip" data-index="${index}"
+      <button class="flip-card${flipped ? ' flipped' : ''}" data-action="flip" data-index="${index}"
               data-rank="${c.rank}" type="button" aria-label="Перевернуть карту ${index + 1} из ${settings.packSize}"${autofocus}>
         <span class="flip-inner">
           <span class="flip-face flip-back" aria-hidden="true">${BACK_MARK_SVG}</span>
@@ -6663,9 +4597,6 @@ html.reduce-motion *::after {
 
     state.coins -= settings.packPrice;
     state.packsOpened += 1;
-    if (!state.stats) state.stats = { games: 0, correct: 0, wrong: 0, packsOpened: 0, bonusTaken: 0, coinsEarned: 0 };
-    state.stats.packsOpened += 1;
-    state.stats.coinsEarned += pack.totalRefund || 0;
 
     const results = drawPack().filter(Boolean).map(card => {
       const before = state.owned[card.id] || 0;
@@ -6686,18 +4617,6 @@ html.reduce-motion *::after {
     renderHud();
     renderPacks();
     renderPackOverlay();
-
-    const overlay = $('#pack-overlay');
-    if (overlay) {
-      if (packBurstTimerId) window.clearTimeout(packBurstTimerId);
-      overlay.classList.remove('is-bursting');
-      void overlay.offsetWidth;
-      overlay.classList.add('is-bursting');
-      packBurstTimerId = window.setTimeout(() => {
-        packBurstTimerId = 0;
-        overlay.classList.remove('is-bursting');
-      }, 650);
-    }
 
     const auto = $('#pack-overlay [data-autofocus]');
     if (auto) auto.focus({ preventScroll: true });
@@ -6739,12 +4658,7 @@ html.reduce-motion *::after {
 
   function closePackOverlay() {
     pack = null;
-    if (packBurstTimerId) {
-      window.clearTimeout(packBurstTimerId);
-      packBurstTimerId = 0;
-    }
     const overlay = $('#pack-overlay');
-    overlay.classList.remove('is-bursting');
     overlay.hidden = true;
     $('#pack-body').innerHTML = '';
     document.body.classList.remove('no-scroll');
@@ -6998,7 +4912,7 @@ html.reduce-motion *::after {
     if (editorDialog && editorDialog.open) editorDialog.close();
     editor = { cardId: null };
     if (filter.anime !== 'all' && animeList.indexOf(filter.anime) === -1) {
-      filter = { status: 'all', rank: 'all', anime: 'all', query: '', sort: 'rank', wishlistOnly: false };
+      filter = { status: 'all', rank: 'all', anime: 'all' };
     }
     renderAll();
     toast('Персонаж удалён из наборов и коллекции');
@@ -7022,33 +4936,8 @@ html.reduce-motion *::after {
     feedback: '',
     feedbackKind: '',
     rewardGranted: false,
-    lastCardId: '',
-    flashWrongId: '',
-    flashCorrectId: ''
+    lastCardId: ''
   };
-
-  let oddEnterTimerId = 0;
-
-  function clearOddEnterAnimation() {
-    if (oddEnterTimerId) {
-      window.clearTimeout(oddEnterTimerId);
-      oddEnterTimerId = 0;
-    }
-    const playEl = $('#odd-play');
-    if (playEl) playEl.classList.remove('is-entering');
-  }
-
-  function restartOddEnterAnimation() {
-    clearOddEnterAnimation();
-    const playEl = $('#odd-play');
-    if (!playEl) return;
-    void playEl.offsetWidth;
-    playEl.classList.add('is-entering');
-    oddEnterTimerId = window.setTimeout(() => {
-      oddEnterTimerId = 0;
-      playEl.classList.remove('is-entering');
-    }, 700);
-  }
 
   function oddShuffle(list) {
     const arr = list.slice();
@@ -7123,7 +5012,7 @@ html.reduce-motion *::after {
     return true;
   }
 
-  function oddCardMarkup(card, index) {
+  function oddCardMarkup(card) {
     const round = odd.current;
     const wrong = odd.wrongIds.indexOf(card.id) !== -1;
     const isOdd = round && card.id === round.oddId;
@@ -7137,14 +5026,12 @@ html.reduce-motion *::after {
       disabled = true;
       classes.push('is-wrong');
     }
-    if (odd.flashCorrectId === card.id) classes.push('is-just-correct');
-    if (odd.flashWrongId === card.id) classes.push('is-just-wrong');
     const img = card.image
       ? `<img class="odd-card-img" src="${esc(card.image)}" alt="" loading="lazy" decoding="async">`
       : `<span class="odd-card-fallback" aria-hidden="true">${esc((card.name || '?').trim().charAt(0).toUpperCase() || '?')}</span>`;
     const owned = state.owned[card.id] || 0;
     return `
-      <button class="${classes.join(' ')}" style="--odd-i:${Number(index) || 0}" data-action="odd-pick" data-id="${esc(card.id)}" type="button"${disabled ? ' disabled' : ''}
+      <button class="${classes.join(' ')}" data-action="odd-pick" data-id="${esc(card.id)}" type="button"${disabled ? ' disabled' : ''}
               data-rank="${card.rank}" data-country="${esc(card.country)}" data-anime="${esc(card.anime)}" data-name="${esc(card.name)}"
               aria-label="${esc(card.name)} — ${card.rank}-ранг, страна ${esc(card.country)}, аниме «${esc(card.anime)}»">
         <span class="odd-card-art">${img}</span>
@@ -7186,10 +5073,7 @@ html.reduce-motion *::after {
     odd.roundMistakes = 0;
     odd.feedback = '';
     odd.feedbackKind = '';
-    odd.flashWrongId = '';
-    odd.flashCorrectId = '';
     renderOddGame();
-    restartOddEnterAnimation();
   }
 
   function startOddGame() {
@@ -7212,10 +5096,6 @@ html.reduce-motion *::after {
     if (odd.screen === 'result') return;
     odd.screen = 'result';
     odd.rewardGranted = false;
-    if (!state.stats) state.stats = { games: 0, correct: 0, wrong: 0, packsOpened: 0, bonusTaken: 0, coinsEarned: 0 };
-    state.stats.games += 1;
-    state.stats.correct += odd.solved || 0;
-    state.stats.wrong += odd.mistakes || 0;
     if (odd.lastCardId) {
       const payload = {
         kind: 'coins',
@@ -7225,13 +5105,7 @@ html.reduce-motion *::after {
         cardId: odd.lastCardId
       };
       odd.rewardGranted = hostGrantOddReward(payload);
-      if (odd.rewardGranted) {
-        state.stats.coinsEarned += ODD_REWARD_COINS;
-        logEvent(`����-���� ������� ����� ��������: +${ODD_REWARD_COINS} �����`);
-      }
     }
-    checkAchievements();
-    saveState();
     renderOddGame();
   }
 
@@ -7239,25 +5113,18 @@ html.reduce-motion *::after {
     if (odd.screen !== 'play' || !odd.current || odd.answered) return;
     const round = odd.current;
     if (odd.wrongIds.indexOf(cardId) !== -1) return;
-    clearOddEnterAnimation();
     if (cardId === round.oddId) {
       odd.answered = true;
       odd.solved += 1;
       odd.lastCardId = cardId;
       odd.feedback = oddCorrectFeedback(round);
       odd.feedbackKind = 'ok';
-      odd.flashCorrectId = cardId;
-      odd.flashWrongId = '';
-      vibrate([30, 40, 30]);
     } else {
       odd.wrongIds.push(cardId);
       odd.roundMistakes += 1;
       odd.mistakes += 1;
       odd.feedback = 'Это не лишняя карта — попробуйте ещё раз.';
       odd.feedbackKind = 'error';
-      odd.flashWrongId = cardId;
-      odd.flashCorrectId = '';
-      vibrate([60, 40, 60]);
     }
     renderOddGame();
   }
@@ -7347,8 +5214,6 @@ html.reduce-motion *::after {
     if (qEl) qEl.textContent = round.question;
     const cardsEl = $('#odd-cards');
     if (cardsEl) cardsEl.innerHTML = round.cards.map(oddCardMarkup).join('');
-    odd.flashWrongId = '';
-    odd.flashCorrectId = '';
     const feedbackEl = $('#odd-feedback');
     if (feedbackEl) {
       feedbackEl.textContent = odd.feedback || 'Нажмите на карту, которая выбивается из общего правила.';
@@ -7385,12 +5250,8 @@ html.reduce-motion *::after {
     wrongOptions: [],
     feedback: '',
     feedbackKind: '',
-    rewardGranted: false,
-    flashWrongIdx: -1,
-    flashCorrectIdx: -1
+    rewardGranted: false
   };
-
-  let quizEnterTimerId = 0;
 
   const QUIZ_QUESTIONS = [
     { q: 'Кто главный герой аниме «Наруто»?', correct: 'Наруто Узумаки', wrong: ['Саске Учиха', 'Сакура Харуно', 'Какаши Хатаке'] },
@@ -7428,12 +5289,9 @@ html.reduce-motion *::after {
     clearQuizAutoAdvance();
     gameMode = mode === 'quiz' ? 'quiz' : 'odd';
     applyGameModeUi();
-    if (gameMode === 'odd') {
-      renderOddGame();
-      if (odd.screen === 'play') restartOddEnterAnimation();
-    } else {
+    if (gameMode === 'odd') renderOddGame();
+    else {
       renderQuizGame();
-      if (quiz.screen === 'play') restartQuizEnterAnimation();
       if (quiz.screen === 'play' && quiz.answered) scheduleQuizAdvance();
     }
   }
@@ -7474,8 +5332,6 @@ html.reduce-motion *::after {
       disabled = true;
       classes.push('is-wrong');
     }
-    if (quiz.flashCorrectIdx === idx) classes.push('is-just-correct');
-    if (quiz.flashWrongIdx === idx) classes.push('is-just-wrong');
     return `<button class="${classes.join(' ')}" data-action="quiz-pick" data-idx="${idx}" type="button"${disabled ? ' disabled' : ''}>${esc(option)}</button>`;
   }
 
@@ -7488,39 +5344,24 @@ html.reduce-motion *::after {
 
   function scheduleQuizAdvance() {
     clearQuizAutoAdvance();
-    if (!uiPrefs.autoAdvance) return;
     quizTimerId = window.setTimeout(() => {
       quizTimerId = 0;
       if (quiz.screen === 'play' && quiz.answered) onQuizNext();
     }, QUIZ_AUTO_ADVANCE_MS);
   }
 
-  function clearQuizEnterAnimation() {
-    if (quizEnterTimerId) {
-      window.clearTimeout(quizEnterTimerId);
-      quizEnterTimerId = 0;
-    }
-    const playEl = $('#quiz-play');
-    if (playEl) playEl.classList.remove('is-enter');
-  }
-
   function restartQuizEnterAnimation() {
-    clearQuizEnterAnimation();
     const playEl = $('#quiz-play');
     if (!playEl) return;
+    playEl.classList.remove('is-enter');
     void playEl.offsetWidth;
     playEl.classList.add('is-enter');
-    quizEnterTimerId = window.setTimeout(() => {
-      quizEnterTimerId = 0;
-      playEl.classList.remove('is-enter');
-    }, 700);
   }
 
   function startQuizGame() {
     clearQuizAutoAdvance();
-    clearQuizEnterAnimation();
-    quiz.flashWrongIdx = -1;
-    quiz.flashCorrectIdx = -1;
+    const startPlayEl = $('#quiz-play');
+    if (startPlayEl) startPlayEl.classList.remove('is-enter');
     quiz.rounds = quizPickRounds();
     quiz.total = quiz.rounds.length || QUIZ_ROUNDS;
     quiz.roundIndex = 0;
@@ -7534,7 +5375,6 @@ html.reduce-motion *::after {
     quiz.rewardGranted = false;
     quiz.screen = quiz.current ? 'play' : 'start';
     renderQuizGame();
-    if (quiz.screen === 'play') restartQuizEnterAnimation();
   }
 
   function hostGrantQuizReward(payload) {
@@ -7556,10 +5396,6 @@ html.reduce-motion *::after {
     clearQuizAutoAdvance();
     quiz.screen = 'result';
     quiz.rewardGranted = false;
-    if (!state.stats) state.stats = { games: 0, correct: 0, wrong: 0, packsOpened: 0, bonusTaken: 0, coinsEarned: 0 };
-    state.stats.games += 1;
-    state.stats.correct += quiz.correctFirst || 0;
-    state.stats.wrong += quiz.mistakes || 0;
     const payload = {
       kind: 'coins',
       amount: QUIZ_REWARD_COINS,
@@ -7567,12 +5403,6 @@ html.reduce-motion *::after {
       nonce: quizMakeNonce()
     };
     quiz.rewardGranted = hostGrantQuizReward(payload);
-    if (quiz.rewardGranted) {
-      state.stats.coinsEarned += QUIZ_REWARD_COINS;
-      logEvent(`��������� ������� ��������: +${QUIZ_REWARD_COINS} �����`);
-    }
-    checkAchievements();
-    saveState();
     renderQuizGame();
   }
 
@@ -7581,24 +5411,17 @@ html.reduce-motion *::after {
     const options = quiz.current.options;
     if (!Number.isInteger(idx) || idx < 0 || idx >= options.length) return;
     if (quiz.wrongOptions.indexOf(idx) !== -1) return;
-    clearQuizEnterAnimation();
     if (options[idx] === quiz.current.correct) {
       quiz.answered = true;
       if (quiz.wrongOptions.length === 0) quiz.correctFirst += 1;
       quiz.feedback = 'Верно!';
       quiz.feedbackKind = 'ok';
-      quiz.flashCorrectIdx = idx;
-      quiz.flashWrongIdx = -1;
       scheduleQuizAdvance();
-      vibrate([30, 40, 30]);
     } else {
       quiz.wrongOptions.push(idx);
       quiz.mistakes += 1;
       quiz.feedback = 'Неверно — попробуйте другой вариант.';
       quiz.feedbackKind = 'error';
-      quiz.flashWrongIdx = idx;
-      quiz.flashCorrectIdx = -1;
-      vibrate([60, 40, 60]);
     }
     renderQuizGame();
   }
@@ -7630,8 +5453,6 @@ html.reduce-motion *::after {
       onQuizPick(parseInt(actionEl.dataset.idx, 10));
     } else if (action === 'quiz-start' || action === 'quiz-again') {
       startQuizGame();
-    } else if (action === 'quiz-next') {
-      onQuizNext();
     } else if (action === 'quiz-quit' || action === 'quiz-back') {
       clearQuizAutoAdvance();
       quiz.screen = 'start';
@@ -7687,8 +5508,6 @@ html.reduce-motion *::after {
     if (qEl) qEl.textContent = current.q;
     const optsEl = $('#quiz-options');
     if (optsEl) optsEl.innerHTML = current.options.map(quizOptionMarkup).join('');
-    quiz.flashWrongIdx = -1;
-    quiz.flashCorrectIdx = -1;
     const feedbackEl = $('#quiz-feedback');
     if (feedbackEl) {
       feedbackEl.textContent = quiz.feedback || 'Выберите один из четырёх вариантов ответа.';
@@ -7697,14 +5516,11 @@ html.reduce-motion *::after {
     }
     const quitEl = $('#quiz-quit');
     if (quitEl) quitEl.hidden = quiz.answered;
-    const nextEl = $('#quiz-next');
-    if (nextEl) nextEl.hidden = !(quiz.screen === 'play' && quiz.answered && !uiPrefs.autoAdvance);
   }
 
   /* ------------------------------ Вкладки и сброс ------------------------------ */
 
   function setTab(tab) {
-    const prevTab = currentTab;
     currentTab = tab === 'packs' ? 'packs' : (tab === 'game' ? 'game' : 'collection');
     const isCollection = currentTab === 'collection';
     const isPacks = currentTab === 'packs';
@@ -7726,22 +5542,13 @@ html.reduce-motion *::after {
 
     if (!isGame) clearQuizAutoAdvance();
 
-    if (isCollection) {
-      renderCollection();
-    } else if (isPacks) renderPacks();
+    if (isCollection) renderCollection();
+    else if (isPacks) renderPacks();
     else {
       applyGameModeUi();
       renderOddGame();
       renderQuizGame();
       if (gameMode === 'quiz' && quiz.screen === 'play' && quiz.answered) scheduleQuizAdvance();
-    }
-
-    if (prevTab !== currentTab) {
-      const order = { collection: 0, packs: 1, game: 2 };
-      const direction = order[currentTab] - order[prevTab];
-      playTabTransition($('#view-' + currentTab), direction);
-    } else if (isCollection) {
-      playCollectionEntrance();
     }
   }
 
@@ -7756,7 +5563,7 @@ html.reduce-motion *::after {
   function resetProgress() {
     state = { coins: settings.startCoins, owned: {}, packsOpened: 0, lastBonus: null, cards: state.cards };
     rebuildIndex();
-    filter = { status: 'all', rank: 'all', anime: 'all', query: '', sort: 'rank', wishlistOnly: false };
+    filter = { status: 'all', rank: 'all', anime: 'all' };
     saveState();
     renderAll();
     toast('Прогресс сброшен — персонажи остались в наборах');
@@ -7764,8 +5571,7 @@ html.reduce-motion *::after {
 
   /* ------------------------------ Профиль игрока: регистрация и вход ------------------------------ */
 
-  let authMode = 'welcome';
-  let authBusy = false;
+  let authMode = 'register';
 
   async function hashText(text, forceFallback) {
     if (!forceFallback && window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function') {
@@ -7846,64 +5652,14 @@ html.reduce-motion *::after {
     if (!el) return;
     el.hidden = !text;
     el.textContent = text || '';
-    el.classList.remove('is-alert');
-    if (text) {
-      void el.offsetWidth;
-      el.classList.add('is-alert');
-      shakeAuthCard();
-    }
-  }
-
-  function animateAuthCard(switching) {
-    const card = $('.auth-card');
-    if (!card) return;
-    card.classList.remove('is-entering', 'is-switching', 'auth-shake');
-    void card.offsetWidth;
-    card.classList.add(switching ? 'is-switching' : 'is-entering');
-    window.setTimeout(() => {
-      card.classList.remove('is-switching', 'is-entering');
-    }, 650);
-  }
-
-  function shakeAuthCard() {
-    const card = $('.auth-card');
-    if (!card) return;
-    card.classList.remove('is-entering', 'is-switching', 'auth-shake');
-    void card.offsetWidth;
-    card.classList.add('auth-shake');
-    window.setTimeout(() => card.classList.remove('auth-shake'), 380);
-  }
-
-  function setAuthBusy(busy) {
-    authBusy = !!busy;
-    const loginBtn = $('#auth-login-btn');
-    const registerBtn = $('#auth-register-btn');
-    [loginBtn, registerBtn].forEach(btn => {
-      if (!btn) return;
-      btn.disabled = !!busy;
-      btn.classList.remove('is-loading');
-      btn.removeAttribute('aria-busy');
-    });
-    if (!busy) return;
-    const active = authMode === 'register' ? registerBtn : loginBtn;
-    if (active) {
-      active.classList.add('is-loading');
-      active.setAttribute('aria-busy', 'true');
-    }
   }
 
   function showAuth(mode) {
     const profile = getProfile();
     const blocked = !!(profile && profile.blocked);
-    const prevMode = authMode;
-    const wasVisible = !!($('#auth-screen') && !$('#auth-screen').hidden);
-    let wanted = String(mode || 'welcome');
-    if (wanted === 'login') wanted = 'welcome';
-    if (blocked) wanted = 'blocked';
-    if (wanted === 'register' && profile) wanted = 'welcome';
-    if (wanted !== 'welcome' && wanted !== 'register' && wanted !== 'blocked') wanted = 'welcome';
-    authMode = wanted;
-    const isWelcome = authMode === 'welcome';
+    const wanted = blocked ? 'blocked' : mode;
+    authMode = wanted === 'login' && profile ? 'login' : (wanted === 'blocked' && profile ? 'blocked' : 'register');
+    const isLogin = authMode === 'login';
     const isRegister = authMode === 'register';
     const isBlocked = authMode === 'blocked';
     const screen = $('#auth-screen');
@@ -7912,18 +5668,14 @@ html.reduce-motion *::after {
     if (screen) screen.hidden = false;
     if (shell) shell.hidden = true;
     if (chip) chip.hidden = true;
-    $('#auth-title').textContent = isBlocked
-      ? 'Аккаунт заблокирован'
-      : (isRegister ? 'Регистрация' : (profile ? 'Вход в аккаунт' : 'Добро пожаловать'));
+    $('#auth-title').textContent = isBlocked ? 'Аккаунт заблокирован' : (isLogin ? 'Вход в аккаунт' : 'Регистрация');
     $('#auth-sub').textContent = isBlocked
       ? `Доступ для игрока «${profile.name}» ограничен администратором. Обратитесь к администратору, чтобы разблокировать аккаунт.`
-      : (isRegister
-        ? 'Создайте профиль игрока — придумайте имя и пароль. Он сохранится в этом браузере.'
-        : (profile
-          ? `С возвращением, ${profile.name}! Введите пароль, чтобы продолжить.`
-          : 'Войдите в профиль игрока или создайте новый аккаунт.'));
-    $('#auth-name-field').hidden = !isRegister;
-    $('#auth-confirm-field').hidden = !isRegister;
+      : (isLogin
+        ? `С возвращением, ${profile.name}! Введите пароль, чтобы продолжить.`
+        : 'Создайте профиль игрока — придумайте имя и пароль. Он сохранится в этом браузере.');
+    $('#auth-name-field').hidden = isLogin || isBlocked;
+    $('#auth-confirm-field').hidden = isLogin || isBlocked;
     const passField = $('#auth-pass-field');
     if (passField) passField.hidden = isBlocked;
     const showField = $('#auth-show-field');
@@ -7931,40 +5683,25 @@ html.reduce-motion *::after {
     const loginBtn = $('#auth-login-btn');
     const registerBtn = $('#auth-register-btn');
     const switchBtn = $('#auth-switch-btn');
-    const divider = $('#auth-divider');
-    if (loginBtn) loginBtn.hidden = !isWelcome;
-    if (registerBtn) {
-      registerBtn.hidden = isBlocked;
-      registerBtn.textContent = isRegister ? 'Создать аккаунт' : 'Регистрация';
-      registerBtn.type = isRegister ? 'submit' : 'button';
-      registerBtn.classList.toggle('btn-primary', isRegister);
-      registerBtn.classList.toggle('btn-ghost', !isRegister);
-    }
-    if (divider) divider.hidden = !isWelcome;
+    if (loginBtn) loginBtn.hidden = !isLogin;
+    if (registerBtn) registerBtn.hidden = !isRegister;
     if (switchBtn) {
-      switchBtn.hidden = !isRegister;
-      switchBtn.textContent = 'У меня уже есть аккаунт — войти';
+      switchBtn.hidden = isBlocked || !profile;
+      switchBtn.textContent = isLogin ? 'Зарегистрироваться' : 'Войти в аккаунт';
     }
-    $('#auth-pass-label').textContent = isRegister ? `Пароль (от ${MIN_PROFILE_PASS} символов)` : 'Пароль';
+    $('#auth-pass-label').textContent = isLogin ? 'Пароль' : `Пароль (от ${MIN_PROFILE_PASS} символов)`;
     $('#auth-name').value = '';
     $('#auth-pass').value = '';
     $('#auth-confirm').value = '';
     $('#auth-show-pass').checked = false;
     $('#auth-pass').type = 'password';
     $('#auth-confirm').type = 'password';
-    $('#auth-pass').setAttribute('autocomplete', isRegister ? 'new-password' : 'current-password');
+    $('#auth-pass').setAttribute('autocomplete', isLogin ? 'current-password' : 'new-password');
     authError('');
-    setAuthBusy(false);
-    const splash = $('#app-splash');
-    const splashActive = !!splash && !splash.classList.contains('is-hiding');
-    if (!splashActive) {
-      if (wasVisible && prevMode !== authMode) animateAuthCard(true);
-      else if (!wasVisible) animateAuthCard(false);
-    }
     window.setTimeout(() => {
       try {
         if (isBlocked) return;
-        const target = isRegister ? $('#auth-name') : (profile ? $('#auth-pass') : $('#auth-register-btn'));
+        const target = isLogin ? $('#auth-pass') : $('#auth-name');
         if (target) target.focus();
       } catch (err) { /* ignore */ }
     }, 30);
@@ -7977,18 +5714,11 @@ html.reduce-motion *::after {
       return;
     }
     profileSessionSet();
-    setAuthBusy(false);
     const screen = $('#auth-screen');
     const shell = $('#app-shell');
     const chip = $('#player-chip');
     if (screen) screen.hidden = true;
-    if (shell) {
-      shell.hidden = false;
-      shell.classList.remove('app-enter');
-      void shell.offsetWidth;
-      shell.classList.add('app-enter');
-      window.setTimeout(() => shell.classList.remove('app-enter'), 520);
-    }
+    if (shell) shell.hidden = false;
     if (chip) chip.hidden = false;
     const nameEl = $('#player-name');
     if (nameEl) nameEl.textContent = profile.name;
@@ -7997,34 +5727,21 @@ html.reduce-motion *::after {
     $('#auth-pass').value = '';
     $('#auth-confirm').value = '';
     authError('');
-    if (currentTab === 'collection') {
-      renderCollection();
-      playCollectionEntrance();
-    }
   }
 
   async function submitAuth() {
     if (authMode === 'blocked') return;
     const pass = $('#auth-pass').value;
 
-    if (authMode === 'welcome') {
+    if (authMode === 'login') {
       const profile = getProfile();
-      if (!profile) {
-        authError('Аккаунт ещё не создан. Нажмите «Регистрация», чтобы создать профиль.');
-        return;
-      }
+      if (!profile) { showAuth('register'); return; }
       if (profile.blocked) { profileSessionClear(); showAuth('blocked'); return; }
       if (!pass) {
         authError('Введите пароль.');
         return;
       }
-      setAuthBusy(true);
-      let hash;
-      try {
-        hash = await hashProfilePassword(pass, profile.salt, profile.algo === 'fnv');
-      } finally {
-        setAuthBusy(false);
-      }
+      const hash = await hashProfilePassword(pass, profile.salt, profile.algo === 'fnv');
       if (hash !== profile.hash) {
         authError('Неверный пароль. Попробуйте ещё раз.');
         $('#auth-pass').value = '';
@@ -8039,7 +5756,7 @@ html.reduce-motion *::after {
 
     const existing = getProfile();
     if (existing) {
-      showAuth(existing.blocked ? 'blocked' : 'welcome');
+      showAuth(existing.blocked ? 'blocked' : 'login');
       if (!existing.blocked) authError('Аккаунт уже существует — войдите с паролем.');
       return;
     }
@@ -8061,13 +5778,7 @@ html.reduce-motion *::after {
       return;
     }
     const salt = makeSalt();
-    setAuthBusy(true);
-    let hash;
-    try {
-      hash = await hashProfilePassword(pass, salt);
-    } finally {
-      setAuthBusy(false);
-    }
+    const hash = await hashProfilePassword(pass, salt);
     const algo = String(hash).indexOf('fallback') === 0 ? 'fnv' : 'sha256';
     const profile = { name, salt, hash, algo, createdAt: Date.now(), blocked: false, blockedAt: 0 };
     if (!saveProfile(profile)) {
@@ -8081,7 +5792,6 @@ html.reduce-motion *::after {
 
   async function handleAuthSubmit(e) {
     e.preventDefault();
-    if (authBusy) return;
     try {
       await submitAuth();
     } catch (err) {
@@ -8092,31 +5802,8 @@ html.reduce-motion *::after {
   function logoutProfile() {
     profileSessionClear();
     $$('dialog[open]').forEach(d => { try { d.close(); } catch (err) { /* ignore */ } });
-    showAuth('welcome');
+    showAuth('login');
     toast('Вы вышли из профиля');
-  }
-
-  function initSplash() {
-    const splash = $('#app-splash');
-    if (!splash) { animateAuthCard(false); return; }
-    const finish = () => {
-      if (!splash || splash.classList.contains('is-hiding')) return;
-      splash.classList.add('is-hiding');
-      animateAuthCard(false);
-      window.setTimeout(() => {
-        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-      }, 500);
-    };
-    let reduced = false;
-    try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { /* ignore */ }
-    if (reduced) { finish(); return; }
-    const timer = window.setTimeout(finish, 1700);
-    const skip = () => {
-      window.clearTimeout(timer);
-      finish();
-    };
-    splash.addEventListener('pointerdown', skip, { once: true });
-    window.addEventListener('keydown', skip, { once: true });
   }
 
   function initAuth() {
@@ -8126,22 +5813,12 @@ html.reduce-motion *::after {
       showAuth('blocked');
       return;
     }
-    let siteLogin = false;
-    try {
-      siteLogin = sessionStorage.getItem('anima-cards-site-login') === '1';
-      if (siteLogin) sessionStorage.removeItem('anima-cards-site-login');
-    } catch (err) { /* хранилище сессии недоступно */ }
-    if (profile && (profileSessionGet() || siteLogin)) {
-      enterApp(profile);
-      return;
+    if (profile) {
+      profileSessionClear();
+      showAuth('login');
+    } else {
+      showAuth('register');
     }
-    if (!profile) profileSessionClear();
-    let mode = 'welcome';
-    try {
-      const params = new URLSearchParams(location.search || '');
-      if (params.get('mode') === 'register' && !profile) mode = 'register';
-    } catch (err) { /* некорректный адрес */ }
-    showAuth(mode);
   }
 
   function closeOpenDialogs() {
@@ -8187,17 +5864,17 @@ html.reduce-motion *::after {
     if (inApp) {
       closeOpenDialogs();
       if (pack) closePackOverlay();
-      showAuth('welcome');
+      showAuth(profile ? 'login' : 'register');
       toast(profile ? 'Сессия профиля завершена — войдите снова' : 'Профиль удалён — зарегистрируйтесь заново');
       return;
     }
 
     if (screen && !screen.hidden) {
-      if (!profile && authMode !== 'register') {
-        showAuth('welcome');
+      if (!profile && (authMode === 'login' || authMode === 'blocked')) {
+        showAuth('register');
         toast('Профиль удалён — зарегистрируйтесь заново');
       } else if (profile && authMode === 'blocked') {
-        showAuth('welcome');
+        showAuth('login');
         toast('Аккаунт разблокирован — войдите в профиль');
       }
     }
@@ -8856,7 +6533,7 @@ html.reduce-motion *::after {
     } catch (err) { /* не критично */ }
     rebuildIndex();
     renderAll();
-    setTab(uiPrefs.startTab || 'collection');
+    setTab('collection');
     resizeConfetti();
 
     $('#tab-collection').addEventListener('click', () => setTab('collection'));
@@ -8890,21 +6567,6 @@ html.reduce-motion *::after {
       });
     }
 
-    const searchInput = $('#filter-query');
-    if (searchInput) {
-      searchInput.addEventListener('input', () => {
-        filter.query = searchInput.value;
-        renderCollection();
-      });
-    }
-    const sortSelect = $('#sort-select');
-    if (sortSelect) {
-      sortSelect.addEventListener('change', () => {
-        filter.sort = ['rank', 'name', 'anime'].indexOf(sortSelect.value) !== -1 ? sortSelect.value : 'rank';
-        renderCollection();
-      });
-    }
-
     const helpDialog = $('#help-dialog');
     if (helpDialog) {
       $('#btn-help').addEventListener('click', () => {
@@ -8918,23 +6580,20 @@ html.reduce-motion *::after {
     }
 
     const detailDialog = $('#detail-dialog');
-    $('#detail-close').addEventListener('click', () => closeAnimatedDialog(detailDialog));
-    detailDialog.addEventListener('cancel', e => {
-      e.preventDefault();
-      closeAnimatedDialog(detailDialog);
-    });
-    detailDialog.addEventListener('close', () => detailDialog.classList.remove('dialog-open', 'dialog-closing'));
+    $('#detail-close').addEventListener('click', () => detailDialog.close());
     detailDialog.addEventListener('click', e => {
       if (e.target === detailDialog) {
-        closeAnimatedDialog(detailDialog);
+        detailDialog.close();
         return;
       }
       const actionEl = e.target.closest('[data-action]');
       if (!actionEl) return;
       if (actionEl.dataset.action === 'detail-go-packs') {
-        closeAnimatedDialog(detailDialog, () => setTab('packs'));
+        detailDialog.close();
+        setTab('packs');
       } else if (actionEl.dataset.action === 'edit-card') {
-        closeAnimatedDialog(detailDialog, () => openEditor(actionEl.dataset.id));
+        detailDialog.close();
+        openEditor(actionEl.dataset.id);
       } else if (actionEl.dataset.action === 'zoom-open') {
         openZoom(actionEl.dataset.id);
       }
@@ -8942,59 +6601,21 @@ html.reduce-motion *::after {
 
     const zoomDialog = $('#zoom-dialog');
     if (zoomDialog) {
-      $('#zoom-close').addEventListener('click', () => closeAnimatedDialog(zoomDialog));
-      zoomDialog.addEventListener('cancel', e => {
-        e.preventDefault();
-        closeAnimatedDialog(zoomDialog);
-      });
-      zoomDialog.addEventListener('close', () => zoomDialog.classList.remove('dialog-open', 'dialog-closing'));
+      $('#zoom-close').addEventListener('click', () => zoomDialog.close());
       zoomDialog.addEventListener('click', e => {
         if (e.target === zoomDialog) {
-          closeAnimatedDialog(zoomDialog);
+          zoomDialog.close();
           return;
         }
         const actionEl = e.target.closest('[data-action]');
         if (!actionEl) return;
         if (actionEl.dataset.action === 'zoom-detail') {
-          closeAnimatedDialog(zoomDialog, () => openDetail(actionEl.dataset.id));
+          zoomDialog.close();
+          openDetail(actionEl.dataset.id);
         } else if (actionEl.dataset.action === 'zoom-edit') {
-          closeAnimatedDialog(zoomDialog, () => {
-            if (detailDialog.open) {
-              detailDialog.close();
-              detailDialog.classList.remove('dialog-open', 'dialog-closing');
-            }
-            openEditor(actionEl.dataset.id);
-          });
-        }
-      });
-    }
-
-    const profileDialog = $('#profile-dialog');
-    const profileBtn = $('#btn-profile');
-    if (profileBtn) profileBtn.addEventListener('click', openProfile);
-    if (profileDialog) {
-      const profileClose = $('#profile-close');
-      if (profileClose) profileClose.addEventListener('click', () => closeAnimatedDialog(profileDialog));
-      profileDialog.addEventListener('cancel', e => {
-        e.preventDefault();
-        closeAnimatedDialog(profileDialog);
-      });
-      profileDialog.addEventListener('close', () => profileDialog.classList.remove('dialog-open', 'dialog-closing'));
-      profileDialog.addEventListener('click', e => {
-        if (e.target === profileDialog) {
-          closeAnimatedDialog(profileDialog);
-          return;
-        }
-        const actionEl = e.target.closest('[data-action]');
-        if (!actionEl) return;
-        if (actionEl.dataset.action === 'profile-close') {
-          closeAnimatedDialog(profileDialog);
-        } else if (actionEl.dataset.action === 'profile-logout') {
-          closeAnimatedDialog(profileDialog, logoutProfile);
-        } else if (actionEl.dataset.action === 'profile-save-name') {
-          void saveProfileName();
-        } else if (actionEl.dataset.action === 'profile-save-password') {
-          void saveProfilePassword();
+          zoomDialog.close();
+          if (detailDialog.open) detailDialog.close();
+          openEditor(actionEl.dataset.id);
         }
       });
     }
@@ -9054,22 +6675,7 @@ html.reduce-motion *::after {
       const authSwitch = $('#auth-switch-btn');
       if (authSwitch) {
         authSwitch.addEventListener('click', () => {
-          showAuth(authMode === 'register' ? 'welcome' : 'register');
-        });
-      }
-      const authRegisterBtn = $('#auth-register-btn');
-      if (authRegisterBtn) {
-        authRegisterBtn.addEventListener('click', () => {
-          if (authMode !== 'welcome') return;
-          const existing = getProfile();
-          if (existing && existing.blocked) { showAuth('blocked'); return; }
-          if (existing) {
-            authError(`В этом браузере уже есть аккаунт «${existing.name}». Войдите по паролю.`);
-            const passEl = $('#auth-pass');
-            if (passEl) passEl.focus();
-            return;
-          }
-          showAuth('register');
+          showAuth(authMode === 'login' ? 'register' : 'login');
         });
       }
     }
@@ -9122,93 +6728,6 @@ html.reduce-motion *::after {
     renderNetworkStatus();
     startNetworkPolling();
 
-    applyPrefsToDocument();
-
-    const settingsBtn = $('#btn-settings');
-    const profileDialogEl = $('#profile-dialog');
-    if (settingsBtn) settingsBtn.addEventListener('click', () => openProfile('settings'));
-
-    const tabProfile = $('#profile-tab-profile');
-    const tabSettings = $('#profile-tab-settings');
-    const profileTabs = document.querySelectorAll('[role="tab"][id^="profile-tab-"]');
-    function focusTab(tab) {
-      const target = tab === 'settings' ? tabSettings : tabProfile;
-      if (target) target.focus({ preventScroll: true });
-    }
-    if (tabProfile) tabProfile.addEventListener('click', () => { showProfileTab('profile'); tabProfile.focus({ preventScroll: true }); });
-    if (tabSettings) tabSettings.addEventListener('click', () => { showProfileTab('settings'); tabSettings.focus({ preventScroll: true }); });
-    profileTabs.forEach(tab => {
-      tab.addEventListener('keydown', e => {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
-        e.preventDefault();
-        const current = tab.id === 'profile-tab-settings' ? 1 : 0;
-        let next = current;
-        if (e.key === 'ArrowRight') next = 1;
-        if (e.key === 'ArrowLeft') next = 0;
-        if (e.key === 'Home') next = 0;
-        if (e.key === 'End') next = 1;
-        const target = next === 1 ? tabSettings : tabProfile;
-        showProfileTab(next === 1 ? 'settings' : 'profile');
-        if (target) target.focus({ preventScroll: true });
-      });
-    });
-
-    const motionInput = $('#setting-motion');
-    if (motionInput) motionInput.addEventListener('change', () => {
-      uiPrefs.reduceMotion = motionInput.checked;
-      savePrefs();
-      applyPrefsToDocument();
-      toast(motionInput.checked ? 'Анимации отключены' : 'Анимации включены');
-    });
-    const hapticsInput = $('#setting-haptics');
-    if (hapticsInput) hapticsInput.addEventListener('change', () => {
-      uiPrefs.vibration = hapticsInput.checked;
-      savePrefs();
-      toast(hapticsInput.checked ? 'Вибрация включена' : 'Вибрация выключена');
-      if (hapticsInput.checked) vibrate(25);
-    });
-    const autoAdvanceInput = $('#setting-auto-advance');
-    if (autoAdvanceInput) autoAdvanceInput.addEventListener('change', () => {
-      uiPrefs.autoAdvance = autoAdvanceInput.checked;
-      savePrefs();
-      toast(autoAdvanceInput.checked ? 'Переход между вопросами автоматический' : 'Переход между вопросами вручную');
-      renderQuizGame();
-    });
-    const themeInput = $('#setting-theme');
-    if (themeInput) themeInput.addEventListener('change', () => {
-      state.theme = themeInput.checked ? 'light' : 'dark';
-      saveState();
-      applyTheme();
-      toast(state.theme === 'light' ? '������� ���� ��������' : 'Ҹ���� ���� ��������');
-    });
-    const startTabInput = $('#setting-start-tab');
-    if (startTabInput) startTabInput.addEventListener('change', () => {
-      uiPrefs.startTab = ['collection', 'packs', 'game'].indexOf(startTabInput.value) !== -1 ? startTabInput.value : 'collection';
-      savePrefs();
-      toast('������� ��� �������: ' + ({ collection: '���������', packs: '������', game: '����-����' }[uiPrefs.startTab]));
-    });
-    const resetBtn = $('#setting-reset');
-    if (resetBtn) resetBtn.addEventListener('click', () => {
-      const confirmDialog = $('#confirm-dialog');
-      if (confirmDialog && !confirmDialog.open) confirmDialog.showModal();
-    });
-    const exportBtn = $('#setting-export');
-    if (exportBtn) exportBtn.addEventListener('click', () => exportStateJson());
-    const importBtn = $('#setting-import');
-    const importFileInput = $('#setting-import-file');
-    if (importBtn && importFileInput) importBtn.addEventListener('click', () => importFileInput.click());
-    if (importFileInput) importFileInput.addEventListener('change', () => {
-      const file = importFileInput.files && importFileInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { importStateJson(String(reader.result || '')); importFileInput.value = ''; };
-      reader.onerror = () => { toast('Не удалось прочитать файл'); importFileInput.value = ''; };
-      reader.readAsText(file);
-    });
-    const settingsDone = $('#profile-settings-done');
-    if (settingsDone) settingsDone.addEventListener('click', () => closeAnimatedDialog(profileDialogEl));
-
-    initSplash();
     initAuth();
   }
 
