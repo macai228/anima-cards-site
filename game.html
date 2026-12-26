@@ -1327,6 +1327,16 @@ button {
   margin-top: 18px;
 }
 
+.sheet .dialog-actions,
+.sheet .profile-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 12px;
+  padding: 12px 0 2px;
+  background: linear-gradient(180deg, rgba(20, 23, 43, 0) 0%, #14172b 45%, #14172b 100%);
+}
+
 .icon-btn {
   position: absolute;
   top: 14px;
@@ -3685,7 +3695,7 @@ html.reduce-motion *::after {
   display: flex;
   gap: 6px;
   padding: 5px;
-  margin: 0 0 16px;
+  margin: 0 46px 12px 0;
   border-radius: 14px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.04);
@@ -3733,7 +3743,7 @@ html.reduce-motion *::after {
 }
 
 .profile-panel h2 {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-size: clamp(22px, 3vw, 28px);
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -3751,14 +3761,14 @@ html.reduce-motion *::after {
 
 .settings-list h2,
 .profile-panel > h2 + .settings-list {
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .settings-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 .settings-row {
@@ -3766,7 +3776,7 @@ html.reduce-motion *::after {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 12px 14px;
+  padding: 11px 13px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel-2);
@@ -3834,8 +3844,8 @@ html.reduce-motion *::after {
 }
 
 .settings-about {
-  margin: 18px 0 0;
-  padding: 12px 14px;
+  margin: 12px 0 0;
+  padding: 10px 13px;
   border-radius: 12px;
   border: 1px dashed var(--line-strong);
   background: rgba(255, 255, 255, 0.03);
@@ -3850,7 +3860,7 @@ html.reduce-motion *::after {
 }
 
 .settings-actions {
-  margin-top: 18px;
+  margin-top: 12px;
 }
 
 .profile-edit,
@@ -4302,7 +4312,7 @@ html.reduce-motion *::after {
           <label class="settings-row settings-row-select" for="setting-start-tab">
             <span class="settings-row-text">
               <span class="settings-row-title">Вкладка при запуске</span>
-              <span class="settings-row-sub">Какую раздел открыть при запуске приложения</span>
+              <span class="settings-row-sub">Какую вкладку открыть при запуске</span>
             </span>
             <select class="input" id="setting-start-tab" aria-label="Вкладка при запуске">
               <option value="collection" selected>Коллекция</option>
