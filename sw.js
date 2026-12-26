@@ -1,4 +1,4 @@
-﻿const CACHE = 'anima-site-v18';
+﻿const CACHE = 'anima-site-v19';
 const FILES = [
   './',
   './index.html',
@@ -56,3 +56,4 @@ self.addEventListener('fetch', event => {
     })
   );
 });
+
