@@ -1,0 +1,4394 @@
+<!DOCTYPE html>
+<html lang="ru" data-single-file="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ-панель — Аниме-коллекция «Анима»</title>
+  <meta name="description" content="Панель администратора для управления приложением «Аниме-коллекция „Анима“».">
+  <meta name="theme-color" content="#0B0D1A">
+  <style>
+/* ======================================================================
+   Админ-панель «Анима» — самостоятельные стили
+   ====================================================================== */
+
+:root {
+  --bg: #0B0D1A;
+  --panel: #14172B;
+  --panel-2: #1B1F36;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --ink: #F4F3FB;
+  --ink-soft: #C9CCE4;
+  --muted: #9A9EBC;
+  --accent: #FFC65C;
+  --violet: #7C5CFF;
+  --violet-2: #B46BFF;
+  --danger: #FF6B6B;
+  --r-e: #B3A28E;
+  --r-d: #9FB2CC;
+  --r-c: #5ED39B;
+  --r-b: #4DA3FF;
+  --r-a: #B46BFF;
+  --r-s: #FFC65C;
+  --radius: 16px;
+  --font: "Segoe UI", system-ui, -apple-system, "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "Consolas", "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--ink);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1000px 520px at 12% -10%, #2A1F4A 0%, rgba(42, 31, 74, 0) 60%),
+    radial-gradient(900px 500px at 108% 0%, #1B2A4E 0%, rgba(27, 42, 78, 0) 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hint {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------ Кнопки ------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+a.btn {
+  text-decoration: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--violet-2));
+  box-shadow: 0 8px 22px rgba(124, 92, 255, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 10px 28px rgba(124, 92, 255, 0.5);
+}
+
+.btn-ghost {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-strong);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.btn-danger {
+  color: #fff;
+  background: linear-gradient(135deg, #FF7B7B, #D64545);
+  box-shadow: 0 8px 20px rgba(214, 69, 69, 0.25);
+}
+
+.btn-danger-ghost {
+  color: #FFB3B3;
+  background: rgba(255, 107, 107, 0.08);
+  border: 1px solid rgba(255, 107, 107, 0.35);
+}
+
+.btn-danger-ghost:hover:not(:disabled) {
+  background: rgba(255, 107, 107, 0.16);
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.btn:focus-visible,
+.tab:focus-visible,
+.icon-btn:focus-visible,
+.btn-row .btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.lock-switch {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+}
+
+.text-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------ Поля ------------------------------ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin-bottom: 10px;
+}
+
+.field-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 12, 24, 0.55);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.input::placeholder {
+  color: rgba(154, 158, 188, 0.7);
+}
+
+.input:focus {
+  outline: 2px solid var(--violet);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.form-error {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 107, 107, 0.45);
+  background: rgba(255, 107, 107, 0.1);
+  color: #FFB3B3;
+  font-size: 13.5px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--violet);
+}
+
+/* ------------------------------ Экран входа ------------------------------ */
+
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-y: auto;
+  background:
+    radial-gradient(700px 380px at 50% 0%, rgba(255, 198, 92, 0.12), transparent 65%),
+    radial-gradient(800px 500px at 100% 100%, rgba(124, 92, 255, 0.18), transparent 60%),
+    #090B16;
+}
+
+.lock-card {
+  width: min(420px, 100%);
+  padding: 30px 26px 24px;
+  border-radius: 22px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, #191D35, #12152A);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.lock-badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--accent), #FF9F43);
+  color: #1A1305;
+  box-shadow: 0 12px 28px rgba(255, 198, 92, 0.3);
+}
+
+.lock-card h1 {
+  margin: 6px 0 6px;
+  font-size: clamp(22px, 3vw, 27px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.lock-sub {
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.lock-card .field {
+  text-align: left;
+}
+
+.lock-card .lock-show {
+  justify-content: center;
+  margin: 2px 0 8px;
+  font-size: 12.5px;
+}
+
+.lock-card .btn-block {
+  margin-top: 6px;
+}
+
+.lock-note {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ------------------------------ Каркас ------------------------------ */
+
+.admin-app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 20px 36px;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #FFD98A, var(--accent));
+  color: #1A1305;
+  box-shadow: 0 10px 22px rgba(255, 198, 92, 0.28);
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: clamp(19px, 2.3vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  margin: 3px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.admin-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 198, 92, 0.12);
+  border: 1px solid rgba(255, 198, 92, 0.4);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.admin-tabs {
+  margin-top: 18px;
+  flex-wrap: wrap;
+  border-radius: 18px;
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+  color: #1A1305;
+  background: linear-gradient(135deg, #FFD98A, var(--accent));
+  box-shadow: 0 6px 16px rgba(255, 198, 92, 0.28);
+}
+
+.tab-panel {
+  padding-top: 18px;
+}
+
+.admin-footer {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.admin-footer p {
+  margin: 0;
+}
+
+/* ------------------------------ Обзор ------------------------------ */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.stat-tile-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-tile strong {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stat-tile-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.panel {
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.panel h2 + h2 {
+  margin-top: 18px;
+}
+
+.panel h3 {
+  margin: 18px 0 8px;
+  font-size: 15px;
+}
+
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.log-list li {
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.log-list li span {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.log-empty {
+  color: var(--muted) !important;
+}
+
+.notice {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 198, 92, 0.35);
+  background: rgba(255, 198, 92, 0.08);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+/* ------------------------------ Персонажи ------------------------------ */
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.toolbar-row .input {
+  flex: 1 1 200px;
+  width: auto;
+}
+
+.toolbar-row select.input {
+  flex: 0 1 180px;
+}
+
+.card-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-card-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.rarity-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--rc, var(--r-d));
+  color: #0B0D18;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+}
+
+[data-rank="E"] { --rc: var(--r-e); }
+[data-rank="D"] { --rc: var(--r-d); }
+[data-rank="C"] { --rc: var(--r-c); }
+[data-rank="B"] { --rc: var(--r-b); }
+[data-rank="A"] { --rc: var(--r-a); }
+[data-rank="S"] { --rc: var(--r-s); }
+
+.ac-thumb {
+  flex: none;
+  width: 34px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+}
+
+.photo-field {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.photo-preview {
+  flex: none;
+  width: 96px;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+}
+
+.photo-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-controls {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.photo-controls .hint {
+  margin: 0;
+}
+
+.photo-pick {
+  cursor: pointer;
+  margin: 0;
+}
+
+.ac-rank {
+  flex: none;
+  min-width: 28px;
+  justify-content: center;
+}
+
+.ac-main {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ac-main strong {
+  font-size: 14.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ac-sub {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ac-owned {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.ac-owned.is-owned {
+  color: var(--r-c);
+  border-color: rgba(94, 211, 155, 0.4);
+  background: rgba(94, 211, 155, 0.08);
+}
+
+.ac-actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.empty-box {
+  padding: 26px 20px;
+  border-radius: 14px;
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* ------------------------------ Правила ------------------------------ */
+
+.form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.span-2 {
+  grid-column: 1 / -1;
+}
+
+.rules-table-wrap {
+  overflow-x: auto;
+  margin: 8px 0 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rules-table th {
+  padding: 9px 10px;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+
+.rules-table td {
+  padding: 7px 10px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.rules-table .input {
+  max-width: 110px;
+  padding: 7px 10px;
+}
+
+/* ------------------------------ Прогресс ------------------------------ */
+
+.inline-row {
+  display: flex;
+  gap: 8px;
+}
+
+.inline-row .input {
+  flex: 1 1 auto;
+}
+
+.owned-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  margin: 8px 0 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(10, 12, 24, 0.35);
+}
+
+.owned-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.owned-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.owned-input {
+  flex: none;
+  width: 74px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+/* ------------------------------ Дополнительные блоки ------------------------------ */
+
+.overview-ranks {
+  margin-bottom: 16px;
+}
+
+.rank-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rank-stat-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 12px;
+}
+
+.rank-stat-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.rank-stat-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--rc, var(--violet));
+}
+
+.rank-stat-text {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0 8px;
+}
+
+.log-head h3 {
+  margin: 0;
+}
+
+.owned-search {
+  margin-top: 8px;
+}
+
+.kv-list {
+  margin: 0 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kv-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.kv-list > div:last-child {
+  border-bottom: 0;
+}
+
+.kv-list dt {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kv-list dd {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------ Диалоги и тосты ------------------------------ */
+
+.dialog {
+  width: 100%;
+  max-width: min(760px, calc(100vw - 24px));
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgba(6, 7, 16, 0.84);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.sheet {
+  position: relative;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, #1B1E38, #14172B);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.sheet-narrow {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.sheet h2 {
+  margin: 4px 0 14px;
+  font-size: clamp(20px, 2.6vw, 25px);
+  letter-spacing: -0.02em;
+}
+
+.sheet-narrow p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.sheet h2 + .field {
+  margin-top: 0;
+}
+
+.icon-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(14, 16, 32, 0.72);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 200;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #262A4A;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------ Адаптив ------------------------------ */
+
+@media (max-width: 900px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-app {
+    padding: 16px 14px 30px;
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .owned-list {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .admin-tabs {
+    display: flex;
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .admin-tabs .tab {
+    flex: 1 1 auto;
+    padding: 9px 12px;
+    font-size: 12.5px;
+  }
+
+  .sheet {
+    padding: 20px 16px;
+  }
+
+  .stat-tile strong {
+    font-size: 22px;
+  }
+
+  .toolbar-row .input,
+  .toolbar-row select.input {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .rank-stat-row {
+    grid-template-columns: 68px minmax(0, 1fr) 84px;
+    gap: 8px;
+  }
+
+  .rank-stat-text {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .form-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Сеть: связь с игровыми приложениями */
+.net-local {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .04);
+}
+.net-local .kv-list { margin: 8px 0; }
+.net-local code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .95em;
+  color: #FFD479;
+  word-break: break-all;
+}
+.net-devices { display: grid; gap: 14px; }
+.net-device {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .035);
+}
+.net-device-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+.net-device .kv-list { margin: 0 0 12px; }
+.net-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  background: rgba(255, 255, 255, .1);
+  color: #C9D4E8;
+}
+.net-pill-online { background: rgba(94, 211, 155, .18); color: #7FE0B2; }
+.net-pill-offline { background: rgba(159, 178, 204, .14); color: #9FB2CC; }
+.net-pill-blocked { background: rgba(255, 104, 104, .18); color: #FF8E8E; }
+.net-ok { color: #7FE0B2; }
+.net-error { color: #FF8E8E; }
+.admin-tabs { flex-wrap: wrap; }
+
+/* Автоподключение: ручная настройка скрыта в раскрывающемся блоке */
+.net-manual {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+.net-manual summary {
+  cursor: pointer;
+  color: #C9D4E8;
+  font-size: .9rem;
+  font-weight: 600;
+  user-select: none;
+}
+.net-manual[open] summary { margin-bottom: 8px; }
+.net-manual .field { margin-top: 8px; }
+
+/* Подключение к серверу связи из браузера */
+.net-connect { margin-bottom: 16px; }
+.net-connect > summary {
+  cursor: pointer;
+  color: #F3F7FF;
+  font-weight: 700;
+  user-select: none;
+}
+.net-connect[open] > summary { margin-bottom: 8px; }
+.net-connect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+
+/* Профили игроков онлайн */
+.online-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.online-toolbar-side { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.online-toolbar h2 { margin-bottom: 6px; }
+.online-profiles { display: grid; gap: 14px; }
+.online-profile {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .035);
+}
+.online-profile-offline { opacity: .78; }
+.online-avatar {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #6D3AE8, #C04BEF);
+}
+.online-main { min-width: 0; flex: 1; }
+.online-profile-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 1.08rem; }
+.online-profile .kv-list { margin: 0 0 12px; }
+@media (max-width: 560px) {
+  .online-profile { flex-direction: column; }
+  .online-avatar { width: 40px; height: 40px; flex-basis: 40px; }
+}
+
+/* Мониторинг прогресса игроков в локальной сети */
+.players-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.players-head h2 { margin-bottom: 6px; }
+.players-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.player-stat {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .035);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.player-stat span { font-size: .82rem; color: #9FB2CC; }
+.player-stat strong { font-size: 1.45rem; color: #fff; }
+.player-stat small { font-size: .78rem; color: #7E91AE; }
+.players-list { display: grid; gap: 14px; }
+.player-progress-card {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .035);
+}
+.player-progress-offline { opacity: .8; }
+.player-progress-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.player-progress-title { flex: 1; min-width: 160px; }
+.player-progress-title strong { display: block; font-size: 1.07rem; margin-bottom: 5px; }
+.player-progress-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.player-progress-money { text-align: right; display: flex; flex-direction: column; gap: 2px; }
+.player-progress-money span { font-size: .78rem; color: #9FB2CC; }
+.player-progress-money strong { font-size: 1.1rem; color: #FFD479; }
+.player-collection { margin-bottom: 12px; }
+.player-collection-label { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; margin-bottom: 6px; color: #C9D4E8; }
+.player-collection-label strong { color: #fff; }
+.player-collection-track { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.player-collection-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #6D3AE8, #C04BEF); }
+.player-ranks { display: grid; gap: 7px; margin-bottom: 12px; }
+.player-rank-row { display: grid; grid-template-columns: 76px 1fr 66px; align-items: center; gap: 8px; }
+.player-rank-track { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+.player-rank-fill { display: block; height: 100%; border-radius: inherit; background: var(--rc, #C04BEF); }
+.player-rank-text { font-size: .82rem; color: #C9D4E8; text-align: right; white-space: nowrap; }
+.player-progress-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 10px; font-size: .82rem; color: #9FB2CC; }
+.player-progress-meta strong { color: #E7EEF9; }
+@media (max-width: 760px) {
+  .players-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .player-rank-row { grid-template-columns: 70px 1fr 58px; }
+}
+
+</style>
+</head>
+<body>
+  <section class="lock-screen" id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <p class="eyebrow">Анима · админ-панель</p>
+      <h1 id="lock-title">Панель администратора</h1>
+      <p class="lock-sub" id="lock-sub">Введите пароль администратора, чтобы управлять приложением.</p>
+      <form id="lock-form" novalidate>
+        <label class="field">
+          <span class="field-label" id="lock-pass-label">Пароль администратора</span>
+          <input class="input" type="password" id="lock-pass" maxlength="64" autocomplete="current-password" required>
+        </label>
+        <label class="field" id="lock-confirm-field" hidden>
+          <span class="field-label">Повторите пароль</span>
+          <input class="input" type="password" id="lock-confirm" maxlength="64" autocomplete="new-password">
+        </label>
+        <label class="check lock-show">
+          <input type="checkbox" id="lock-show-pass">
+          <span>Показать пароль</span>
+        </label>
+        <p class="form-error" id="lock-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="lock-submit" type="submit">Войти</button>
+      </form>
+      <p class="lock-note" id="lock-note">Пароль хранится в этом браузере в виде хэша (SHA-256 + соль). Это локальная защита от случайного доступа, а не серверная безопасность.</p>
+    </div>
+  </section>
+
+  <div class="admin-app" id="admin-app" hidden>
+    <header class="admin-topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22"><path d="M16 3l11 4v9c0 6.5-4.6 11.4-11 13C9.6 27.4 5 22.5 5 16V7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 16.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="brand-text">
+          <h1>Анима · Админ-панель</h1>
+          <p class="brand-sub">Управление основным приложением</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="admin-chip">Администратор</span>
+        <button class="btn btn-ghost btn-sm" id="btn-change-password" type="button">Сменить пароль</button>
+        <button class="btn btn-ghost btn-sm" id="btn-logout" type="button">Выйти</button>
+      </div>
+    </header>
+
+    <nav class="tabs admin-tabs" role="tablist" aria-label="Разделы админ-панели">
+      <button class="tab" data-tab="overview" role="tab" aria-selected="true" type="button">Обзор</button>
+      <button class="tab" data-tab="online" role="tab" aria-selected="false" type="button">Игроки онлайн</button>
+      <button class="tab" data-tab="players" role="tab" aria-selected="false" type="button">Прогресс игроков</button>
+      <button class="tab" data-tab="cards" role="tab" aria-selected="false" type="button">Персонажи</button>
+      <button class="tab" data-tab="rules" role="tab" aria-selected="false" type="button">Правила</button>
+      <button class="tab" data-tab="progress" role="tab" aria-selected="false" type="button">Прогресс игрока</button>
+      <button class="tab" data-tab="player" role="tab" aria-selected="false" type="button">Профиль игрока</button>
+      <button class="tab" data-tab="data" role="tab" aria-selected="false" type="button">Данные</button>
+    </nav>
+
+          <details class="panel net-connect" id="net-connect-box" hidden>
+        <summary>Сервер связи</summary>
+        <p class="hint" id="net-connect-hint">Автопоиск ищет сервер в локальной сети. Если хаб не найден или нужен другой адрес, укажите адрес и код администратора с устройства-хаба.</p>
+        <div class="net-connect-grid">
+          <label class="field"><span class="field-label">Адрес сервера</span>
+            <input class="input" id="net-url" type="text" inputmode="url" placeholder="http://192.168.1.10:8787" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field"><span class="field-label">Код администратора</span>
+            <input class="input" id="net-key" type="password" placeholder="Код с устройства-хаба" autocomplete="off">
+          </label>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" id="net-connect-btn" type="button">Подключиться</button>
+          <button class="btn btn-ghost btn-sm" id="net-rescan-btn" type="button">Найти сервер заново</button>
+        </div>
+        <p class="hint" id="net-status">Не подключено.</p>
+      </details><main>
+      <section class="tab-panel" id="panel-overview">
+        <div class="stat-grid">
+          <div class="stat-tile"><span class="stat-tile-label">Карт в наборе</span><strong id="ov-cards">—</strong><span class="stat-tile-sub" id="ov-owned">—</span></div>
+          <div class="stat-tile"><span class="stat-tile-label">Монеты игрока</span><strong id="ov-coins">—</strong><span class="stat-tile-sub" id="ov-packs">—</span></div>
+          <div class="stat-tile"><span class="stat-tile-label">Цена набора</span><strong id="ov-price">—</strong><span class="stat-tile-sub" id="ov-size">—</span></div>
+          <div class="stat-tile"><span class="stat-tile-label">Ежедневный подарок</span><strong id="ov-bonus">—</strong><span class="stat-tile-sub" id="ov-bonus-state">—</span></div>
+        </div>
+        <section class="panel overview-ranks">
+          <h2>Заполнение коллекции по рангам</h2>
+          <div class="rank-stats" id="ov-ranks"></div>
+        </section>
+        <div class="panel-grid">
+          <section class="panel">
+            <h2>Как это работает</h2>
+            <p class="hint">Панель управляет основным приложением через общее хранилище браузера: изменения сохраняются сразу. Если основное приложение открыто в другой вкладке, оно подхватит их автоматически; иначе — при следующем открытии. Для общего доступа оба приложения должны быть открыты в одном браузере на одном источнике: обе страницы с диска или обе с одного сайта.</p>
+            <p class="hint">Допуск администратора — локальный: пароль хранится в этом браузере в виде хэша с солью. Это защита от случайного доступа, а не серверная безопасность.</p>
+          </section>
+          <section class="panel">
+            <h2>Быстрые действия</h2>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="quick-open-all" type="button">Открыть все карты игроку</button>
+              <button class="btn btn-ghost" id="quick-give-coins" type="button">Начислить 100 монет</button>
+              <button class="btn btn-ghost" id="quick-reset-progress" type="button">Сбросить прогресс</button>
+              <button class="btn btn-ghost" id="quick-reset-rules" type="button">Правила по умолчанию</button>
+            </div>
+            <div class="log-head">
+              <h3>Журнал действий</h3>
+              <button class="btn btn-ghost btn-sm" id="ov-log-clear" type="button">Очистить</button>
+            </div>
+            <ul class="log-list" id="ov-log"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-online" hidden>
+        <section class="panel">
+          <div class="online-toolbar">
+            <div>
+              <h2>Профили игроков онлайн</h2>
+              <p class="hint">Игроки, чьи приложения подключены к серверу связи. Профиль содержит имя, дату регистрации, защиту пароля, монеты, коллекцию и счётчик наборов; здесь же можно применить команды администратора.</p>
+            </div>
+            <div class="online-toolbar-side">
+              <span class="hint" id="online-summary">—</span>
+              <button class="btn btn-ghost btn-sm" id="online-refresh" type="button">Обновить</button>
+            </div>
+          </div>
+        </section>
+        <p class="notice" id="online-empty">Сервер связи ещё не подключён.</p>
+        <div class="online-profiles" id="online-profiles"></div>
+      </section>
+
+      <section class="tab-panel" id="panel-players" hidden>
+        <section class="panel players-head">
+          <div>
+            <h2>Прогресс игроков в локальной сети</h2>
+            <p class="hint">Сводка по всем игрокам, которых хаб видел в локальной сети, включая ранее подключавшихся. Обновляется автоматически, пока открыта эта вкладка.</p>
+          </div>
+          <div class="online-toolbar-side">
+            <span class="hint" id="players-summary">—</span>
+            <button class="btn btn-ghost btn-sm" id="players-refresh" type="button">Обновить</button>
+          </div>
+        </section>
+        <div class="players-stats" id="players-stats"></div>
+        <p class="notice" id="players-empty">Сервер связи ещё не подключён. Подождите автопоиск.</p>
+        <div class="players-list" id="players-list"></div>
+      </section>
+
+      <section class="tab-panel" id="panel-cards" hidden>
+        <div class="toolbar-row">
+          <input class="input" type="search" id="card-search" placeholder="Поиск по имени, титулу или аниме" aria-label="Поиск персонажей">
+          <select class="input" id="card-filter-rank" aria-label="Фильтр по рангу">
+            <option value="all">Все ранги</option>
+            <option value="S">S-ранг</option>
+            <option value="A">A-ранг</option>
+            <option value="B">B-ранг</option>
+            <option value="C">C-ранг</option>
+            <option value="D">D-ранг</option>
+            <option value="E">E-ранг</option>
+          </select>
+          <select class="input" id="card-sort" aria-label="Сортировка персонажей">
+            <option value="default">Как в наборе</option>
+            <option value="rank">По рангу (S → E)</option>
+            <option value="name">По имени (А → Я)</option>
+            <option value="anime">По аниме</option>
+            <option value="owned">Сначала открытые</option>
+          </select>
+          <button class="btn btn-primary" id="btn-add-card" type="button">+ Добавить персонажа</button>
+        </div>
+        <p class="hint" id="cards-count"></p>
+        <div class="card-rows" id="admin-card-list"></div>
+      </section>
+
+      <section class="tab-panel" id="panel-rules" hidden>
+        <form id="rules-form" class="panel" novalidate>
+          <h2>Экономика</h2>
+          <div class="form-grid-4">
+            <label class="field"><span class="field-label">Стартовые монеты</span><input class="input" type="number" id="set-start" min="0" step="1"></label>
+            <label class="field"><span class="field-label">Цена набора</span><input class="input" type="number" id="set-price" min="0" step="1"></label>
+            <label class="field"><span class="field-label">Карт в наборе (1–10)</span><input class="input" type="number" id="set-size" min="1" max="10" step="1"></label>
+            <label class="field"><span class="field-label">Ежедневный подарок</span><input class="input" type="number" id="set-bonus" min="0" step="1"></label>
+          </div>
+
+          <h2>Шансы выпадения и обмен дубликатов</h2>
+          <p class="hint">Веса не обязаны в сумме давать 100 — проценты считаются автоматически. Гарантированная карта всегда выпадает из рангов C–S.</p>
+          <div class="rules-table-wrap">
+            <table class="rules-table">
+              <thead><tr><th>Ранг</th><th>Обычные позиции, вес</th><th>Гарантированная карта, вес</th><th>Дубликат, монет</th></tr></thead>
+              <tbody id="rules-rows"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="rules-preview"></p>
+
+          <p class="form-error" id="rules-error" role="alert" hidden></p>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit">Сохранить правила</button>
+            <button class="btn btn-ghost" id="rules-defaults" type="button">Значения по умолчанию</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="tab-panel" id="panel-progress" hidden>
+        <p class="notice" id="prog-no-state" hidden>Данные игры ещё не созданы. Откройте основное приложение хотя бы один раз — появится стартовый набор «Наруто», и здесь можно будет менять монеты и владение картами.</p>
+        <div class="panel-grid">
+          <section class="panel">
+            <h2>Монеты и наборы</h2>
+            <label class="field"><span class="field-label">Монеты игрока</span>
+              <span class="inline-row">
+                <input class="input" type="number" id="prog-coins" min="0" step="1">
+                <button class="btn btn-primary" id="prog-save-coins" type="button">Сохранить</button>
+              </span>
+            </label>
+            <label class="field"><span class="field-label">Открыто наборов</span>
+              <span class="inline-row">
+                <input class="input" type="number" id="prog-packs" min="0" step="1">
+                <button class="btn btn-primary" id="prog-save-packs" type="button">Сохранить</button>
+              </span>
+            </label>
+            <div class="btn-row">
+              <button class="btn btn-ghost" id="prog-add-100" type="button">+100 монет</button>
+              <button class="btn btn-ghost" id="prog-sub-100" type="button">−100 монет</button>
+              <button class="btn btn-ghost" id="prog-reset-bonus" type="button">Сбросить ежедневный подарок</button>
+            </div>
+            <p class="hint" id="prog-bonus-state"></p>
+            <p class="hint" id="prog-info"></p>
+          </section>
+          <section class="panel">
+            <h2>Коллекция</h2>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="prog-open-all" type="button">Открыть все карты</button>
+              <button class="btn btn-ghost" id="prog-close-all" type="button">Закрыть все карты</button>
+              <button class="btn btn-ghost" id="prog-remove-dupes" type="button">Убрать дубликаты</button>
+              <button class="btn btn-danger" id="prog-reset" type="button">Сбросить прогресс</button>
+            </div>
+            <p class="hint">«Сбросить прогресс» обнуляет монеты, коллекцию, дубликаты и счётчик наборов. Персонажи в наборе остаются. «Убрать дубликаты» оставляет по одной копии каждой открытой карты — монеты за это не начисляются.</p>
+          </section>
+        </div>
+        <section class="panel">
+          <h2>Владение картами</h2>
+          <p class="hint">Количество копий у игрока: 0 — карта закрыта, 1 и больше — открыта (копии сверх первой считаются дубликатами).</p>
+          <input class="input owned-search" type="search" id="owned-search" placeholder="Поиск персонажа по имени" aria-label="Поиск по владению картами">
+          <div class="owned-list" id="owned-list"></div>
+          <p class="hint" id="owned-empty" hidden>Ничего не найдено по запросу.</p>
+          <div class="btn-row"><button class="btn btn-primary" id="owned-save" type="button">Сохранить владение</button></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-player" hidden>
+        <p class="notice" id="player-none" hidden>Профиль игрока ещё не создан. Он появится, когда игрок зарегистрируется в основном приложении (имя и пароль).</p>
+        <div class="panel-grid" id="player-grid">
+          <section class="panel">
+            <h2>Профиль игрока</h2>
+            <p class="hint">Профиль хранится в этом браузере. Изменения ниже применяются к основному приложению сразу.</p>
+            <dl class="kv-list">
+              <div><dt>Имя игрока</dt><dd id="player-name-view">—</dd></div>
+              <div><dt>Дата регистрации</dt><dd id="player-created-view">—</dd></div>
+              <div><dt>Защита пароля</dt><dd id="player-algo-view">—</dd></div>
+              <div><dt>Вход</dt><dd id="player-session-view">—</dd></div>
+              <div><dt>Статус аккаунта</dt><dd id="player-status-view">—</dd></div>
+            </dl>
+            <div class="btn-row">
+              <button class="btn btn-danger" id="player-toggle-block" type="button">Заблокировать аккаунт</button>
+              <button class="btn btn-ghost" id="player-reset-session" type="button">Сбросить вход игрока</button>
+              <button class="btn btn-danger" id="player-delete" type="button">Удалить профиль</button>
+            </div>
+            <p class="hint">«Заблокировать аккаунт» — игрок будет выведен из основного приложения и не сможет войти, пока вы не нажмёте «Разблокировать аккаунт». «Сбросить вход игрока» — при следующем открытии или обновлении основного приложения понадобится пароль. «Удалить профиль» — профиль и пароль удаляются, игрок сможет зарегистрироваться заново; коллекция, монеты и правила сохранятся.</p>
+          </section>
+          <section class="panel">
+            <h2>Имя и пароль игрока</h2>
+            <label class="field"><span class="field-label">Имя игрока</span>
+              <span class="inline-row">
+                <input class="input" type="text" id="player-name-input" maxlength="24" autocomplete="off">
+                <button class="btn btn-primary" id="player-name-save" type="button">Сохранить имя</button>
+              </span>
+            </label>
+            <p class="hint">От 2 до 24 символов — имя показывается в шапке основного приложения.</p>
+            <label class="field"><span class="field-label">Новый пароль игрока (от 4 символов)</span><input class="input" type="password" id="player-new-pass" maxlength="64" autocomplete="new-password"></label>
+            <label class="field"><span class="field-label">Повторите новый пароль</span><input class="input" type="password" id="player-new-pass-repeat" maxlength="64" autocomplete="new-password"></label>
+            <p class="form-error" id="player-error" role="alert" hidden></p>
+            <div class="btn-row"><button class="btn btn-primary" id="player-pass-save" type="button">Задать новый пароль</button></div>
+            <p class="hint">Пароль хранится в виде хэша SHA-256 с солью. После смены пароля игрок сможет войти с новым паролем.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-data" hidden>
+        <div class="panel-grid">
+          <section class="panel">
+            <h2>Резервная копия</h2>
+            <p class="hint">Файл содержит данные игры (карты, монеты, коллекцию) и правила. Его можно загрузить обратно.</p>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="data-export" type="button">Скачать резервную копию</button>
+              <button class="btn btn-ghost" id="data-import-btn" type="button">Загрузить из файла</button>
+              <input type="file" id="data-import-file" accept="application/json,.json" class="visually-hidden" tabindex="-1" aria-hidden="true">
+            </div>
+            <p class="hint" id="data-size"></p>
+          </section>
+          <section class="panel danger-zone">
+            <h2>Опасная зона</h2>
+            <div class="btn-row">
+              <button class="btn btn-ghost" id="data-clear-state" type="button">Очистить данные игрока</button>
+              <button class="btn btn-ghost" id="data-reset-settings" type="button">Сбросить правила</button>
+              <button class="btn btn-danger" id="data-full-reset" type="button">Полный сброс админ-панели</button>
+            </div>
+            <p class="hint">«Очистить данные игрока» удаляет карты, монеты и коллекцию — основное приложение вернётся к стартовому набору «Наруто». «Полный сброс» также удаляет правила, журнал и пароль администратора.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="admin-footer">
+      <p>Данные хранятся в этом браузере. Основное приложение и админ-панель должны быть открыты в одном браузере на одном источнике.</p>
+      <p class="mono" id="ov-storage"></p>
+    </footer>
+  </div>
+
+  <dialog class="dialog" id="card-dialog" aria-labelledby="card-dialog-title">
+    <form class="sheet" id="card-form" novalidate>
+      <button class="icon-btn" id="card-dialog-close" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <p class="eyebrow" id="card-dialog-eyebrow">Новая карта</p>
+      <h2 id="card-dialog-title">Добавить персонажа</h2>
+      <div class="form-grid-2">
+        <label class="field"><span class="field-label">Имя персонажа *</span><input class="input" type="text" id="cf-name" maxlength="40" required autocomplete="off"></label>
+        <label class="field"><span class="field-label">Аниме *</span><input class="input" type="text" id="cf-anime" maxlength="60" required autocomplete="off" list="cf-anime-list"><datalist id="cf-anime-list"></datalist></label>
+        <label class="field span-2"><span class="field-label">Титул или эпитет</span><input class="input" type="text" id="cf-epithet" maxlength="60" autocomplete="off"></label>
+        <label class="field"><span class="field-label">Ранг</span>
+          <select class="input" id="cf-rank">
+            <option value="E">E-ранг</option>
+            <option value="D">D-ранг</option>
+            <option value="C" selected>C-ранг</option>
+            <option value="B">B-ранг</option>
+            <option value="A">A-ранг</option>
+            <option value="S">S-ранг</option>
+          </select>
+        </label>
+        <label class="field"><span class="field-label">Страна</span><input class="input" type="text" id="cf-country" maxlength="40" autocomplete="off" list="cf-country-list" placeholder="Например: Страна Огня"><datalist id="cf-country-list"></datalist></label>
+        <label class="field"><span class="field-label">Деревня</span><input class="input" type="text" id="cf-village" maxlength="60" autocomplete="off" list="cf-village-list" placeholder="Например: Деревня Скрытого Листа"><datalist id="cf-village-list"></datalist></label>
+        <label class="field"><span class="field-label">Клан</span><input class="input" type="text" id="cf-clan" maxlength="40" autocomplete="off" list="cf-clan-list" placeholder="Например: Клан Учиха"><datalist id="cf-clan-list"></datalist></label>
+        <label class="field span-2"><span class="field-label">Цитата</span><input class="input" type="text" id="cf-quote" maxlength="120" autocomplete="off"></label>
+        <label class="field span-2"><span class="field-label">Описание</span><textarea class="input" id="cf-bio" rows="3" maxlength="400"></textarea></label>
+        <div class="field span-2">
+          <span class="field-label">Фото карточки</span>
+          <div class="photo-field">
+            <div class="photo-preview" id="cf-photo-preview" hidden><img id="cf-photo-img" alt="Предпросмотр фото карточки"></div>
+            <div class="photo-controls">
+              <div class="btn-row">
+                <label class="btn btn-ghost btn-sm photo-pick">Выбрать фото<input type="file" id="cf-photo-file" accept="image/*" class="visually-hidden" tabindex="-1" aria-hidden="true"></label>
+                <button class="btn btn-ghost btn-sm btn-danger-ghost" id="cf-photo-remove" type="button" hidden>Удалить фото</button>
+              </div>
+              <p class="hint">PNG, JPG или WebP. Фото автоматически сжимается и сохраняется в браузере. Оно появится на карточке в коллекции, при открытии набора и в подробностях карты в основном приложении.</p>
+            </div>
+          </div>
+        </div>
+        <label class="check span-2"><input type="checkbox" id="cf-owned"> <span>Открыть карту игроку (добавить 1 копию в коллекцию)</span></label>
+      </div>
+      <p class="form-error" id="card-form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" id="card-cancel" type="button">Отмена</button>
+        <button class="btn btn-primary" type="submit">Сохранить карту</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="sheet sheet-narrow">
+      <h2 id="confirm-title">Подтвердите действие</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" id="confirm-cancel" value="cancel" type="submit">Отмена</button>
+        <button class="btn btn-danger" id="confirm-ok" value="confirm" type="submit">Подтвердить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="password-dialog" aria-labelledby="password-title">
+    <form class="sheet sheet-narrow" id="password-form" novalidate>
+      <h2 id="password-title">Смена пароля администратора</h2>
+      <label class="field"><span class="field-label">Текущий пароль</span><input class="input" type="password" id="pw-current" autocomplete="current-password" maxlength="64"></label>
+      <label class="field"><span class="field-label">Новый пароль (от 6 символов)</span><input class="input" type="password" id="pw-new" autocomplete="new-password" maxlength="64"></label>
+      <label class="field"><span class="field-label">Повторите новый пароль</span><input class="input" type="password" id="pw-repeat" autocomplete="new-password" maxlength="64"></label>
+      <p class="form-error" id="pw-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" id="pw-cancel" type="button">Отмена</button>
+        <button class="btn btn-primary" type="submit">Сменить пароль</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(() => {
+  'use strict';
+
+  /* ======================================================================
+     Админ-панель «Анима»: управляет основным приложением через общий
+     localStorage (данные игры и правила) и защищена паролем администратора.
+     ====================================================================== */
+
+  const STATE_KEY = 'anima-cards-v5';
+  const SETTINGS_KEY = 'anima-admin-settings-v1';
+  const SETTINGS_MIGRATION_KEY = 'anima-admin-settings-defaults-v2';
+  const COUNTRY_MIGRATION_KEY = 'anima-cards-countries-v1';
+  const VILLAGE_MIGRATION_KEY = 'anima-cards-villages-v1';
+  const CLAN_MIGRATION_KEY = 'anima-cards-clans-v1';
+  const AUTH_KEY = 'anima-admin-auth-v1';
+  const LOG_KEY = 'anima-admin-log-v1';
+  const LOCKOUT_KEY = 'anima-admin-lockout-v1';
+  const SESSION_KEY = 'anima-admin-session';
+  const PROFILE_KEY = 'anima-cards-profile-v1';
+  const PROFILE_SESSION_KEY = 'anima-cards-session-v1';
+  const NETWORK_KEY = 'anima-admin-network-v1';
+  const NETWORK_ONLINE_MS = 8000;
+
+  const MAX_ATTEMPTS = 5;
+  const LOCKOUT_MS = 30000;
+  const MIN_PASSWORD = 6;
+  const MIN_PROFILE_PASS = 4;
+
+  const RANKS = {
+    E: { name: 'E-ранг', order: 5 },
+    D: { name: 'D-ранг', order: 4 },
+    C: { name: 'C-ранг', order: 3 },
+    B: { name: 'B-ранг', order: 2 },
+    A: { name: 'A-ранг', order: 1 },
+    S: { name: 'S-ранг', order: 0 }
+  };
+  const RANK_KEYS = ['E', 'D', 'C', 'B', 'A', 'S'];
+  const GUARANTEE_KEYS = ['C', 'B', 'A', 'S'];
+
+  const COUNTRY_SUGGESTIONS = [
+    'Страна Огня', 'Страна Ветра', 'Страна Молнии',
+    'Страна Земли', 'Страна Воды', 'Страна Звука',
+    'Страна Дождя', 'Страна Водопада', 'Страна Горячих Вод',
+    'Страна Травы', 'Страна Водоворота', 'Страна Железа'
+  ];
+  const VILLAGE_SUGGESTIONS = [
+    'Деревня Скрытого Листа', 'Деревня Скрытого Песка', 'Деревня Скрытого Облака',
+    'Деревня Скрытого Камня', 'Деревня Скрытого Тумана', 'Деревня Скрытого Звука',
+    'Деревня Скрытого Дождя', 'Деревня Скрытого Водопада', 'Деревня Скрытого Горячего Источника',
+    'Деревня Скрытого Травы', 'Деревня Скрытого Водоворота'
+  ];
+
+  // Страны персонажей стартового набора «Наруто» (остальные — Страна Огня).
+  const DEFAULT_COUNTRIES = {
+    'naruto-10': 'Страна Звука',
+    'naruto-12': 'Страна Ветра',
+    'naruto-13': 'Страна Молнии',
+    'naruto-20': 'Страна Дождя',
+    'naruto-21': 'Страна Земли',
+    'naruto-22': 'Страна Ветра',
+    'naruto-23': 'Страна Воды',
+    'naruto-24': 'Страна Горячих Вод',
+    'naruto-25': 'Страна Водопада',
+    'naruto-27': 'Страна Ветра'
+  };
+
+  // Деревни персонажей стартового набора «Наруто» (остальные — Деревня Скрытого Листа).
+  const DEFAULT_VILLAGES = {
+    'naruto-10': 'Деревня Скрытого Звука',
+    'naruto-12': 'Деревня Скрытого Песка',
+    'naruto-13': 'Деревня Скрытого Облака',
+    'naruto-20': 'Деревня Скрытого Дождя',
+    'naruto-21': 'Деревня Скрытого Камня',
+    'naruto-22': 'Деревня Скрытого Песка',
+    'naruto-23': 'Деревня Скрытого Тумана',
+    'naruto-24': 'Деревня Скрытого Горячего Источника',
+    'naruto-25': 'Деревня Скрытого Водопада',
+    'naruto-27': 'Деревня Скрытого Песка'
+  };
+
+  const CLAN_SUGGESTIONS = [
+    'Клан Узумаки', 'Клан Учиха', 'Клан Хатаке', 'Клан Сарутоби',
+    'Клан Сенджу', 'Клан Хьюга', 'Клан Нара', 'Клан Яманака',
+    'Клан Акимичи', 'Клан Инузука', 'Клан Абураме', 'Клан Хозуки',
+    'Клан Симура', 'Клан Юки', 'Клан Кагуя', 'Клан Ооцуцуки'
+  ];
+
+  // Кланы персонажей стартового набора «Наруто» (остальные — без клана).
+  const DEFAULT_CLANS = {
+    'naruto-01': 'Клан Узумаки',
+    'naruto-02': 'Клан Учиха',
+    'naruto-03': 'Клан Хатаке',
+    'naruto-04': 'Клан Учиха',
+    'naruto-06': 'Клан Сарутоби',
+    'naruto-07': 'Клан Сенджу',
+    'naruto-08': 'Клан Учиха',
+    'naruto-11': 'Клан Учиха',
+    'naruto-14': 'Клан Хьюга',
+    'naruto-17': 'Клан Нара',
+    'naruto-19': 'Клан Хьюга',
+    'naruto-29': 'Клан Яманака',
+    'naruto-30': 'Клан Акимичи',
+    'naruto-31': 'Клан Инузука',
+    'naruto-32': 'Клан Абураме',
+    'naruto-35': 'Клан Сарутоби',
+    'naruto-37': 'Клан Хьюга',
+    'naruto-40': 'Клан Инузука'
+  };
+
+  const DEFAULT_SETTINGS = {
+    startCoins: 300,
+    packPrice: 100,
+    packSize: 5,
+    dailyBonus: 100,
+    dupCoins: { E: 4, D: 8, C: 15, B: 30, A: 60, S: 120 },
+    normalWeights: { E: 32, D: 24, C: 19, B: 13, A: 8, S: 4 },
+    guaranteeWeights: { C: 52, B: 27, A: 14, S: 7 }
+  };
+
+  // Прежние значения по умолчанию (до перераспределения рангов): если в
+  // localStorage сохранены именно они, один раз заменяем их новыми.
+  const OLD_DEFAULT_SETTINGS = {
+    startCoins: 300,
+    packPrice: 100,
+    packSize: 5,
+    dailyBonus: 100,
+    dupCoins: { E: 5, D: 10, C: 20, B: 40, A: 80, S: 150 },
+    normalWeights: { E: 38, D: 30, C: 17, B: 9, A: 4, S: 2 },
+    guaranteeWeights: { C: 62, B: 24, A: 10, S: 4 }
+  };
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  let state = null;
+  let settings = null;
+  let currentTab = 'overview';
+  let cardsFilter = { query: '', rank: 'all', sort: 'default' };
+  let ownedFilter = '';
+  let editingCardId = null;
+  let pendingPhoto = '';
+  let pendingConfirm = null;
+  let toastTimer = null;
+  let lockTimer = null;
+  let lockMode = 'login';
+  let netCfg = { url: '', key: '' };
+  let netDevices = [];
+  let netLocalInfo = null;
+  let netStatus = 'idle';
+  let netError = '';
+  let netTimer = null;
+  let netBusy = false;
+  let netScanning = false;
+  let netScanToken = 0;
+
+  /* ------------------------------ Утилиты ------------------------------ */
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  function plural(n, forms) {
+    const n10 = n % 10;
+    const n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return forms[0];
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+    return forms[2];
+  }
+
+  function fmt(n) {
+    return Number(n || 0).toLocaleString('ru-RU');
+  }
+
+  function readJSON(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function writeJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function sanitizeSettings(raw) {
+    const base = DEFAULT_SETTINGS;
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const int = (v, def) => {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return def;
+      return Math.max(0, Math.min(1000000, Math.round(n)));
+    };
+    const weightMap = (obj, keys, def) => {
+      const out = {};
+      keys.forEach(k => {
+        const n = Number(obj && obj[k]);
+        out[k] = Number.isFinite(n) && n >= 0 ? Math.min(100, Math.round(n)) : def[k];
+      });
+      return out;
+    };
+    return {
+      startCoins: int(src.startCoins, base.startCoins),
+      packPrice: int(src.packPrice, base.packPrice),
+      packSize: Math.max(1, Math.min(10, int(src.packSize, base.packSize))),
+      dailyBonus: int(src.dailyBonus, base.dailyBonus),
+      dupCoins: {
+        E: int(src.dupCoins && src.dupCoins.E, base.dupCoins.E),
+        D: int(src.dupCoins && src.dupCoins.D, base.dupCoins.D),
+        C: int(src.dupCoins && src.dupCoins.C, base.dupCoins.C),
+        B: int(src.dupCoins && src.dupCoins.B, base.dupCoins.B),
+        A: int(src.dupCoins && src.dupCoins.A, base.dupCoins.A),
+        S: int(src.dupCoins && src.dupCoins.S, base.dupCoins.S)
+      },
+      normalWeights: weightMap(src.normalWeights, RANK_KEYS, base.normalWeights),
+      guaranteeWeights: weightMap(src.guaranteeWeights, GUARANTEE_KEYS, base.guaranteeWeights)
+    };
+  }
+
+  function loadSettings() {
+    return sanitizeSettings(readJSON(SETTINGS_KEY));
+  }
+
+  function migrateDefaultSettings() {
+    try {
+      if (localStorage.getItem(SETTINGS_MIGRATION_KEY)) return;
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (!raw) {
+        localStorage.setItem(SETTINGS_MIGRATION_KEY, '1');
+        return;
+      }
+      const saved = readJSON(SETTINGS_KEY);
+      if (saved && JSON.stringify(sanitizeSettings(saved)) === JSON.stringify(sanitizeSettings(OLD_DEFAULT_SETTINGS))) {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(sanitizeSettings(DEFAULT_SETTINGS)));
+      }
+      localStorage.setItem(SETTINGS_MIGRATION_KEY, '1');
+    } catch (err) { /* не критично */ }
+  }
+
+  function readState() {
+    const data = readJSON(STATE_KEY);
+    if (!data || typeof data !== 'object' || !Array.isArray(data.cards)) return null;
+    return data;
+  }
+
+  function writeState(next) {
+    if (!writeJSON(STATE_KEY, next)) {
+      toast('Не удалось сохранить: в хранилище браузера не хватает места');
+      return false;
+    }
+    state = next;
+    return true;
+  }
+
+  function migrateStateCountries() {
+    try {
+      if (localStorage.getItem(COUNTRY_MIGRATION_KEY)) return;
+      const st = readState();
+      if (!st) return;
+      let changed = false;
+      st.cards.forEach(card => {
+        const isRoster = /^naruto-(0[1-9]|[1-3][0-9]|40)$/.test(card.id);
+        if (isRoster && String(card.anime) === 'Наруто' && (!card.country || card.country === 'Не указана')) {
+          card.country = DEFAULT_COUNTRIES[card.id] || 'Страна Огня';
+          changed = true;
+        }
+        if ('element' in card) {
+          delete card.element;
+          changed = true;
+        }
+      });
+      if (changed && !writeJSON(STATE_KEY, st)) return;
+      localStorage.setItem(COUNTRY_MIGRATION_KEY, '1');
+    } catch (err) { /* не критично */ }
+  }
+
+  function migrateStateVillages() {
+    try {
+      if (localStorage.getItem(VILLAGE_MIGRATION_KEY)) return;
+      const st = readState();
+      if (!st) return;
+      let changed = false;
+      st.cards.forEach(card => {
+        const isRoster = /^naruto-(0[1-9]|[1-3][0-9]|40)$/.test(card.id);
+        if (isRoster && String(card.anime) === 'Наруто' && (!card.village || card.village === 'Не указана')) {
+          card.village = DEFAULT_VILLAGES[card.id] || 'Деревня Скрытого Листа';
+          changed = true;
+        }
+      });
+      if (changed && !writeJSON(STATE_KEY, st)) return;
+      localStorage.setItem(VILLAGE_MIGRATION_KEY, '1');
+    } catch (err) { /* не критично */ }
+  }
+
+  function migrateStateClans() {
+    try {
+      if (localStorage.getItem(CLAN_MIGRATION_KEY)) return;
+      const st = readState();
+      if (!st) return;
+      let changed = false;
+      st.cards.forEach(card => {
+        const isRoster = /^naruto-(0[1-9]|[1-3][0-9]|40)$/.test(card.id);
+        if (isRoster && String(card.anime) === 'Наруто') {
+          const nextClan = DEFAULT_CLANS[card.id] || 'Нет клана';
+          if (card.clan !== nextClan) {
+            card.clan = nextClan;
+            changed = true;
+          }
+        }
+      });
+      if (changed && !writeJSON(STATE_KEY, st)) return;
+      localStorage.setItem(CLAN_MIGRATION_KEY, '1');
+    } catch (err) { /* не критично */ }
+  }
+
+  function toast(message) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  function readLog() {
+    const list = readJSON(LOG_KEY);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function logAction(text) {
+    const list = readLog();
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const time = `${pad(d.getDate())}.${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    list.unshift({ time, text });
+    writeJSON(LOG_KEY, list.slice(0, 50));
+  }
+
+  /* ------------------------------ Допуск администратора ------------------------------ */
+
+  async function hashText(text, forceFallback) {
+    if (!forceFallback && window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+      try {
+        const data = new TextEncoder().encode(text);
+        const buf = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (err) {
+        /* Ниже — резервный вариант для окружений без рабочего WebCrypto. */
+      }
+    }
+    let a = 0x811c9dc5;
+    let b = 0x01000193;
+    for (let i = 0; i < text.length; i++) {
+      a = Math.imul(a ^ text.charCodeAt(i), 16777619) >>> 0;
+      b = Math.imul(b + text.charCodeAt(i), 2654435761) >>> 0;
+    }
+    return 'fallback' + a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0');
+  }
+
+  function makeSalt() {
+    const bytes = new Uint8Array(16);
+    try {
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+      else throw new Error('no getRandomValues');
+    } catch (err) {
+      for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    return Array.from(bytes).map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+
+  function hashPassword(password, salt, forceFallback) {
+    return hashText(`anima-admin:${salt}:${password}`, forceFallback);
+  }
+
+  function getAuth() {
+    const auth = readJSON(AUTH_KEY);
+    return auth && typeof auth === 'object' && auth.salt && auth.hash ? auth : null;
+  }
+
+  async function createAuth(password) {
+    const salt = makeSalt();
+    const hash = await hashPassword(password, salt);
+    const algo = String(hash).indexOf('fallback') === 0 ? 'fnv' : 'sha256';
+    return writeJSON(AUTH_KEY, { salt, hash, algo, createdAt: Date.now() });
+  }
+
+  async function checkPassword(password) {
+    const auth = getAuth();
+    if (!auth) return false;
+    const hash = await hashPassword(password, auth.salt, auth.algo === 'fnv');
+    return hash === auth.hash;
+  }
+
+  function getLockout() {
+    const l = readJSON(LOCKOUT_KEY);
+    return l && typeof l === 'object'
+      ? { attempts: Number(l.attempts) || 0, until: Number(l.until) || 0 }
+      : { attempts: 0, until: 0 };
+  }
+
+  function setLockout(l) {
+    writeJSON(LOCKOUT_KEY, l);
+  }
+
+  // Вход запоминается в localStorage: пароль администратора вводится один раз,
+  // а не при каждом открытии панели. Сбрасывается только кнопкой «Выйти» или полным сбросом.
+  function sessionGet() {
+    try { return localStorage.getItem(SESSION_KEY) === '1'; } catch (err) { return false; }
+  }
+
+  function sessionSet() {
+    try { localStorage.setItem(SESSION_KEY, '1'); } catch (err) { /* хранилище сессии недоступно */ }
+  }
+
+  function sessionClear() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (err) { /* хранилище сессии недоступно */ }
+  }
+
+  /* ------------------------------ Профиль игрока: общие функции ------------------------------ */
+
+  function getProfile() {
+    const p = readJSON(PROFILE_KEY);
+    if (!p || typeof p !== 'object' || !p.name || !p.salt || !p.hash) return null;
+    return {
+      name: String(p.name).slice(0, 24),
+      salt: String(p.salt),
+      hash: String(p.hash),
+      algo: p.algo === 'fnv' ? 'fnv' : 'sha256',
+      createdAt: Number(p.createdAt) || 0,
+      blocked: p.blocked === true,
+      blockedAt: Number(p.blockedAt) || 0
+    };
+  }
+
+  function profileSessionGet() {
+    try { return localStorage.getItem(PROFILE_SESSION_KEY) === '1'; } catch (err) { return false; }
+  }
+
+  function profileSessionClear() {
+    try { localStorage.removeItem(PROFILE_SESSION_KEY); } catch (err) { /* хранилище недоступно */ }
+  }
+
+  function hashProfilePassword(password, salt, forceFallback) {
+    return hashText(`anima-cards:${salt}:${password}`, forceFallback);
+  }
+
+  /* ------------------------------ Экран входа и сессия ------------------------------ */
+
+  function lockError(text) {
+    const el = $('#lock-error');
+    el.hidden = !text;
+    el.textContent = text || '';
+  }
+
+  function remainingLockout() {
+    return Math.max(0, getLockout().until - Date.now());
+  }
+
+  function updateLockoutUi() {
+    const left = remainingLockout();
+    const btn = $('#lock-submit');
+    if (!btn) return;
+    if (left > 0) {
+      btn.disabled = true;
+      lockError(`Слишком много попыток. Попробуйте снова через ${Math.ceil(left / 1000)} с.`);
+      if (!lockTimer) {
+        lockTimer = window.setInterval(() => {
+          if (remainingLockout() <= 0) {
+            window.clearInterval(lockTimer);
+            lockTimer = null;
+            const b = $('#lock-submit');
+            if (b) b.disabled = false;
+            if (lockMode === 'login') lockError('');
+          } else {
+            updateLockoutUi();
+          }
+        }, 500);
+      }
+    } else {
+      btn.disabled = false;
+    }
+  }
+
+  function showLock(mode) {
+    lockMode = mode || (getAuth() ? 'login' : 'setup');
+    sessionClear();
+    const isSetup = lockMode === 'setup';
+    $('#admin-app').hidden = true;
+    $('#lock-screen').hidden = false;
+    $('#lock-title').textContent = isSetup ? 'Первый вход в админ-панель' : 'Панель администратора';
+    $('#lock-sub').textContent = isSetup
+      ? 'Придумайте пароль администратора — минимум 6 символов. Он понадобится для входа в панель.'
+      : 'Введите пароль администратора, чтобы управлять приложением.';
+    $('#lock-pass-label').textContent = isSetup ? 'Придумайте пароль (от 6 символов)' : 'Пароль администратора';
+    $('#lock-confirm-field').hidden = true;
+    $('#lock-confirm').value = '';
+    $('#lock-pass').value = '';
+    $('#lock-show-pass').checked = false;
+    $('#lock-pass').type = 'password';
+    $('#lock-confirm').type = 'password';
+    $('#lock-submit').textContent = isSetup ? 'Создать пароль и войти' : 'Войти';
+    $('#lock-pass').setAttribute('autocomplete', isSetup ? 'new-password' : 'current-password');
+    lockError('');
+    updateLockoutUi();
+    window.setTimeout(() => {
+      try { $('#lock-pass').focus(); } catch (err) { /* ignore */ }
+    }, 30);
+  }
+
+  async function onSubmitLock(e) {
+    e.preventDefault();
+    try {
+      await handleLockSubmit();
+    } catch (err) {
+      lockError('Не удалось выполнить действие: ' + ((err && err.message) || 'ошибка браузера') + '. Попробуйте ещё раз.');
+    }
+  }
+
+  async function handleLockSubmit() {
+    if (remainingLockout() > 0) {
+      updateLockoutUi();
+      return;
+    }
+    const pass = $('#lock-pass').value;
+
+    if (lockMode === 'setup') {
+      if (!pass) {
+        lockError('Придумайте пароль администратора — минимум 6 символов.');
+        return;
+      }
+      if (pass.length < MIN_PASSWORD) {
+        lockError(`Пароль должен быть не короче ${MIN_PASSWORD} символов.`);
+        return;
+      }
+      const saved = await createAuth(pass);
+      if (!saved) {
+        lockError('Не удалось сохранить пароль: нет места в хранилище браузера.');
+        return;
+      }
+      setLockout({ attempts: 0, until: 0 });
+      logAction('Создан пароль администратора');
+      enterAdmin();
+      return;
+    }
+
+    if (!pass) {
+      lockError('Введите пароль.');
+      return;
+    }
+
+    const ok = await checkPassword(pass);
+    if (ok) {
+      setLockout({ attempts: 0, until: 0 });
+      enterAdmin();
+      return;
+    }
+
+    const l = getLockout();
+    l.attempts = (l.attempts || 0) + 1;
+    $('#lock-pass').value = '';
+    if (l.attempts >= MAX_ATTEMPTS) {
+      l.attempts = 0;
+      l.until = Date.now() + LOCKOUT_MS;
+      setLockout(l);
+      updateLockoutUi();
+      return;
+    }
+    setLockout(l);
+    lockError(`Неверный пароль. Осталось попыток: ${MAX_ATTEMPTS - l.attempts}.`);
+    $('#lock-pass').focus();
+  }
+
+  function loadAll() {
+    settings = loadSettings();
+    state = readState();
+  }
+
+  function enterAdmin() {
+    sessionSet();
+    $('#lock-screen').hidden = true;
+    $('#admin-app').hidden = false;
+    $('#lock-pass').value = '';
+    $('#lock-confirm').value = '';
+    loadAll();
+    loadNetworkCfg();
+    setTab(currentTab || 'overview');
+  }
+
+  function logout() {
+    stopNetworkPolling();
+    sessionClear();
+    loadAll();
+    showLock('login');
+    toast('Вы вышли из админ-панели');
+  }
+
+  function pwError(text) {
+    const el = $('#pw-error');
+    el.hidden = !text;
+    el.textContent = text || '';
+  }
+
+  function openPasswordDialog() {
+    $('#pw-current').value = '';
+    $('#pw-new').value = '';
+    $('#pw-repeat').value = '';
+    pwError('');
+    const dlg = $('#password-dialog');
+    if (!dlg.open) dlg.showModal();
+    $('#pw-current').focus();
+  }
+
+  async function submitPasswordChange(e) {
+    e.preventDefault();
+    const cur = $('#pw-current').value;
+    const next = $('#pw-new').value;
+    const repeat = $('#pw-repeat').value;
+    if (!cur) { pwError('Введите текущий пароль.'); return; }
+    const ok = await checkPassword(cur);
+    if (!ok) { pwError('Текущий пароль указан неверно.'); return; }
+    if (next.length < MIN_PASSWORD) { pwError(`Новый пароль должен быть не короче ${MIN_PASSWORD} символов.`); return; }
+    if (next !== repeat) { pwError('Новые пароли не совпадают.'); return; }
+    const saved = await createAuth(next);
+    if (!saved) { pwError('Не удалось сохранить пароль.'); return; }
+    $('#password-dialog').close();
+    logAction('Пароль администратора изменён');
+    toast('Пароль администратора изменён');
+  }
+
+  /* ------------------------------ Сеть: связь с игровыми приложениями ------------------------------ */
+
+  function readNativeHubInfo() {
+    try {
+      if (window.AnimeNetworkNative && typeof window.AnimeNetworkNative.info === 'function') {
+        const info = JSON.parse(window.AnimeNetworkNative.info());
+        if (info && info.port) return info;
+      }
+    } catch (err) { /* вне Android-приложения */ }
+    return null;
+  }
+
+  function normalizeNetUrl(raw) {
+    let url = String(raw || '').trim();
+    if (!url) return '';
+    if (!/^https?:\/\//i.test(url)) url = 'http://' + url;
+    url = url.replace(/\/+$/, '');
+    try { new URL(url); } catch (err) { return ''; }
+    return url;
+  }
+
+  function loadNetworkCfg() {
+    const saved = readJSON(NETWORK_KEY);
+    netCfg = {
+      url: saved && typeof saved.url === 'string' ? normalizeNetUrl(saved.url) : '',
+      key: saved && typeof saved.key === 'string' ? saved.key : ''
+    };
+    netLocalInfo = readNativeHubInfo();
+    if (netLocalInfo && (!netCfg.url || netCfg.url === normalizeNetUrl(netLocalInfo.localUrl))) {
+      netCfg.url = normalizeNetUrl(netLocalInfo.localUrl);
+      netCfg.key = String(netLocalInfo.key || netCfg.key || '');
+    }
+    return netCfg;
+  }
+
+  function saveNetworkCfg() {
+    writeJSON(NETWORK_KEY, netCfg);
+  }
+
+  const nativeNetPending = {};
+  let nativeNetSeq = 0;
+  window.__animeNativeNetResult = function(id, status, body, error) {
+    const p = nativeNetPending[id];
+    if (!p) return;
+    delete nativeNetPending[id];
+    if (p.timer) clearTimeout(p.timer);
+    if (error) p.reject(new Error(error));
+    else p.resolve({ ok: status >= 200 && status < 300, status, text: body || '' });
+  };
+
+  function nativeNetRequest(method, url, body) {
+    return new Promise((resolve, reject) => {
+      const id = 'n' + (++nativeNetSeq);
+      const timer = setTimeout(() => {
+        if (nativeNetPending[id]) {
+          delete nativeNetPending[id];
+          reject(new Error('сервер не отвечает'));
+        }
+      }, 6000);
+      nativeNetPending[id] = { resolve, reject, timer };
+      try {
+        window.AnimeNetworkNative.request(id, method, url, body || '');
+      } catch (err) {
+        clearTimeout(timer);
+        delete nativeNetPending[id];
+        reject(err);
+      }
+    });
+  }
+
+  function netRequest(method, url, body) {
+    if (window.AnimeNetworkNative && typeof window.AnimeNetworkNative.request === 'function') {
+      return nativeNetRequest(method, url, body);
+    }
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+    return fetch(url, {
+      method,
+      headers: body ? { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' } : undefined,
+      body: body || undefined,
+      signal: controller ? controller.signal : undefined
+    }).then(res => res.text().then(text => {
+      if (timer) clearTimeout(timer);
+      return { ok: res.ok, status: res.status, text };
+    })).catch(err => {
+      if (timer) clearTimeout(timer);
+      if (err && err.name === 'AbortError') throw new Error('сервер не отвечает');
+      if (err instanceof TypeError) throw new Error('нет соединения');
+      throw err;
+    });
+  }
+
+  function adminProbeUrl(baseUrl, timeoutMs) {
+    const base = String(baseUrl || '').replace(/\/+$/, '');
+    if (!base) return Promise.resolve('');
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs || 900) : null;
+    return fetch(base + '/api/ping', { method: 'GET', signal: controller ? controller.signal : undefined })
+      .then(res => res.text().then(text => {
+        if (timer) clearTimeout(timer);
+        try {
+          const data = JSON.parse(text);
+          if (res.ok && data && data.ok === true && data.service === 'anima-network') return base;
+        } catch (err) { /* ignore */ }
+        return '';
+      }))
+      .catch(() => { if (timer) clearTimeout(timer); return ''; });
+  }
+
+  function adminLanCandidates() {
+    const subnets = [];
+    const host = location.hostname;
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+      const prefix = host.split('.').slice(0, 3).join('.');
+      if (prefix !== '127.0.0') subnets.push(prefix);
+    }
+    ['192.168.1', '192.168.0', '192.168.31', '192.168.43', '10.0.0', '10.0.1', '192.168.2', '172.16.0'].forEach(prefix => {
+      if (subnets.indexOf(prefix) === -1) subnets.push(prefix);
+    });
+    const out = [];
+    subnets.forEach(prefix => {
+      for (let i = 1; i <= 254; i++) out.push('http://' + prefix + '.' + i + ':8787');
+    });
+    return out;
+  }
+
+  async function adminScanForHub() {
+    if (netScanning || netLocalInfo || (netCfg && netCfg.url)) return;
+    netScanning = true;
+    const token = ++netScanToken;
+    netStatus = 'connecting';
+    netError = '';
+    renderNetwork();
+    renderOnlineProfiles();
+    renderPlayersProgress();
+    const statusEl = $('#net-status');
+    if (statusEl) {
+      statusEl.classList.remove('net-ok', 'net-error');
+      statusEl.textContent = 'Поиск сервера связи в локальной сети…';
+    }
+    const local = [];
+    if (/^https?:$/.test(location.protocol)) local.push(location.origin);
+    for (let p = 8787; p <= 8790; p++) local.push('http://127.0.0.1:' + p);
+    let found = '';
+    for (let i = 0; i < local.length && token === netScanToken; i++) {
+      const hit = await adminProbeUrl(local[i], 700);
+      if (hit) { found = hit; break; }
+    }
+    if (!found && location.protocol !== 'https:' && token === netScanToken) {
+      const candidates = adminLanCandidates();
+      let next = 0;
+      let done = 0;
+      const total = candidates.length;
+      async function worker() {
+        while (!found && token === netScanToken) {
+          const idx = next++;
+          if (idx >= total) return;
+          const hit = await adminProbeUrl(candidates[idx], 700);
+          done++;
+          if (hit) { found = hit; return; }
+          if (statusEl && done % 16 === 0) statusEl.textContent = `Поиск сервера связи в сети… проверено ${done} из ${total} адресов`;
+        }
+      }
+      const workers = [];
+      for (let i = 0; i < 48; i++) workers.push(worker());
+      await Promise.all(workers);
+    }
+    netScanning = false;
+    if (token !== netScanToken) return;
+    if (found) {
+      netCfg = { url: normalizeNetUrl(found), key: (netCfg && netCfg.key) || '' };
+      const urlInput = $('#net-url');
+      if (urlInput) urlInput.value = netCfg.url;
+      if (netCfg.key) {
+        saveNetworkCfg();
+        await networkRefresh(false);
+      } else {
+        netStatus = 'idle';
+        netError = '';
+        saveNetworkCfg();
+        renderNetwork();
+        renderOnlineProfiles();
+        renderPlayersProgress();
+        const details = $('#net-connect-box');
+        if (details) details.open = true;
+        const node = $('#net-status');
+        if (node) {
+          node.classList.remove('net-ok', 'net-error');
+          node.textContent = 'Найден сервер связи ' + netCfg.url + '. Введите код администратора с устройства-хаба.';
+        }
+        const keyInput = $('#net-key');
+        if (keyInput) setTimeout(() => { try { keyInput.focus(); } catch (err) { /* ignore */ } }, 30);
+      }
+    } else {
+      netStatus = 'error';
+      netError = 'сервер связи не найден в локальной сети';
+      renderNetwork();
+      renderOnlineProfiles();
+      renderPlayersProgress();
+    }
+  }
+
+  function stopNetworkPolling() {
+    if (netTimer) { clearInterval(netTimer); netTimer = null; }
+  }
+
+  function ensureNetworkPolling() {
+    if (netTimer) return;
+    netTimer = setInterval(() => {
+      if ((currentTab === 'online' || currentTab === 'players') && sessionGet() && !document.hidden) networkRefresh(true);
+    }, 2500);
+  }
+
+  function fmtNetSeen(ms) {
+    if (!ms) return '—';
+    try { return new Date(ms).toLocaleTimeString('ru-RU'); } catch (err) { return '—'; }
+  }
+
+  function renderNetwork() {
+    if (!netCfg) loadNetworkCfg();
+    const connectBox = $('#net-connect-box');
+    if (connectBox) {
+      const onNetTab = currentTab === 'online' || currentTab === 'players';
+      connectBox.hidden = !!netLocalInfo || !onNetTab;
+      if (!connectBox.hidden && (netStatus === 'connecting' || netStatus === 'error' || (netCfg && netCfg.url && !netCfg.key))) connectBox.open = true;
+      const summaryEl = connectBox.querySelector('summary');
+      if (summaryEl) {
+        summaryEl.textContent = netStatus === 'connected' && netCfg && netCfg.url
+          ? `Сервер связи · подключено (${netCfg.url})`
+          : (netCfg && netCfg.url ? `Сервер связи · ${netCfg.url}` : 'Сервер связи');
+      }
+    }
+    const localBox = $('#net-local-box');
+    if (localBox) {
+      localBox.hidden = !netLocalInfo;
+      if (netLocalInfo) {
+        $('#net-local-url').textContent = netLocalInfo.url || ('http://127.0.0.1:' + netLocalInfo.port);
+        $('#net-local-key').textContent = netLocalInfo.key || '—';
+        $('#net-local-note').textContent = netLocalInfo.addresses && netLocalInfo.addresses.length
+          ? 'Адрес этого устройства в сети: ' + netLocalInfo.addresses.join(', ') + ':' + netLocalInfo.port
+          : 'Устройство пока не в локальной сети — подключитесь к Wi-Fi.';
+      }
+    }
+    const urlInput = $('#net-url');
+    const keyInput = $('#net-key');
+    if (urlInput && document.activeElement !== urlInput) urlInput.value = netCfg.url || '';
+    if (keyInput && document.activeElement !== keyInput) keyInput.value = netCfg.key || '';
+    const statusEl = $('#net-status');
+    if (statusEl) {
+      statusEl.classList.remove('net-ok', 'net-error');
+      if (netStatus === 'connected') {
+        statusEl.textContent = `Подключено · устройств: ${netDevices.length}`;
+        statusEl.classList.add('net-ok');
+      } else if (netStatus === 'connecting') {
+        statusEl.textContent = netScanning ? 'Поиск сервера связи в локальной сети…' : 'Подключение…';
+      } else if (netStatus === 'error') {
+        statusEl.textContent = 'Нет связи: ' + (netError || 'ошибка соединения');
+        statusEl.classList.add('net-error');
+      } else if (netCfg && netCfg.url && !netCfg.key) {
+        statusEl.textContent = `Найден сервер связи ${netCfg.url}. Введите код администратора с устройства-хаба.`;
+      } else {
+        statusEl.textContent = 'Не подключено. Укажите адрес сервера и код администратора с устройства-хаба или нажмите «Найти сервер заново».';
+      }
+    }
+    const empty = $('#net-empty');
+    const list = $('#net-devices');
+    if (!list) return;
+    if (!netDevices.length) {
+      if (empty) {
+        empty.hidden = false;
+        empty.textContent = netStatus === 'error' ? 'Сервер связи недоступен.' : 'Пока никто не подключён.';
+      }
+      list.innerHTML = '';
+      return;
+    }
+    if (empty) empty.hidden = true;
+    const now = Date.now();
+    const sorted = netDevices.slice().sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+    list.innerHTML = sorted.map(d => {
+      const online = now - (d.lastSeen || 0) < NETWORK_ONLINE_MS;
+      const name = d.name || 'Без имени';
+      const blockLabel = d.blocked ? 'Разблокировать' : 'Заблокировать';
+      return `<article class="net-device" data-net-id="${esc(d.id)}">
+        <div class="net-device-head">
+          <strong>${esc(name)}</strong>
+          <span class="net-pill ${online ? 'net-pill-online' : 'net-pill-offline'}">${online ? 'в сети' : 'не в сети'}</span>
+          ${d.blocked ? '<span class="net-pill net-pill-blocked">заблокирован</span>' : ''}
+        </div>
+        <dl class="kv-list">
+          <div><dt>Монеты</dt><dd>${fmt(d.coins)}</dd></div>
+          <div><dt>Коллекция</dt><dd>${Number(d.owned) || 0} из ${Number(d.total) || 0}</dd></div>
+          <div><dt>Наборов открыто</dt><dd>${fmt(d.packs)}</dd></div>
+          <div><dt>IP-адрес</dt><dd>${esc(d.ip || '—')}</dd></div>
+          <div><dt>Последняя связь</dt><dd>${fmtNetSeen(d.lastSeen)}</dd></div>
+        </dl>
+        <div class="btn-row">
+          <button class="btn btn-sm ${d.blocked ? 'btn-ghost' : 'btn-danger'}" type="button" data-net-action="toggle-block" data-id="${esc(d.id)}">${blockLabel}</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-net-action="logout" data-id="${esc(d.id)}">Сбросить вход</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-net-action="resetProgress" data-id="${esc(d.id)}">Сбросить прогресс</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-net-action="applySettings" data-id="${esc(d.id)}">Передать правила</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  async function networkRefresh(silent) {
+    if (netScanning) return;
+    if (!netCfg || !netCfg.url) {
+      netStatus = 'idle';
+      renderNetwork();
+      renderOnlineProfiles();
+      renderPlayersProgress();
+      return;
+    }
+    if (netBusy) return;
+    netBusy = true;
+    try {
+      const res = await netRequest('GET', `${netCfg.url}/api/admin/state?key=${encodeURIComponent(netCfg.key || '')}`, '');
+      let data = null;
+      try { data = JSON.parse(res.text || 'null'); } catch (err) { data = null; }
+      if (!res.ok || !data || data.ok !== true) {
+        throw new Error((data && data.error) || `ошибка сервера (${res.status})`);
+      }
+      netDevices = Array.isArray(data.devices) ? data.devices : [];
+      netStatus = 'connected';
+      netError = '';
+    } catch (err) {
+      netStatus = 'error';
+      netError = (err && err.message) || 'нет соединения';
+      netDevices = [];
+    } finally {
+      netBusy = false;
+      renderNetwork();
+      renderOnlineProfiles();
+      renderPlayersProgress();
+    }
+  }
+
+  async function sendNetworkCommand(deviceId, type, payload) {
+    const body = new URLSearchParams();
+    body.set('key', netCfg.key || '');
+    body.set('deviceId', deviceId);
+    body.set('type', type);
+    if (payload) body.set('payload', payload);
+    const res = await netRequest('POST', `${netCfg.url}/api/admin/command`, body.toString());
+    let data = null;
+    try { data = JSON.parse(res.text || 'null'); } catch (err) { data = null; }
+    if (!res.ok || !data || data.ok !== true) {
+      throw new Error((data && data.error) || `ошибка сервера (${res.status})`);
+    }
+    return data;
+  }
+
+  async function handleNetworkAction(btn) {
+    const dev = netDevices.find(d => d.id === btn.dataset.id);
+    if (!dev) return;
+    const action = btn.dataset.netAction;
+    let type = action;
+    let payload = '';
+    let confirmOpts = null;
+    if (action === 'toggle-block') {
+      type = dev.blocked ? 'unblock' : 'block';
+      if (type === 'block') {
+        confirmOpts = {
+          title: 'Заблокировать аккаунт игрока?',
+          text: `Игрок «${dev.name || 'Без имени'}» будет выведен из приложения на своём устройстве и не сможет войти.`,
+          okLabel: 'Заблокировать'
+        };
+      }
+    } else if (action === 'logout') {
+      confirmOpts = {
+        title: 'Сбросить вход игрока?',
+        text: `На устройстве «${dev.name || 'Без имени'}» потребуется снова ввести пароль.`,
+        okLabel: 'Сбросить вход'
+      };
+    } else if (action === 'resetProgress') {
+      confirmOpts = {
+        title: 'Сбросить прогресс на устройстве?',
+        text: `Монеты, коллекция и счётчик наборов на устройстве «${dev.name || 'Без имени'}» будут обнулены.`,
+        okLabel: 'Сбросить'
+      };
+    } else if (action === 'applySettings') {
+      payload = JSON.stringify(loadSettings());
+    }
+    if (confirmOpts) {
+      const ok = await askConfirm(confirmOpts);
+      if (!ok) return;
+    }
+    btn.disabled = true;
+    try {
+      await sendNetworkCommand(dev.id, type, payload);
+      const labels = {
+        block: 'аккаунт заблокирован',
+        unblock: 'аккаунт разблокирован',
+        logout: 'вход сброшен',
+        resetProgress: 'прогресс сброшен',
+        applySettings: 'правила переданы'
+      };
+      toast('Команда отправлена: ' + (labels[type] || type));
+      logAction(`Сеть: устройству «${dev.name || dev.id}» — ${labels[type] || type}`);
+      await networkRefresh(true);
+    } catch (err) {
+      toast('Ошибка связи: ' + ((err && err.message) || 'нет соединения'));
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function fmtProfileDate(ms) {
+    if (!ms) return '—';
+    try {
+      return new Date(ms).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch (err) {
+      return '—';
+    }
+  }
+
+  function netActionsHtml(d) {
+    let html = '<div class="btn-row">';
+    if (d.hasProfile) {
+      html += `<button class="btn btn-sm ${d.blocked ? 'btn-ghost' : 'btn-danger'}" type="button" data-net-action="toggle-block" data-id="${esc(d.id)}">${d.blocked ? 'Разблокировать' : 'Заблокировать'}</button>`;
+      html += `<button class="btn btn-sm btn-ghost" type="button" data-net-action="logout" data-id="${esc(d.id)}">Сбросить вход</button>`;
+    }
+    html += `<button class="btn btn-sm btn-ghost" type="button" data-net-action="resetProgress" data-id="${esc(d.id)}">Сбросить прогресс</button>`;
+    html += `<button class="btn btn-sm btn-ghost" type="button" data-net-action="applySettings" data-id="${esc(d.id)}">Передать правила</button>`;
+    html += '</div>';
+    return html;
+  }
+
+  function renderOnlineProfiles() {
+    const list = $('#online-profiles');
+    if (!list) return;
+    if (!netCfg) loadNetworkCfg();
+    const summary = $('#online-summary');
+    const empty = $('#online-empty');
+    const now = Date.now();
+    const all = Array.isArray(netDevices) ? netDevices : [];
+    const profiles = all.filter(d => d.hasProfile);
+    const onlineProfiles = profiles.filter(d => now - (d.lastSeen || 0) < NETWORK_ONLINE_MS);
+    if (summary) summary.textContent = `В сети: ${onlineProfiles.length} · профилей: ${profiles.length}`;
+    if (!all.length) {
+      if (empty) {
+        empty.hidden = false;
+        empty.textContent = netScanning
+          ? 'Поиск сервера связи в локальной сети…'
+          : (netStatus === 'error'
+            ? 'Сервер связи недоступен.'
+            : (netCfg && netCfg.url
+              ? (netCfg.key ? 'Пока ни один игрок не подключён.' : 'Введите код администратора в блоке «Сервер связи».')
+              : 'Сервер связи ещё не подключён. Подождите автопоиск.'));
+      }
+      list.innerHTML = '';
+      return;
+    }
+    if (empty) empty.hidden = true;
+    const sorted = all.slice().sort((a, b) => {
+      const ao = now - (a.lastSeen || 0) < NETWORK_ONLINE_MS;
+      const bo = now - (b.lastSeen || 0) < NETWORK_ONLINE_MS;
+      if (ao !== bo) return ao ? -1 : 1;
+      if (!!a.hasProfile !== !!b.hasProfile) return a.hasProfile ? -1 : 1;
+      return (b.lastSeen || 0) - (a.lastSeen || 0);
+    });
+    list.innerHTML = sorted.map(d => {
+      const online = now - (d.lastSeen || 0) < NETWORK_ONLINE_MS;
+      const name = d.name || 'Без имени';
+      const initial = d.hasProfile ? (name.trim().charAt(0).toUpperCase() || 'И') : '?';
+      const created = d.hasProfile ? fmtProfileDate(d.profileCreated) : 'профиль не создан';
+      const algo = d.hasProfile ? (d.algo === 'fnv' ? 'резервный хэш (FNV)' : 'SHA-256 + соль') : '—';
+      const total = Number(d.total) || 0;
+      const owned = Number(d.owned) || 0;
+      const pct = total ? Math.round((owned / total) * 100) : 0;
+      return `<article class="online-profile ${online ? '' : 'online-profile-offline'}" data-net-id="${esc(d.id)}">
+        <div class="online-avatar" aria-hidden="true">${esc(initial)}</div>
+        <div class="online-main">
+          <div class="online-profile-head">
+            <strong>${esc(name)}</strong>
+            <span class="net-pill ${online ? 'net-pill-online' : 'net-pill-offline'}">${online ? 'в сети' : 'не в сети'}</span>
+            ${d.hasProfile ? '' : '<span class="net-pill">без профиля</span>'}
+            ${d.blocked ? '<span class="net-pill net-pill-blocked">заблокирован</span>' : ''}
+          </div>
+          <dl class="kv-list">
+            <div><dt>Профиль</dt><dd>${esc(created)}</dd></div>
+            <div><dt>Защита пароля</dt><dd>${esc(algo)}</dd></div>
+            <div><dt>Монеты</dt><dd>${fmt(d.coins)}</dd></div>
+            <div><dt>Коллекция</dt><dd>${owned} из ${total}${total ? ` · ${pct}%` : ''}</dd></div>
+            <div><dt>Наборов открыто</dt><dd>${fmt(d.packs)}</dd></div>
+            <div><dt>Устройство</dt><dd>${esc(d.ip || '—')} · последняя связь ${fmtNetSeen(d.lastSeen)}</dd></div>
+          </dl>
+          ${netActionsHtml(d)}
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  function parsePlayerRanks(raw) {
+    if (!raw || typeof raw !== 'string') return [];
+    return raw.split(',').map(part => {
+      const m = String(part).trim().match(/^([SABCDE]):(\d+)\/(\d+)$/);
+      if (!m) return null;
+      return { rank: m[1], owned: Number(m[2]) || 0, total: Number(m[3]) || 0 };
+    }).filter(Boolean);
+  }
+
+  function renderPlayersProgress() {
+    const list = $('#players-list');
+    if (!list) return;
+    if (!netCfg) loadNetworkCfg();
+    const statsEl = $('#players-stats');
+    const summary = $('#players-summary');
+    const empty = $('#players-empty');
+    const now = Date.now();
+    const all = Array.isArray(netDevices) ? netDevices : [];
+    const online = all.filter(d => now - (d.lastSeen || 0) < NETWORK_ONLINE_MS);
+    const withProfile = all.filter(d => d.hasProfile);
+    const avgPct = withProfile.length
+      ? Math.round(withProfile.reduce((sum, d) => {
+          const total = Number(d.total) || 0;
+          const owned = Number(d.owned) || 0;
+          return sum + (total ? Math.min(100, (owned / total) * 100) : 0);
+        }, 0) / withProfile.length)
+      : 0;
+    const totalPacks = all.reduce((sum, d) => sum + (Number(d.packs) || 0), 0);
+    if (summary) summary.textContent = `В сети: ${online.length} · всего игроков: ${all.length}`;
+    if (statsEl) {
+      statsEl.innerHTML = `<div class="player-stat"><span>Игроков в сети</span><strong>${online.length}</strong><small>из ${all.length} в списке</small></div>
+        <div class="player-stat"><span>С профилем</span><strong>${withProfile.length}</strong><small>зарегистрировано</small></div>
+        <div class="player-stat"><span>Средний прогресс коллекции</span><strong>${avgPct}%</strong><small>${withProfile.length ? 'по игрокам с профилем' : 'нет данных'}</small></div>
+        <div class="player-stat"><span>Открыто наборов</span><strong>${fmt(totalPacks)}</strong><small>всеми игроками</small></div>`;
+    }
+    if (!all.length) {
+      if (empty) {
+        empty.hidden = false;
+        empty.textContent = netScanning
+          ? 'Поиск сервера связи в локальной сети…'
+          : (netStatus === 'error'
+            ? 'Сервер связи недоступен.'
+            : (netCfg && netCfg.url
+              ? (netCfg.key ? 'Пока ни один игрок не подключён.' : 'Введите код администратора в блоке «Сервер связи».')
+              : 'Сервер связи ещё не подключён. Подождите автопоиск.'));
+      }
+      list.innerHTML = '';
+      return;
+    }
+    if (empty) empty.hidden = true;
+    const sorted = all.slice().sort((a, b) => {
+      const ao = now - (a.lastSeen || 0) < NETWORK_ONLINE_MS;
+      const bo = now - (b.lastSeen || 0) < NETWORK_ONLINE_MS;
+      if (ao !== bo) return ao ? -1 : 1;
+      return (Number(b.owned) || 0) - (Number(a.owned) || 0);
+    });
+    list.innerHTML = sorted.map(d => {
+      const onlineNow = now - (d.lastSeen || 0) < NETWORK_ONLINE_MS;
+      const name = d.name || 'Без имени';
+      const initial = d.hasProfile ? (name.trim().charAt(0).toUpperCase() || 'И') : '?';
+      const total = Number(d.total) || 0;
+      const owned = Number(d.owned) || 0;
+      const pct = total ? Math.min(100, Math.round((owned / total) * 100)) : 0;
+      const ranks = parsePlayerRanks(d.ranks);
+      const rankHtml = ranks.length
+        ? `<div class="player-ranks">${ranks.map(r => {
+            const rp = r.total ? Math.min(100, Math.round((r.owned / r.total) * 100)) : 0;
+            return `<div class="player-rank-row">
+              <span class="rarity-chip" style="--rc: var(--r-${r.rank.toLowerCase()})">${r.rank}-ранг</span>
+              <span class="player-rank-track"><span class="player-rank-fill" style="width:${rp}%; --rc: var(--r-${r.rank.toLowerCase()})"></span></span>
+              <span class="player-rank-text">${r.owned} / ${r.total}</span>
+            </div>`;
+          }).join('')}</div>`
+        : '<p class="hint">Разбивка по рангам появится после обновления игрового приложения до версии 2.1.</p>';
+      return `<article class="player-progress-card ${onlineNow ? '' : 'player-progress-offline'}" data-net-id="${esc(d.id)}">
+        <div class="player-progress-head">
+          <div class="online-avatar" aria-hidden="true">${esc(initial)}</div>
+          <div class="player-progress-title">
+            <strong>${esc(name)}</strong>
+            <div class="player-progress-pills">
+              <span class="net-pill ${onlineNow ? 'net-pill-online' : 'net-pill-offline'}">${onlineNow ? 'в сети' : 'не в сети'}</span>
+              ${d.hasProfile ? '' : '<span class="net-pill">без профиля</span>'}
+              ${d.blocked ? '<span class="net-pill net-pill-blocked">заблокирован</span>' : ''}
+            </div>
+          </div>
+          <div class="player-progress-money"><span>Монеты</span><strong>${fmt(d.coins)}</strong></div>
+        </div>
+        <div class="player-collection">
+          <div class="player-collection-label"><span>Прогресс коллекции</span><strong>${owned} из ${total} · ${pct}%</strong></div>
+          <div class="player-collection-track"><span style="width:${pct}%"></span></div>
+        </div>
+        ${rankHtml}
+        <div class="player-progress-meta">
+          <span>Наборов открыто: <strong>${fmt(d.packs)}</strong></span>
+          <span>Последняя связь: ${fmtNetSeen(d.lastSeen)}</span>
+          <span>Устройство: ${esc(d.ip || '—')}</span>
+        </div>
+        ${netActionsHtml(d)}
+      </article>`;
+    }).join('');
+  }
+
+  async function connectToNetwork() {
+    const urlInput = $('#net-url');
+    const keyInput = $('#net-key');
+    const url = normalizeNetUrl(urlInput ? urlInput.value : '');
+    const key = keyInput ? keyInput.value.trim() : '';
+    if (!url) {
+      toast('Укажите адрес сервера связи');
+      if (urlInput) urlInput.focus();
+      return false;
+    }
+    if (!key) {
+      toast('Введите код администратора с устройства-хаба');
+      if (keyInput) keyInput.focus();
+      return false;
+    }
+    netScanToken++;
+    netScanning = false;
+    netCfg = { url, key };
+    saveNetworkCfg();
+    netStatus = 'connecting';
+    netError = '';
+    renderNetwork();
+    await networkRefresh(false);
+    return netStatus === 'connected';
+  }
+
+  function rescanNetwork() {
+    if (netLocalInfo) return;
+    netScanToken++;
+    netScanning = false;
+    netCfg = { url: '', key: (netCfg && netCfg.key) || '' };
+    netDevices = [];
+    netStatus = 'idle';
+    netError = '';
+    saveNetworkCfg();
+    renderNetwork();
+    renderOnlineProfiles();
+    renderPlayersProgress();
+    adminScanForHub();
+  }
+
+  function activateNetworkTab() {
+    if (!netCfg.url && !netLocalInfo && !netScanning) {
+      adminScanForHub();
+    } else if (!netLocalInfo && !netCfg.key && !netScanning) {
+      renderNetwork();
+      renderOnlineProfiles();
+      renderPlayersProgress();
+      const box = $('#net-connect-box');
+      if (box) box.open = true;
+    } else {
+      networkRefresh(false);
+    }
+  }
+
+  /* ------------------------------ Вкладки ------------------------------ */
+
+  function setTab(tab) {
+    currentTab = tab;
+    $$('.admin-tabs .tab').forEach(btn => btn.setAttribute('aria-selected', String(btn.dataset.tab === tab)));
+    ['overview', 'online', 'players', 'cards', 'rules', 'progress', 'player', 'data'].forEach(name => {
+      const panel = $('#panel-' + name);
+      if (panel) panel.hidden = name !== tab;
+    });
+    const netConnectBox = $('#net-connect-box');
+    if (netConnectBox) netConnectBox.hidden = !!netLocalInfo || (tab !== 'online' && tab !== 'players');
+    if (tab === 'overview') renderOverview();
+    else if (tab === 'cards') renderCards();
+    else if (tab === 'rules') renderRules();
+    else if (tab === 'progress') renderProgress();
+    else if (tab === 'player') renderPlayer();
+    else if (tab === 'data') renderData();
+    if (tab === 'online') {
+      renderNetwork();
+      renderOnlineProfiles();
+      ensureNetworkPolling();
+      activateNetworkTab();
+    } else if (tab === 'players') {
+      renderNetwork();
+      renderPlayersProgress();
+      ensureNetworkPolling();
+      activateNetworkTab();
+    } else {
+      stopNetworkPolling();
+    }
+  }
+
+  /* ------------------------------ Обзор ------------------------------ */
+
+  function storageBytes() {
+    try {
+      return Object.keys(localStorage)
+        .filter(k => k.indexOf('anima') === 0)
+        .reduce((sum, k) => sum + ((localStorage.getItem(k) || '').length + k.length) * 2, 0);
+    } catch (err) {
+      return 0;
+    }
+  }
+
+  function renderOverview() {
+    settings = loadSettings();
+    state = readState();
+    const total = state ? state.cards.length : 0;
+    const owned = state ? state.cards.filter(c => (state.owned[c.id] || 0) > 0).length : 0;
+    $('#ov-cards').textContent = state ? String(total) : '—';
+    $('#ov-owned').textContent = state
+      ? `открыто игроком: ${owned} из ${total}${total ? ` (${Math.round((owned / total) * 100)}%)` : ''}`
+      : 'данные игры ещё не созданы';
+    $('#ov-coins').textContent = state ? fmt(state.coins) : '—';
+    $('#ov-packs').textContent = state ? `наборов открыто: ${state.packsOpened || 0}` : 'откройте основное приложение';
+    $('#ov-price').textContent = `${fmt(settings.packPrice)} ${plural(settings.packPrice, ['монета', 'монеты', 'монет'])}`;
+    $('#ov-size').textContent = `карт в наборе: ${settings.packSize}`;
+    $('#ov-bonus').textContent = `+${fmt(settings.dailyBonus)}`;
+    $('#ov-bonus-state').textContent = state
+      ? (state.lastBonus ? `последний раз: ${state.lastBonus}` : 'ещё не получен')
+      : '—';
+    const st = $('#ov-storage');
+    if (st) st.textContent = `Занято в хранилище: ${(storageBytes() / 1024).toFixed(1)} КБ`;
+    const log = $('#ov-log');
+    if (log) {
+      const items = readLog().slice(0, 8);
+      log.innerHTML = items.length
+        ? items.map(item => `<li><span>${esc(item.time)}</span> ${esc(item.text)}</li>`).join('')
+        : '<li class="log-empty">Пока нет записей</li>';
+    }
+    const ranksBox = $('#ov-ranks');
+    if (ranksBox) {
+      if (!state) {
+        ranksBox.innerHTML = '<p class="hint">Данные игры ещё не созданы — откройте основное приложение.</p>';
+      } else {
+        ranksBox.innerHTML = RANK_KEYS.slice().reverse().map(rank => {
+          const rankCards = state.cards.filter(c => (RANKS[c.rank] ? c.rank : 'D') === rank);
+          const totalRank = rankCards.length;
+          const ownedRank = rankCards.filter(c => (state.owned[c.id] || 0) > 0).length;
+          const share = totalRank ? Math.round((ownedRank / totalRank) * 100) : 0;
+          return `<div class="rank-stat-row" data-rank="${rank}">
+            <span class="rarity-chip" style="--rc: var(--r-${rank.toLowerCase()})">${rank}-ранг</span>
+            <span class="rank-stat-track"><span class="rank-stat-fill" style="width:${share}%"></span></span>
+            <span class="rank-stat-text">${ownedRank} / ${totalRank}${totalRank ? ` · ${share}%` : ''}</span>
+          </div>`;
+        }).join('');
+      }
+    }
+  }
+
+  /* ------------------------------ Диалог подтверждения ------------------------------ */
+
+  function askConfirm(options) {
+    return new Promise(resolve => {
+      const dlg = $('#confirm-dialog');
+      $('#confirm-title').textContent = options.title || 'Подтвердите действие';
+      $('#confirm-text').textContent = options.text || '';
+      $('#confirm-ok').textContent = options.okLabel || 'Подтвердить';
+      pendingConfirm = resolve;
+      dlg.returnValue = 'cancel';
+      if (!dlg.open) dlg.showModal();
+    });
+  }
+
+  function finishConfirm(ok, alreadyClosed) {
+    const resolve = pendingConfirm;
+    pendingConfirm = null;
+    const dlg = $('#confirm-dialog');
+    if (resolve) resolve(!!ok);
+    if (!alreadyClosed && dlg.open) dlg.close(ok ? 'confirm' : 'cancel');
+    return !!ok;
+  }
+
+  /* ------------------------------ Персонажи ------------------------------ */
+
+  function cardById(id) {
+    return state && Array.isArray(state.cards) ? state.cards.find(c => c.id === id) || null : null;
+  }
+
+  function ownedCount(id) {
+    return state && state.owned ? Math.max(0, Math.floor(Number(state.owned[id]) || 0)) : 0;
+  }
+
+  function setOwnedIn(obj, id, count) {
+    if (!obj.owned || typeof obj.owned !== 'object') obj.owned = {};
+    const n = Math.floor(Number(count) || 0);
+    if (n >= 1) obj.owned[id] = n;
+    else delete obj.owned[id];
+  }
+
+  function makeCardId() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') return 'c-' + window.crypto.randomUUID();
+    } catch (err) { /* резервный вариант */ }
+    return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function fillAnimeDatalist() {
+    const list = $('#cf-anime-list');
+    if (!list) return;
+    const seen = new Set();
+    (state && Array.isArray(state.cards) ? state.cards : []).forEach(c => {
+      const anime = String(c.anime || '').trim();
+      if (anime) seen.add(anime);
+    });
+    list.innerHTML = Array.from(seen).sort((a, b) => a.localeCompare(b, 'ru'))
+      .map(anime => `<option value="${esc(anime)}"></option>`).join('');
+  }
+
+  function fillCountryDatalist() {
+    const list = $('#cf-country-list');
+    if (!list) return;
+    const seen = new Set(COUNTRY_SUGGESTIONS);
+    (state && Array.isArray(state.cards) ? state.cards : []).forEach(c => {
+      const country = String(c.country || '').trim();
+      if (country && country !== 'Не указана') seen.add(country);
+    });
+    list.innerHTML = Array.from(seen).sort((a, b) => a.localeCompare(b, 'ru'))
+      .map(country => `<option value="${esc(country)}"></option>`).join('');
+  }
+
+  function fillVillageDatalist() {
+    const list = $('#cf-village-list');
+    if (!list) return;
+    const seen = new Set(VILLAGE_SUGGESTIONS);
+    (state && Array.isArray(state.cards) ? state.cards : []).forEach(c => {
+      const village = String(c.village || '').trim();
+      if (village && village !== 'Не указана') seen.add(village);
+    });
+    list.innerHTML = Array.from(seen).sort((a, b) => a.localeCompare(b, 'ru'))
+      .map(village => `<option value="${esc(village)}"></option>`).join('');
+  }
+
+  function fillClanDatalist() {
+    const list = $('#cf-clan-list');
+    if (!list) return;
+    const seen = new Set(CLAN_SUGGESTIONS);
+    (state && Array.isArray(state.cards) ? state.cards : []).forEach(c => {
+      const clan = String(c.clan || '').trim();
+      if (clan && clan !== 'Нет клана') seen.add(clan);
+    });
+    list.innerHTML = Array.from(seen).sort((a, b) => a.localeCompare(b, 'ru'))
+      .map(clan => `<option value="${esc(clan)}"></option>`).join('');
+  }
+
+  function cardFormError(text) {
+    const el = $('#card-form-error');
+    el.hidden = !text;
+    el.textContent = text || '';
+  }
+
+  function sanitizeImage(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    if (/^assets\/cards\/[a-z0-9-]+\.jpg$/.test(s)) return s;
+    if (!/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s)) return '';
+    if (s.length > 1500000) return '';
+    return s;
+  }
+
+  // Относительные пути фото из папки основного приложения в папке админки
+  // лежат на уровень выше: anime-admin/index.html -> ../anime-cards/assets/...
+  function imageSrc(raw) {
+    const s = sanitizeImage(raw);
+    if (/^assets\/cards\//.test(s)) return '../anime-cards/' + s;
+    return s;
+  }
+
+  function renderPhotoPreview() {
+    const box = $('#cf-photo-preview');
+    const img = $('#cf-photo-img');
+    const removeBtn = $('#cf-photo-remove');
+    if (!box || !img) return;
+    if (pendingPhoto) {
+      img.src = imageSrc(pendingPhoto);
+      box.hidden = false;
+      if (removeBtn) removeBtn.hidden = false;
+    } else {
+      img.removeAttribute('src');
+      box.hidden = true;
+      if (removeBtn) removeBtn.hidden = true;
+    }
+  }
+
+  function processPhotoFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !/^image\//.test(file.type || '')) {
+        reject(new Error('файл не является изображением'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('не удалось прочитать файл'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('не удалось открыть изображение'));
+        img.onload = () => {
+          try {
+            const MAX_SIDE = 480;
+            const w0 = img.naturalWidth || 1;
+            const h0 = img.naturalHeight || 1;
+            const scale = Math.min(1, MAX_SIDE / Math.max(w0, h0));
+            const w = Math.max(1, Math.round(w0 * scale));
+            const h = Math.max(1, Math.round(h0 * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#171A2E';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          } catch (err) {
+            reject(new Error('не удалось обработать изображение'));
+          }
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function handlePhotoFile(file) {
+    cardFormError('');
+    processPhotoFile(file).then(dataUrl => {
+      if (dataUrl.length > 1500000) {
+        cardFormError('Фото слишком большое — выберите файл поменьше.');
+        return;
+      }
+      pendingPhoto = dataUrl;
+      renderPhotoPreview();
+    }).catch(err => {
+      cardFormError('Не удалось загрузить фото: ' + ((err && err.message) || 'ошибка') + '.');
+    });
+  }
+
+  function renderCards() {
+    state = readState();
+    const addBtn = $('#btn-add-card');
+    const list = $('#admin-card-list');
+    const countEl = $('#cards-count');
+    const rankSel = $('#card-filter-rank');
+    const search = $('#card-search');
+    const sortSel = $('#card-sort');
+    if (addBtn) addBtn.disabled = !state;
+    if (rankSel) rankSel.value = cardsFilter.rank;
+    if (search && search.value !== cardsFilter.query) search.value = cardsFilter.query;
+    if (sortSel) sortSel.value = cardsFilter.sort;
+
+    if (!state) {
+      list.innerHTML = '<div class="empty-box">Данные игры ещё не созданы. Откройте основное приложение хотя бы один раз — появится стартовый набор «Наруто», после чего здесь можно будет редактировать персонажей.</div>';
+      countEl.textContent = 'Персонажи появятся после первого запуска основного приложения.';
+      return;
+    }
+
+    const q = cardsFilter.query.trim().toLowerCase();
+    const rows = state.cards.filter(c => {
+      if (cardsFilter.rank !== 'all' && c.rank !== cardsFilter.rank) return false;
+      if (!q) return true;
+      return [c.name, c.epithet, c.anime, c.country, c.village, c.clan].some(v => String(v || '').toLowerCase().includes(q));
+    });
+    const rankOrder = { S: 0, A: 1, B: 2, C: 3, D: 4, E: 5 };
+    const byName = (a, b) => String(a.name).localeCompare(String(b.name), 'ru');
+    if (cardsFilter.sort === 'rank') {
+      rows.sort((a, b) => (rankOrder[a.rank] !== undefined ? rankOrder[a.rank] : 9) - (rankOrder[b.rank] !== undefined ? rankOrder[b.rank] : 9) || byName(a, b));
+    } else if (cardsFilter.sort === 'name') {
+      rows.sort(byName);
+    } else if (cardsFilter.sort === 'anime') {
+      rows.sort((a, b) => String(a.anime).localeCompare(String(b.anime), 'ru') || byName(a, b));
+    } else if (cardsFilter.sort === 'owned') {
+      rows.sort((a, b) => ((ownedCount(b.id) > 0 ? 1 : 0) - (ownedCount(a.id) > 0 ? 1 : 0)) || byName(a, b));
+    }
+
+    countEl.textContent = rows.length === state.cards.length
+      ? `Всего персонажей: ${state.cards.length}.`
+      : `Показано ${rows.length} из ${state.cards.length}.`;
+
+    if (!rows.length) {
+      list.innerHTML = '<div class="empty-box">Ничего не найдено. Измените запрос или фильтр по рангу.</div>';
+      return;
+    }
+
+    list.innerHTML = rows.map(c => {
+      const rank = RANKS[c.rank] ? c.rank : 'D';
+      const count = ownedCount(c.id);
+      const subParts = [];
+      if (c.epithet) subParts.push(esc(c.epithet));
+      subParts.push(`«${esc(c.anime)}»`);
+      subParts.push(esc(c.country || 'Не указана'));
+      if (c.village && c.village !== 'Не указана') subParts.push(esc(c.village));
+      if (c.clan && c.clan !== 'Нет клана') subParts.push(esc(c.clan));
+      return `
+        <div class="admin-card-row" data-id="${esc(c.id)}">
+          ${c.image ? `<img class="ac-thumb" src="${esc(imageSrc(c.image))}" alt="">` : ''}
+          <span class="rarity-chip ac-rank" style="--rc: var(--r-${rank.toLowerCase()})">${rank}-ранг</span>
+          <div class="ac-main">
+            <strong>${esc(c.name)}</strong>
+            <span class="ac-sub">${subParts.join(' · ')}</span>
+          </div>
+          <span class="ac-owned ${count ? 'is-owned' : ''}">${count ? `в коллекции: ${count}` : 'закрыта'}</span>
+          <div class="ac-actions">
+            <button class="btn btn-ghost btn-sm" data-action="edit-card" type="button">Изменить</button>
+            <button class="btn btn-ghost btn-sm" data-action="duplicate-card" type="button">Дублировать</button>
+            <button class="btn btn-ghost btn-sm btn-danger-ghost" data-action="delete-card" type="button">Удалить</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function openCardDialog(id) {
+    state = readState();
+    if (!state) {
+      toast('Данные игры ещё не созданы — откройте основное приложение');
+      return;
+    }
+    editingCardId = id || null;
+    const card = id ? cardById(id) : null;
+    if (id && !card) {
+      toast('Карта не найдена — возможно, данные уже изменились');
+      renderCards();
+      return;
+    }
+    fillAnimeDatalist();
+    fillCountryDatalist();
+    fillVillageDatalist();
+    fillClanDatalist();
+    $('#card-dialog-eyebrow').textContent = card ? 'Редактирование карты' : 'Новая карта';
+    $('#card-dialog-title').textContent = card ? 'Изменить персонажа' : 'Добавить персонажа';
+    $('#cf-name').value = card ? card.name : '';
+    $('#cf-anime').value = card ? card.anime : '';
+    $('#cf-epithet').value = card ? (card.epithet || '') : '';
+    $('#cf-rank').value = card && RANKS[card.rank] ? card.rank : 'C';
+    $('#cf-country').value = card && card.country && card.country !== 'Не указана' ? card.country : '';
+    $('#cf-village').value = card && card.village && card.village !== 'Не указана' ? card.village : '';
+    $('#cf-clan').value = card && card.clan && card.clan !== 'Нет клана' ? card.clan : '';
+    $('#cf-quote').value = card ? (card.quote || '') : '';
+    $('#cf-bio').value = card ? (card.bio || '') : '';
+    $('#cf-owned').checked = card ? ownedCount(card.id) > 0 : false;
+    pendingPhoto = card ? sanitizeImage(card.image) : '';
+    renderPhotoPreview();
+    cardFormError('');
+    const dlg = $('#card-dialog');
+    if (!dlg.open) dlg.showModal();
+    window.setTimeout(() => { try { $('#cf-name').focus(); } catch (err) { /* ignore */ } }, 30);
+  }
+
+  function closeCardDialog() {
+    const dlg = $('#card-dialog');
+    if (dlg.open) dlg.close();
+    editingCardId = null;
+    pendingPhoto = '';
+    cardFormError('');
+  }
+
+  function submitCardForm(e) {
+    e.preventDefault();
+    state = readState();
+    if (!state) {
+      cardFormError('Данные игры не найдены. Откройте основное приложение и повторите попытку.');
+      return;
+    }
+    const name = $('#cf-name').value.trim().slice(0, 40);
+    const anime = $('#cf-anime').value.trim().slice(0, 60);
+    if (!name) { cardFormError('Укажите имя персонажа.'); $('#cf-name').focus(); return; }
+    if (!anime) { cardFormError('Укажите название аниме.'); $('#cf-anime').focus(); return; }
+
+    const data = {
+      name,
+      anime,
+      epithet: $('#cf-epithet').value.trim().slice(0, 60),
+      rank: RANKS[$('#cf-rank').value] ? $('#cf-rank').value : 'D',
+      country: $('#cf-country').value.trim().slice(0, 40) || 'Не указана',
+      village: $('#cf-village').value.trim().slice(0, 60) || 'Не указана',
+      clan: $('#cf-clan').value.trim().slice(0, 40) || 'Нет клана',
+      quote: $('#cf-quote').value.trim().slice(0, 120),
+      bio: $('#cf-bio').value.trim().slice(0, 400),
+      image: pendingPhoto || ''
+    };
+    const wantOwned = $('#cf-owned').checked;
+    const duplicate = state.cards.some(c =>
+      c.id !== editingCardId &&
+      String(c.name).toLowerCase() === name.toLowerCase() &&
+      String(c.anime).toLowerCase() === anime.toLowerCase()
+    );
+    if (duplicate) {
+      cardFormError('Персонаж с таким именем уже есть в этом аниме. Измените имя или откройте существующую карту.');
+      return;
+    }
+
+    if (editingCardId) {
+      const card = cardById(editingCardId);
+      if (!card) {
+        closeCardDialog();
+        renderCards();
+        toast('Карта не найдена — возможно, она уже удалена');
+        return;
+      }
+      const oldName = card.name;
+      Object.assign(card, data);
+      const had = ownedCount(card.id) > 0;
+      if (wantOwned) {
+        if (!had) setOwnedIn(state, card.id, 1);
+      } else {
+        setOwnedIn(state, card.id, 0);
+      }
+      if (!writeState(state)) return;
+      logAction(`Изменён персонаж: ${oldName}${oldName !== name ? ' → ' + name : ''}`);
+      closeCardDialog();
+      renderCards();
+      toast('Карта сохранена');
+    } else {
+      const card = { id: makeCardId(), ...data };
+      state.cards.push(card);
+      if (wantOwned) setOwnedIn(state, card.id, 1);
+      if (!writeState(state)) return;
+      logAction(`Добавлен персонаж: ${name} («${anime}»)`);
+      closeCardDialog();
+      renderCards();
+      toast('Персонаж добавлен в набор');
+    }
+  }
+
+  async function deleteCard(id) {
+    state = readState();
+    const card = cardById(id);
+    if (!card) {
+      renderCards();
+      return;
+    }
+    const ok = await askConfirm({
+      title: 'Удалить персонажа?',
+      text: `Карта «${card.name}» («${card.anime}») будет удалена из набора, а копии у игрока — сброшены. Это действие нельзя отменить.`,
+      okLabel: 'Удалить'
+    });
+    if (!ok) return;
+    state = readState();
+    if (!cardById(id)) {
+      renderCards();
+      return;
+    }
+    const next = {
+      ...state,
+      cards: state.cards.filter(c => c.id !== id),
+      owned: { ...(state.owned || {}) }
+    };
+    delete next.owned[id];
+    if (!writeState(next)) return;
+    logAction(`Удалён персонаж: ${card.name}`);
+    renderCards();
+    toast('Персонаж удалён');
+  }
+
+  function duplicateCard(id) {
+    state = readState();
+    if (!state) {
+      toast('Данные игры ещё не созданы — откройте основное приложение');
+      return;
+    }
+    const card = cardById(id);
+    if (!card) {
+      renderCards();
+      return;
+    }
+    const baseName = String(card.name).slice(0, 40);
+    const sameAnime = c => String(c.anime).toLowerCase() === String(card.anime).toLowerCase();
+    let name = `${baseName} (копия)`.slice(0, 40);
+    let n = 2;
+    while (state.cards.some(c => sameAnime(c) && String(c.name).toLowerCase() === name.toLowerCase()) && n < 100) {
+      name = `${baseName} (копия ${n})`.slice(0, 40);
+      n++;
+    }
+    const clone = { ...card, id: makeCardId(), name };
+    state.cards.push(clone);
+    if (!writeState(state)) return;
+    logAction(`Создана копия персонажа: ${card.name} → ${name}`);
+    renderCards();
+    toast('Создана копия персонажа');
+  }
+
+  /* ------------------------------ Правила ------------------------------ */
+
+  function rulesInput(kind, rank) {
+    const id = kind === 'normal' ? `w-normal-${rank}` : kind === 'guarantee' ? `w-guarantee-${rank}` : `dup-${rank}`;
+    return $('#' + id);
+  }
+
+  function rulesError(text) {
+    const el = $('#rules-error');
+    el.hidden = !text;
+    el.textContent = text || '';
+  }
+
+  function rulesRowsHtml(src) {
+    return RANK_KEYS.map(rank => {
+      const hasGuarantee = GUARANTEE_KEYS.indexOf(rank) !== -1;
+      return `
+        <tr>
+          <td><span class="rarity-chip" style="--rc: var(--r-${rank.toLowerCase()})">${rank}-ранг</span></td>
+          <td><input class="input" type="number" id="w-normal-${rank}" min="0" max="100" step="1" value="${src.normalWeights[rank]}" aria-label="Вес обычной позиции ранга ${rank}"></td>
+          <td>${hasGuarantee
+            ? `<input class="input" type="number" id="w-guarantee-${rank}" min="0" max="100" step="1" value="${src.guaranteeWeights[rank]}" aria-label="Вес гарантированной карты ранга ${rank}">`
+            : '<span class="hint">—</span>'}</td>
+          <td><input class="input" type="number" id="dup-${rank}" min="0" max="10000" step="1" value="${src.dupCoins[rank]}" aria-label="Монеты за дубликат ранга ${rank}"></td>
+        </tr>`;
+    }).join('');
+  }
+
+  function readRulesForm() {
+    const src = loadSettings();
+    const out = {
+      startCoins: Number($('#set-start').value),
+      packPrice: Number($('#set-price').value),
+      packSize: Number($('#set-size').value),
+      dailyBonus: Number($('#set-bonus').value),
+      normalWeights: {},
+      guaranteeWeights: {},
+      dupCoins: {}
+    };
+    RANK_KEYS.forEach(rank => {
+      out.normalWeights[rank] = Number(rulesInput('normal', rank).value);
+      out.dupCoins[rank] = Number(rulesInput('dup', rank).value);
+      if (GUARANTEE_KEYS.indexOf(rank) !== -1) out.guaranteeWeights[rank] = Number(rulesInput('guarantee', rank).value);
+    });
+    return out;
+  }
+
+  function pct(part, total) {
+    if (!Number.isFinite(part) || !Number.isFinite(total) || total <= 0) return 0;
+    return Math.round((part / total) * 1000) / 10;
+  }
+
+  function renderRulesPreview() {
+    const form = readRulesForm();
+    const normalSum = RANK_KEYS.reduce((sum, r) => sum + (Math.max(0, form.normalWeights[r] || 0)), 0);
+    const guaranteeSum = GUARANTEE_KEYS.reduce((sum, r) => sum + (Math.max(0, form.guaranteeWeights[r] || 0)), 0);
+    const parts = [];
+    const norm = RANK_KEYS.map(r => [r, normalSum > 0 ? pct(Math.max(0, form.normalWeights[r]), normalSum) : 0]);
+    const guar = GUARANTEE_KEYS.map(r => [r, guaranteeSum > 0 ? pct(Math.max(0, form.guaranteeWeights[r]), guaranteeSum) : 0]);
+    parts.push(`Обычные позиции: ${norm.map(([r, p]) => `${r}-ранг ${p}%`).join(' · ')}`);
+    parts.push(`Гарантированная карта: ${guar.map(([r, p]) => `${r}-ранг ${p}%`).join(' · ')}`);
+    const preview = $('#rules-preview');
+    preview.textContent = parts.join('  |  ') + (normalSum <= 0 || guaranteeSum <= 0 ? '  —  проверьте веса: суммы должны быть больше нуля' : '');
+  }
+
+  function renderRules() {
+    settings = loadSettings();
+    $('#set-start').value = settings.startCoins;
+    $('#set-price').value = settings.packPrice;
+    $('#set-size').value = settings.packSize;
+    $('#set-bonus').value = settings.dailyBonus;
+    $('#rules-rows').innerHTML = rulesRowsHtml(settings);
+    rulesError('');
+    renderRulesPreview();
+  }
+
+  function submitRules(e) {
+    e.preventDefault();
+    const form = readRulesForm();
+    const errors = [];
+    const int = v => Number.isFinite(v) ? Math.round(v) : NaN;
+    const clean = {
+      startCoins: int(form.startCoins),
+      packPrice: int(form.packPrice),
+      packSize: int(form.packSize),
+      dailyBonus: int(form.dailyBonus),
+      normalWeights: {},
+      guaranteeWeights: {},
+      dupCoins: {}
+    };
+    if (!Number.isFinite(clean.startCoins) || clean.startCoins < 0) errors.push('Стартовые монеты: не меньше нуля.');
+    if (!Number.isFinite(clean.packPrice) || clean.packPrice < 0) errors.push('Цена набора: не меньше нуля.');
+    if (!Number.isFinite(clean.packSize) || clean.packSize < 1 || clean.packSize > 10) errors.push('Карт в наборе: от 1 до 10.');
+    if (!Number.isFinite(clean.dailyBonus) || clean.dailyBonus < 0) errors.push('Ежедневный подарок: не меньше нуля.');
+
+    RANK_KEYS.forEach(rank => {
+      clean.normalWeights[rank] = Number.isFinite(form.normalWeights[rank]) ? Math.round(form.normalWeights[rank]) : NaN;
+      clean.dupCoins[rank] = Number.isFinite(form.dupCoins[rank]) ? Math.round(form.dupCoins[rank]) : NaN;
+      if (GUARANTEE_KEYS.indexOf(rank) !== -1) clean.guaranteeWeights[rank] = Number.isFinite(form.guaranteeWeights[rank]) ? Math.round(form.guaranteeWeights[rank]) : NaN;
+    });
+    const normalSum = RANK_KEYS.reduce((s, r) => s + Math.max(0, Number(clean.normalWeights[r]) || 0), 0);
+    const guaranteeSum = GUARANTEE_KEYS.reduce((s, r) => s + Math.max(0, Number(clean.guaranteeWeights[r]) || 0), 0);
+    RANK_KEYS.forEach(rank => {
+      if (!Number.isFinite(clean.normalWeights[rank]) || clean.normalWeights[rank] < 0 || clean.normalWeights[rank] > 100) errors.push(`Вес обычной позиции ранга ${rank}: от 0 до 100.`);
+      if (!Number.isFinite(clean.dupCoins[rank]) || clean.dupCoins[rank] < 0 || clean.dupCoins[rank] > 10000) errors.push(`Монеты за дубликат ранга ${rank}: от 0 до 10000.`);
+    });
+    GUARANTEE_KEYS.forEach(rank => {
+      if (!Number.isFinite(clean.guaranteeWeights[rank]) || clean.guaranteeWeights[rank] < 0 || clean.guaranteeWeights[rank] > 100) errors.push(`Вес гарантированной карты ранга ${rank}: от 0 до 100.`);
+    });
+    if (normalSum <= 0) errors.push('Сумма весов обычных позиций должна быть больше нуля.');
+    if (guaranteeSum <= 0) errors.push('Сумма весов гарантированной карты должна быть больше нуля.');
+
+    if (errors.length) {
+      rulesError(errors[0] + (errors.length > 1 ? ` (ещё ${errors.length - 1})` : ''));
+      return;
+    }
+
+    const next = sanitizeSettings({
+      startCoins: clean.startCoins,
+      packPrice: clean.packPrice,
+      packSize: clean.packSize,
+      dailyBonus: clean.dailyBonus,
+      dupCoins: clean.dupCoins,
+      normalWeights: clean.normalWeights,
+      guaranteeWeights: clean.guaranteeWeights
+    });
+    if (!writeJSON(SETTINGS_KEY, next)) {
+      rulesError('Не удалось сохранить правила: в хранилище браузера не хватает места.');
+      return;
+    }
+    settings = next;
+    logAction('Изменены правила игры');
+    rulesError('');
+    renderRules();
+    toast('Правила сохранены — основное приложение подхватит их сразу');
+  }
+
+  function resetRulesToDefaults(silent) {
+    const next = sanitizeSettings(DEFAULT_SETTINGS);
+    if (!writeJSON(SETTINGS_KEY, next)) {
+      toast('Не удалось сохранить правила');
+      return false;
+    }
+    settings = next;
+    logAction('Правила сброшены к значениям по умолчанию');
+    if (!silent) toast('Правила сброшены к значениям по умолчанию');
+    renderRules();
+    return true;
+  }
+
+  /* ------------------------------ Прогресс игрока ------------------------------ */
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function filterOwnedRows() {
+    const q = ownedFilter.trim().toLowerCase();
+    const rows = $$('#owned-list .owned-row');
+    let visible = 0;
+    rows.forEach(row => {
+      const hit = !q || String(row.dataset.name || '').indexOf(q) !== -1;
+      row.hidden = !hit;
+      if (hit) visible++;
+    });
+    const empty = $('#owned-empty');
+    if (empty) empty.hidden = !(rows.length > 0 && visible === 0);
+  }
+
+  function renderProgress() {
+    state = readState();
+    const noState = $('#prog-no-state');
+    const body = $$('#panel-progress .panel-grid, #panel-progress > .panel');
+    const has = !!state;
+    if (noState) noState.hidden = has;
+    body.forEach(el => { el.hidden = !has; });
+    if (!state) return;
+
+    $('#prog-coins').value = state.coins;
+    const packsInput = $('#prog-packs');
+    if (packsInput) packsInput.value = state.packsOpened || 0;
+    const ownedCards = Object.keys(state.owned || {}).filter(id => (state.owned[id] || 0) >= 1).length;
+    const dupes = Object.values(state.owned || {}).reduce((sum, n) => sum + Math.max(0, Math.floor(Number(n) || 0) - 1), 0);
+    $('#prog-info').textContent = `Наборов открыто: ${state.packsOpened || 0} · Открыто карт: ${ownedCards} из ${state.cards.length} · Дубликатов у игрока: ${dupes}`;
+    const bonusEl = $('#prog-bonus-state');
+    if (bonusEl) {
+      if (!state.lastBonus) bonusEl.textContent = 'Ежедневный подарок: ещё не получен — можно забрать сегодня';
+      else if (state.lastBonus === todayKey()) bonusEl.textContent = 'Ежедневный подарок: уже получен сегодня — игрок не может забрать его повторно';
+      else bonusEl.textContent = `Ежедневный подарок: последний раз получен ${state.lastBonus} — сегодня ещё не получен`;
+    }
+    const search = $('#owned-search');
+    if (search && search.value !== ownedFilter) search.value = ownedFilter;
+
+    const list = $('#owned-list');
+    list.innerHTML = state.cards.map(c => {
+      const count = ownedCount(c.id);
+      const rank = RANKS[c.rank] ? c.rank : 'D';
+      return `
+        <label class="owned-row" data-id="${esc(c.id)}" data-name="${esc(String(c.name).toLowerCase())}">
+          <span class="owned-name"><span class="rarity-chip" style="--rc: var(--r-${rank.toLowerCase()})">${rank}-ранг</span> ${esc(c.name)}</span>
+          <input class="input owned-input" type="number" min="0" max="99" step="1" value="${count}" data-action="owned-input" aria-label="Копий «${esc(c.name)}»">
+        </label>`;
+    }).join('') || '<p class="hint">В наборе нет персонажей.</p>';
+    filterOwnedRows();
+  }
+
+  function saveCoinsFromForm() {
+    state = readState();
+    if (!state) return;
+    const n = Math.floor(Number($('#prog-coins').value));
+    if (!Number.isFinite(n) || n < 0) {
+      toast('Введите число монет не меньше нуля');
+      return;
+    }
+    state = { ...state, coins: n };
+    if (!writeState(state)) return;
+    logAction(`Монеты игрока установлены: ${fmt(n)}`);
+    renderProgress();
+    toast(`Монеты установлены: ${fmt(n)}`);
+  }
+
+  function savePacksFromForm() {
+    state = readState();
+    if (!state) return;
+    const n = Math.floor(Number($('#prog-packs').value));
+    if (!Number.isFinite(n) || n < 0) {
+      toast('Введите число наборов не меньше нуля');
+      return;
+    }
+    state = { ...state, packsOpened: n };
+    if (!writeState(state)) return;
+    logAction(`Счётчик открытых наборов установлен: ${fmt(n)}`);
+    renderProgress();
+    toast(`Открыто наборов: ${fmt(n)}`);
+  }
+
+  function resetDailyBonus() {
+    state = readState();
+    if (!state) {
+      toast('Данные игры не созданы — откройте основное приложение');
+      return;
+    }
+    if (!state.lastBonus) {
+      toast('Ежедневный подарок и так можно забрать');
+      return;
+    }
+    state = { ...state, lastBonus: null };
+    if (!writeState(state)) return;
+    logAction('Сброшен ежедневный подарок');
+    renderProgress();
+    toast('Ежедневный подарок можно забрать снова');
+  }
+
+  function addCoins(delta) {
+    state = readState();
+    if (!state) {
+      toast('Данные игры не созданы — откройте основное приложение');
+      return;
+    }
+    const n = Math.max(0, Math.floor(Number(state.coins) || 0) + delta);
+    state = { ...state, coins: n };
+    if (!writeState(state)) return;
+    logAction(`${delta > 0 ? 'Начислено' : 'Списано'} ${Math.abs(delta)} ${plural(Math.abs(delta), ['монета', 'монеты', 'монет'])}`);
+    renderProgress();
+    toast(`Монеты: ${fmt(n)}`);
+  }
+
+  function resetProgress() {
+    state = readState();
+    if (!state) return Promise.resolve(false);
+    return askConfirm({
+      title: 'Сбросить прогресс?',
+      text: 'Монеты, коллекция, дубликаты и счётчик наборов будут обнулены. Персонажи в наборе останутся.',
+      okLabel: 'Сбросить'
+    }).then(ok => {
+      if (!ok) return false;
+      state = readState();
+      const next = {
+        ...state,
+        coins: loadSettings().startCoins,
+        owned: {},
+        packsOpened: 0,
+        lastBonus: null
+      };
+      if (!writeState(next)) return false;
+      logAction('Прогресс игрока сброшен');
+      renderProgress();
+      toast('Прогресс сброшен');
+      return true;
+    });
+  }
+
+  function setAllOwned(open) {
+    state = readState();
+    if (!state) {
+      toast('Данные игры не созданы — откройте основное приложение');
+      return;
+    }
+    const next = { ...state, owned: {} };
+    if (open) {
+      state.cards.forEach(c => { next.owned[c.id] = Math.max(1, ownedCount(c.id)); });
+    }
+    if (!writeState(next)) return;
+    logAction(open ? 'Все карты открыты игроку' : 'Все карты закрыты игроку');
+    renderProgress();
+    toast(open ? 'Все карты открыты игроку' : 'Все карты закрыты игроку');
+  }
+
+  function removeDuplicates() {
+    state = readState();
+    if (!state) {
+      toast('Данные игры не созданы — откройте основное приложение');
+      return;
+    }
+    state = readState();
+    let removed = 0;
+    Object.keys(state.owned || {}).forEach(id => {
+      const n = Math.max(0, Math.floor(Number(state.owned[id]) || 0));
+      if (n >= 1 && cardById(id)) removed += n - 1;
+    });
+    if (removed <= 0) {
+      toast('Дубликатов нет');
+      return Promise.resolve(false);
+    }
+    return askConfirm({
+      title: 'Убрать дубликаты?',
+      text: `У игрока останется по одной копии каждой открытой карты. Лишних копий: ${removed}. Монеты за них не начисляются.`,
+      okLabel: 'Убрать'
+    }).then(ok => {
+      if (!ok) return false;
+      state = readState();
+      if (!state) return false;
+      const owned = {};
+      Object.keys(state.owned || {}).forEach(id => {
+        const n = Math.max(0, Math.floor(Number(state.owned[id]) || 0));
+        if (n >= 1 && cardById(id)) owned[id] = 1;
+      });
+      if (!writeState({ ...state, owned })) return false;
+      logAction(`Убраны дубликаты карт: ${removed}`);
+      renderProgress();
+      toast('Дубликаты убраны');
+      return true;
+    });
+  }
+
+  function saveOwnedFromForm() {
+    state = readState();
+    if (!state) return;
+    const next = { ...state, owned: {} };
+    $$('#owned-list [data-action="owned-input"]').forEach(input => {
+      const row = input.closest('.owned-row');
+      if (!row) return;
+      const id = row.dataset.id;
+      const n = Math.floor(Number(input.value) || 0);
+      if (n >= 1 && cardById(id)) next.owned[id] = n;
+    });
+    if (!writeState(next)) return;
+    logAction('Изменено владение картами');
+    renderProgress();
+    toast('Владение картами сохранено');
+  }
+
+  /* ------------------------------ Профиль игрока (управление) ------------------------------ */
+
+  function playerError(text) {
+    const el = $('#player-error');
+    if (!el) return;
+    el.hidden = !text;
+    el.textContent = text || '';
+  }
+
+  function renderPlayer() {
+    const p = getProfile();
+    const none = $('#player-none');
+    const grid = $('#player-grid');
+    if (none) none.hidden = !!p;
+    if (grid) grid.hidden = !p;
+    if (!p) return;
+    $('#player-name-view').textContent = p.name;
+    const d = p.createdAt ? new Date(p.createdAt) : null;
+    $('#player-created-view').textContent = d && !isNaN(d.getTime())
+      ? d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      : '—';
+    $('#player-algo-view').textContent = p.algo === 'fnv' ? 'резервный хэш (FNV)' : 'SHA-256 + соль';
+    const logged = profileSessionGet();
+    const blocked = !!p.blocked;
+    $('#player-session-view').textContent = blocked
+      ? 'не выполнен — аккаунт заблокирован'
+      : (logged ? 'выполнен — пароль не запрашивается' : 'не выполнен — понадобится пароль');
+    const statusEl = $('#player-status-view');
+    if (statusEl) statusEl.textContent = blocked ? 'заблокирован администратором' : 'активен';
+    const resetBtn = $('#player-reset-session');
+    if (resetBtn) resetBtn.disabled = !logged || blocked;
+    const blockBtn = $('#player-toggle-block');
+    if (blockBtn) {
+      blockBtn.textContent = blocked ? 'Разблокировать аккаунт' : 'Заблокировать аккаунт';
+      blockBtn.className = blocked ? 'btn btn-primary' : 'btn btn-danger';
+    }
+    const nameInput = $('#player-name-input');
+    if (nameInput) nameInput.value = p.name;
+    playerError('');
+  }
+
+  function savePlayerName() {
+    const p = getProfile();
+    if (!p) { toast('Профиль игрока ещё не создан'); renderPlayer(); return; }
+    const name = $('#player-name-input').value.trim();
+    if (name.length < 2) { playerError('Имя игрока — не короче 2 символов.'); return; }
+    if (name.length > 24) { playerError('Имя игрока — не длиннее 24 символов.'); return; }
+    if (!writeJSON(PROFILE_KEY, { ...p, name })) { playerError('Не удалось сохранить имя: нет места в хранилище.'); return; }
+    playerError('');
+    logAction(`Переименован профиль игрока: ${p.name} → ${name}`);
+    renderPlayer();
+    toast('Имя игрока сохранено');
+  }
+
+  async function setPlayerPassword() {
+    const p = getProfile();
+    if (!p) { toast('Профиль игрока ещё не создан'); renderPlayer(); return; }
+    const pass = $('#player-new-pass').value;
+    const repeat = $('#player-new-pass-repeat').value;
+    if (pass.length < MIN_PROFILE_PASS) { playerError(`Новый пароль игрока — не короче ${MIN_PROFILE_PASS} символов.`); return; }
+    if (pass !== repeat) { playerError('Пароли не совпадают.'); return; }
+    const salt = makeSalt();
+    const hash = await hashProfilePassword(pass, salt);
+    const algo = String(hash).indexOf('fallback') === 0 ? 'fnv' : 'sha256';
+    if (!writeJSON(PROFILE_KEY, { ...p, salt, hash, algo, createdAt: p.createdAt || Date.now() })) {
+      playerError('Не удалось сохранить пароль: нет места в хранилище.');
+      return;
+    }
+    $('#player-new-pass').value = '';
+    $('#player-new-pass-repeat').value = '';
+    playerError('');
+    logAction('Задан новый пароль игрока');
+    renderPlayer();
+    toast('Пароль игрока изменён');
+  }
+
+  function resetPlayerSession() {
+    const p = getProfile();
+    if (!p) return;
+    if (!profileSessionGet()) { toast('Игрок сейчас не выполнил вход'); return; }
+    profileSessionClear();
+    logAction('Сброшен вход игрока в профиль');
+    renderPlayer();
+    toast('Вход игрока сброшен — понадобится пароль');
+  }
+
+  async function togglePlayerBlock() {
+    const p = getProfile();
+    if (!p) { renderPlayer(); return; }
+    if (!p.blocked) {
+      const ok = await askConfirm({
+        title: 'Заблокировать аккаунт игрока?',
+        text: `Игрок «${p.name}» не сможет войти в основное приложение и будет выведен из него. Разблокировать аккаунт можно здесь же.`,
+        okLabel: 'Заблокировать'
+      });
+      if (!ok) return;
+      const next = { ...p, blocked: true, blockedAt: Date.now() };
+      if (!writeJSON(PROFILE_KEY, next)) return;
+      profileSessionClear();
+      logAction(`Аккаунт игрока заблокирован: ${p.name}`);
+      renderPlayer();
+      toast('Аккаунт игрока заблокирован');
+      return;
+    }
+    const next = { ...p, blocked: false, blockedAt: 0 };
+    if (!writeJSON(PROFILE_KEY, next)) return;
+    logAction(`Аккаунт игрока разблокирован: ${p.name}`);
+    renderPlayer();
+    toast('Аккаунт игрока разблокирован');
+  }
+
+  async function deletePlayerProfile() {
+    const p = getProfile();
+    if (!p) { renderPlayer(); return; }
+    const ok = await askConfirm({
+      title: 'Удалить профиль игрока?',
+      text: `Профиль «${p.name}» и его пароль будут удалены. Игрок сможет зарегистрироваться заново; коллекция, монеты и правила сохранятся.`,
+      okLabel: 'Удалить профиль'
+    });
+    if (!ok) return;
+    localStorage.removeItem(PROFILE_KEY);
+    profileSessionClear();
+    logAction(`Удалён профиль игрока: ${p.name}`);
+    renderPlayer();
+    toast('Профиль игрока удалён');
+  }
+
+  /* ------------------------------ Данные и резервные копии ------------------------------ */
+
+  function renderData() {
+    const rawState = localStorage.getItem(STATE_KEY);
+    const rawSettings = localStorage.getItem(SETTINGS_KEY);
+    const size = (rawState ? rawState.length : 0) + (rawSettings ? rawSettings.length : 0);
+    const st = readState();
+    const el = $('#data-size');
+    if (!st) {
+      el.textContent = 'Данные игры ещё не созданы — резервная копия будет содержать только правила.';
+      return;
+    }
+    const total = st.cards.length;
+    el.textContent = `Сейчас в хранилище: ${total} ${plural(total, ['карта', 'карты', 'карт'])} в наборе, ${fmt(st.coins)} ${plural(st.coins, ['монета', 'монеты', 'монет'])} у игрока; данные игры и правил занимают около ${(size / 1024).toFixed(1)} КБ.`;
+  }
+
+  function exportBackup() {
+    settings = loadSettings();
+    state = readState();
+    const payload = {
+      app: 'anima-admin-backup',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      settings,
+      state: state || null
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `anima-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    logAction('Скачана резервная копия');
+    toast('Резервная копия скачана');
+  }
+
+  function cleanImportedState(raw) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.cards)) return null;
+    const cards = [];
+    const seen = new Set();
+    raw.cards.forEach(item => {
+      if (!item || typeof item !== 'object') return;
+      const name = String(item.name || '').trim().slice(0, 40);
+      if (!name) return;
+      let id = typeof item.id === 'string' && item.id ? item.id.slice(0, 64) : '';
+      if (!id || seen.has(id)) id = makeCardId();
+      if (seen.has(id)) return;
+      seen.add(id);
+      cards.push({
+        id,
+        name,
+        anime: String(item.anime || '').trim().slice(0, 60) || 'Без названия',
+        epithet: String(item.epithet || '').trim().slice(0, 60),
+        rank: RANKS[item.rank] ? item.rank : 'D',
+        country: String(item.country || '').trim().slice(0, 40) || 'Не указана',
+        village: String(item.village || '').trim().slice(0, 60) || 'Не указана',
+        clan: String(item.clan || '').trim().slice(0, 40) || 'Нет клана',
+        quote: String(item.quote || '').trim().slice(0, 120),
+        bio: String(item.bio || '').trim().slice(0, 400),
+        image: sanitizeImage(item.image)
+      });
+    });
+    if (!cards.length) return null;
+    const owned = {};
+    if (raw.owned && typeof raw.owned === 'object') {
+      cards.forEach(c => {
+        const n = Math.floor(Number(raw.owned[c.id]));
+        if (Number.isFinite(n) && n >= 1) owned[c.id] = n;
+      });
+    }
+    return {
+      coins: Math.max(0, Math.floor(Number(raw.coins) || 0)),
+      owned,
+      packsOpened: Math.max(0, Math.floor(Number(raw.packsOpened) || 0)),
+      lastBonus: typeof raw.lastBonus === 'string' ? raw.lastBonus : null,
+      cards
+    };
+  }
+
+  async function handleImportFile(file) {
+    if (!file) return;
+    let payload;
+    try {
+      payload = JSON.parse(await file.text());
+    } catch (err) {
+      toast('Не удалось прочитать файл: это не JSON');
+      return;
+    }
+    if (!payload || typeof payload !== 'object') {
+      toast('Файл не похож на резервную копию');
+      return;
+    }
+    const settingsRaw = payload.settings && typeof payload.settings === 'object' ? payload.settings : null;
+    const stateRaw = payload.state && typeof payload.state === 'object' ? payload.state : null;
+    if (!settingsRaw && !stateRaw) {
+      toast('В файле нет ни данных игры, ни правил');
+      return;
+    }
+    const importedState = stateRaw ? cleanImportedState(stateRaw) : null;
+    if (stateRaw && !importedState) {
+      toast('Данные игры в файле повреждены — импорт отменён');
+      return;
+    }
+    const replaceParts = [];
+    if (importedState) replaceParts.push(`данные игры (${importedState.cards.length} ${plural(importedState.cards.length, ['карта', 'карты', 'карт'])}, ${fmt(importedState.coins)} ${plural(importedState.coins, ['монета', 'монеты', 'монет'])})`);
+    if (settingsRaw) replaceParts.push('правила игры');
+    const ok = await askConfirm({
+      title: 'Загрузить данные из файла?',
+      text: `Будут заменены: ${replaceParts.join(' и ')}. Текущие значения сохранятся только в ранее скачанной копии.`,
+      okLabel: 'Загрузить'
+    });
+    if (!ok) return;
+    let failed = false;
+    if (settingsRaw && !writeJSON(SETTINGS_KEY, sanitizeSettings(settingsRaw))) failed = true;
+    if (!failed && importedState && !writeJSON(STATE_KEY, importedState)) failed = true;
+    if (failed) {
+      toast('Не удалось сохранить данные: в хранилище браузера не хватает места');
+      return;
+    }
+    loadAll();
+    logAction('Импортированы данные из резервной копии');
+    setTab(currentTab);
+    toast('Данные из файла загружены');
+  }
+
+  /* ------------------------------ Связывание событий ------------------------------ */
+
+  function fillRulesForm(src) {
+    $('#set-start').value = src.startCoins;
+    $('#set-price').value = src.packPrice;
+    $('#set-size').value = src.packSize;
+    $('#set-bonus').value = src.dailyBonus;
+    $('#rules-rows').innerHTML = rulesRowsHtml(src);
+    renderRulesPreview();
+  }
+
+  function bindEvents() {
+    // Вход и сессия
+    $('#lock-form').addEventListener('submit', onSubmitLock);
+    $('#lock-show-pass').addEventListener('change', e => {
+      const type = e.target.checked ? 'text' : 'password';
+      $('#lock-pass').type = type;
+      $('#lock-confirm').type = type;
+    });
+    $('#btn-logout').addEventListener('click', logout);
+    $('#btn-change-password').addEventListener('click', openPasswordDialog);
+    $('#password-form').addEventListener('submit', submitPasswordChange);
+    $('#pw-cancel').addEventListener('click', () => $('#password-dialog').close());
+
+    // Вкладки
+    $$('.admin-tabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    // Подтверждения: клики по кнопкам не полагаются на событие close
+    $('#confirm-ok').addEventListener('click', e => { e.preventDefault(); finishConfirm(true); });
+    $('#confirm-cancel').addEventListener('click', e => { e.preventDefault(); finishConfirm(false); });
+    $('#confirm-dialog').addEventListener('cancel', () => { finishConfirm(false); });
+    $('#confirm-dialog').addEventListener('close', () => {
+      if (!pendingConfirm) return;
+      finishConfirm($('#confirm-dialog').returnValue === 'confirm', true);
+    });
+
+    // Обзор: быстрые действия
+    $('#quick-open-all').addEventListener('click', () => { setAllOwned(true); renderOverview(); });
+    $('#quick-give-coins').addEventListener('click', () => { addCoins(100); renderOverview(); });
+    $('#quick-reset-progress').addEventListener('click', async () => {
+      if (await resetProgress()) renderOverview();
+    });
+    $('#quick-reset-rules').addEventListener('click', async () => {
+      const ok = await askConfirm({
+        title: 'Вернуть правила по умолчанию?',
+        text: 'Цены, подарок, шансы выпадения и обмен дубликатов вернутся к исходным значениям. Карты и прогресс игрока не изменятся.',
+        okLabel: 'Вернуть'
+      });
+      if (!ok) return;
+      resetRulesToDefaults(false);
+      renderOverview();
+    });
+    $('#ov-log-clear').addEventListener('click', async () => {
+      if (!readLog().length) {
+        toast('Журнал уже пуст');
+        return;
+      }
+      const ok = await askConfirm({
+        title: 'Очистить журнал действий?',
+        text: 'Все записи журнала будут удалены. Правила, карты и прогресс игрока не изменятся.',
+        okLabel: 'Очистить'
+      });
+      if (!ok) return;
+      writeJSON(LOG_KEY, []);
+      renderOverview();
+      toast('Журнал очищен');
+    });
+
+    // Персонажи
+    $('#card-search').addEventListener('input', e => {
+      cardsFilter.query = e.target.value;
+      renderCards();
+    });
+    $('#card-filter-rank').addEventListener('change', e => {
+      cardsFilter.rank = e.target.value;
+      renderCards();
+    });
+    $('#card-sort').addEventListener('change', e => {
+      cardsFilter.sort = e.target.value;
+      renderCards();
+    });
+    $('#btn-add-card').addEventListener('click', () => openCardDialog(null));
+    $('#admin-card-list').addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const row = btn.closest('.admin-card-row');
+      if (!row) return;
+      const id = row.dataset.id;
+      if (btn.dataset.action === 'edit-card') openCardDialog(id);
+      else if (btn.dataset.action === 'duplicate-card') duplicateCard(id);
+      else if (btn.dataset.action === 'delete-card') deleteCard(id);
+    });
+    $('#card-form').addEventListener('submit', submitCardForm);
+    $('#card-cancel').addEventListener('click', closeCardDialog);
+    $('#card-dialog-close').addEventListener('click', closeCardDialog);
+    const photoFile = $('#cf-photo-file');
+    if (photoFile) {
+      photoFile.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (file) handlePhotoFile(file);
+      });
+    }
+    const photoRemove = $('#cf-photo-remove');
+    if (photoRemove) {
+      photoRemove.addEventListener('click', () => {
+        pendingPhoto = '';
+        renderPhotoPreview();
+      });
+    }
+    $('#card-dialog').addEventListener('close', () => {
+      editingCardId = null;
+      pendingPhoto = '';
+      cardFormError('');
+    });
+
+    // Правила
+    $('#rules-form').addEventListener('submit', submitRules);
+    $('#rules-form').addEventListener('input', renderRulesPreview);
+    $('#rules-defaults').addEventListener('click', () => {
+      fillRulesForm(DEFAULT_SETTINGS);
+      rulesError('');
+      toast('Подставлены значения по умолчанию — нажмите «Сохранить правила»');
+    });
+
+    // Прогресс игрока
+    $('#prog-save-coins').addEventListener('click', saveCoinsFromForm);
+    $('#prog-save-packs').addEventListener('click', savePacksFromForm);
+    $('#prog-add-100').addEventListener('click', () => addCoins(100));
+    $('#prog-sub-100').addEventListener('click', () => addCoins(-100));
+    $('#prog-reset-bonus').addEventListener('click', resetDailyBonus);
+    $('#prog-open-all').addEventListener('click', () => setAllOwned(true));
+    $('#prog-close-all').addEventListener('click', () => setAllOwned(false));
+    $('#prog-remove-dupes').addEventListener('click', removeDuplicates);
+    $('#prog-reset').addEventListener('click', resetProgress);
+    $('#owned-save').addEventListener('click', saveOwnedFromForm);
+    $('#owned-search').addEventListener('input', e => {
+      ownedFilter = e.target.value;
+      filterOwnedRows();
+    });
+
+    // Профиль игрока
+    $('#player-name-save').addEventListener('click', savePlayerName);
+    $('#player-name-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        savePlayerName();
+      }
+    });
+    $('#player-pass-save').addEventListener('click', async () => {
+      try {
+        await setPlayerPassword();
+      } catch (err) {
+        playerError('Не удалось выполнить действие: ' + ((err && err.message) || 'ошибка браузера') + '.');
+      }
+    });
+    $('#player-toggle-block').addEventListener('click', togglePlayerBlock);
+    $('#player-reset-session').addEventListener('click', resetPlayerSession);
+    $('#player-delete').addEventListener('click', deletePlayerProfile);
+
+    // Данные
+    $('#data-export').addEventListener('click', exportBackup);
+    $('#data-import-btn').addEventListener('click', () => {
+      const input = $('#data-import-file');
+      input.value = '';
+      input.click();
+    });
+    $('#data-import-file').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      handleImportFile(file);
+    });
+    $('#data-clear-state').addEventListener('click', async () => {
+      const ok = await askConfirm({
+        title: 'Очистить данные игрока?',
+        text: 'Карты, монеты и коллекция будут удалены из хранилища. При следующем открытии основное приложение заново создаст стартовый набор «Наруто».',
+        okLabel: 'Очистить'
+      });
+      if (!ok) return;
+      localStorage.removeItem(STATE_KEY);
+      state = null;
+      logAction('Данные игрока очищены');
+      renderData();
+      toast('Данные игрока очищены');
+    });
+    $('#data-reset-settings').addEventListener('click', async () => {
+      const ok = await askConfirm({
+        title: 'Сбросить правила?',
+        text: 'Экономика, шансы выпадения и обмен дубликатов вернутся к значениям по умолчанию. Карты и прогресс игрока не изменятся.',
+        okLabel: 'Сбросить'
+      });
+      if (!ok) return;
+      resetRulesToDefaults(false);
+      renderData();
+    });
+    $('#data-full-reset').addEventListener('click', async () => {
+      const ok = await askConfirm({
+        title: 'Полный сброс админ-панели?',
+        text: 'Будут удалены данные игрока, правила, журнал действий и пароль администратора. Действие необратимо — при необходимости сначала скачайте резервную копию.',
+        okLabel: 'Сбросить всё'
+      });
+      if (!ok) return;
+      [STATE_KEY, SETTINGS_KEY, LOG_KEY, AUTH_KEY, LOCKOUT_KEY].forEach(key => localStorage.removeItem(key));
+      sessionClear();
+      loadAll();
+      showLock('setup');
+      toast('Админ-панель сброшена. Создайте новый пароль.');
+    });
+
+    const onlineRefresh = $('#online-refresh');
+    if (onlineRefresh) onlineRefresh.addEventListener('click', () => { networkRefresh(false); });
+    const onlineList = $('#online-profiles');
+    if (onlineList) onlineList.addEventListener('click', e => {
+      const btn = e.target.closest('[data-net-action]');
+      if (btn) handleNetworkAction(btn);
+    });
+    const playersRefresh = $('#players-refresh');
+    if (playersRefresh) playersRefresh.addEventListener('click', () => { networkRefresh(false); });
+    const playersList = $('#players-list');
+    if (playersList) playersList.addEventListener('click', e => {
+      const btn = e.target.closest('[data-net-action]');
+      if (btn) handleNetworkAction(btn);
+    });
+    const netConnectBtn = $('#net-connect-btn');
+    if (netConnectBtn) netConnectBtn.addEventListener('click', () => { connectToNetwork(); });
+    const netRescanBtn = $('#net-rescan-btn');
+    if (netRescanBtn) netRescanBtn.addEventListener('click', rescanNetwork);
+    const netKeyInput = $('#net-key');
+    if (netKeyInput) netKeyInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); connectToNetwork(); }
+    });
+
+    // Изменения из соседней вкладки (основное приложение)
+    window.addEventListener('storage', e => {
+      const watched = [STATE_KEY, SETTINGS_KEY, PROFILE_KEY, PROFILE_SESSION_KEY];
+      if (e.key !== null && watched.indexOf(e.key) === -1) return;
+      if (!sessionGet()) return;
+      loadAll();
+      if (currentTab !== 'rules') setTab(currentTab);
+    });
+  }
+
+  function resolvePeerLinks() {
+    const inFolder = /\/anime-admin\/(?:index\.html)?$/.test(location.pathname);
+    const gameUrl = inFolder ? '../anime-cards/index.html' : 'anime-cards.html';
+    document.querySelectorAll('[data-game-link]').forEach(link => {
+      link.setAttribute('href', gameUrl);
+    });
+  }
+
+  function init() {
+    resolvePeerLinks();
+    migrateStateCountries();
+    migrateStateVillages();
+    migrateStateClans();
+    migrateDefaultSettings();
+    loadAll();
+    loadNetworkCfg();
+    bindEvents();
+    const authed = !!getAuth();
+    const hasSession = sessionGet();
+    if (authed && hasSession) {
+      enterAdmin();
+    } else {
+      showLock(authed ? 'login' : 'setup');
+    }
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>
