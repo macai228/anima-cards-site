@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -468,6 +468,29 @@
       .split { grid-template-columns: 1fr; }
     }
   </style>
+    /* Статистика */
+    .stats-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0 0 22px; }
+    .stat-item { border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px; text-align: center; background: var(--panel); }
+    .stat-item b { display: block; font-size: 1.5rem; letter-spacing: -.01em; }
+    .stat-item span { display: block; margin-top: 4px; color: var(--muted); font-size: .82rem; }
+
+    /* Частые вопросы */
+    .faq { margin: 0; display: grid; gap: 10px; }
+    .faq-row { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--panel); }
+    .faq-row dt { margin: 0; font-weight: 700; font-size: .98rem; }
+    .faq-row dd { margin: 6px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+
+    /* Выпуски */
+    .releases { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .release { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .release-tag { grid-row: 1 / span 2; align-self: start; padding: 4px 10px; border-radius: 999px; background: rgba(192, 75, 239, .16); color: #E7A6FF; font-size: .78rem; font-weight: 700; white-space: nowrap; height: fit-content; }
+    .release h3 { margin: 0; font-size: .98rem; }
+    .release p { margin: 4px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+
+    @media (max-width: 860px) {
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body>
   <div class="site-splash" id="site-splash" role="status" aria-label="Запуск сайта «Анима»">
@@ -539,6 +562,13 @@
         </section>
       </section>
 
+      <section class="stats-strip" aria-label="Статистика">
+        <div class="stat-item"><b>100</b><span>персонажей «Наруто»</span></div>
+        <div class="stat-item"><b>2</b><span>мини-игры</span></div>
+        <div class="stat-item"><b>7</b><span>достижений</span></div>
+        <div class="stat-item"><b>∞</b><span>офлайн-режим</span></div>
+      </section>
+
       <section class="sections" aria-labelledby="features-title">
         <h2 class="section-title" id="features-title">Что внутри</h2>
         <p class="section-sub">Одна коллекция на телефоне, планшете и компьютере — данные хранятся в браузере устройства.</p>
@@ -590,6 +620,40 @@
             <p class="muted" style="margin-top:10px">Для нативной сборки IPA откройте Xcode-проект из папки <code>ios/AnimeCards.xcodeproj</code> на Mac (нужен Xcode и Apple ID для подписи).</p>
           </section>
         </div>
+      </section>
+
+      <section class="sections" aria-labelledby="faq-title">
+        <h2 class="section-title" id="faq-title">Частые вопросы</h2>
+        <dl class="faq">
+          <div class="faq-row">
+            <dt>Где хранятся данные?</dt>
+            <dd>Только на этом устройстве, в браузере (localStorage). Никакие серверы не используются, пароли не отправляются никуда.</dd>
+          </div>
+          <div class="faq-row">
+            <dt>Можно ли экспортировать коллекцию?</dt>
+            <dd>Да — в профиле («Сохранить») скачиваете JSON-файл с монетами, собранными картами и статистикой, а «Загрузить» восстанавливает его.</dd>
+          </div>
+          <div class="faq-row">
+            <dt>Как установить на телефон?</dt>
+            <dd>Android — через APK. iPhone — открыть в Safari <code>game.html</code> и «Поделиться → На экран „Домой“». После первого открытия приложение работает офлайн.</dd>
+          </div>
+          <div class="faq-row">
+            <dt>Как обновиться?</dt>
+            <dd>Скачайте новый APK или откройте <code>game.html</code> в браузере заново — страницу и приложение подхватят свежую версию.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="sections" aria-labelledby="releases-title">
+        <h2 class="section-title" id="releases-title">Выпуски</h2>
+        <p class="section-sub">Краткий журнал изменений.</p>
+        <ol class="releases">
+          <li class="release">
+            <span class="release-tag">v3.4</span>
+            <h3>Поиск, сортировка, достижения и светлая тема</h3>
+            <p>Поиск по имени и анимэ, сортировка по рангу/названию/анимэ, избранное, кнопка «Удиви меня», статистика игры, 7 достижений, журнал событий, экспорт/импорт коллекции, светлая тема с переключателем в настройках.</p>
+          </li>
+        </ol>
       </section>
     </main>
 
@@ -905,3 +969,6 @@
   </script>
 </body>
 </html>
+
+
+
